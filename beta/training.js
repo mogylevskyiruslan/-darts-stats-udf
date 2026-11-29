@@ -162,7 +162,7 @@
   function ghostStatus() {
     if (!live.ghost) return null;
     var n = live.scores.length, g = live.ghost.scores.length;
-    if (live.finished) { if (n < g) return 'win'; if (n === g) return darts() <= live.ghost.darts ? 'win' : 'loss'; return 'loss'; }
+    if (live.finished) { return n <= g ? 'win' : 'loss'; }   // гравець кидає першим у кожному раунді: однакова кількість візитів = закрив раніше тіні
     return n >= g ? 'loss' : null;
   }
   function ghostRem() { if (!live.ghost) return null; var n = Math.min(live.scores.length, live.ghost.scores.length); return 501 - sum(live.ghost.scores.slice(0, n)); }
