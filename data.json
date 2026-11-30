@@ -1,7 +1,7 @@
 {
  "meta": {
-  "lastUpdated": "2026-11-29T14:06:34.009909+00:00",
-  "tournamentsCount": 279,
+  "lastUpdated": "2026-11-30T16:46:06.423525+00:00",
+  "tournamentsCount": 282,
   "parts": {
    "nakkaMatchStats": {
     "file": "data/nakka_matches.json",
@@ -12100,6 +12100,150 @@
    }
   },
   {
+   "total": null,
+   "men": 29,
+   "menAvg": null,
+   "women": null,
+   "womenAvg": null,
+   "name": "Кубок України",
+   "org": "ВФД",
+   "format": "501DO / 3 етап",
+   "date": "05.09.2009",
+   "city": "Мелекіне",
+   "isUDL": false,
+   "chuCategory": "",
+   "links": {
+    "men": null,
+    "menAvg": null,
+    "women": null,
+    "womenAvg": null,
+    "tournament": {
+     "url": "https://docs.google.com/document/d/1EX1ugInRDfEJAZ9EwjRNIUUnwpGhlBIDdaMKjF_-6HU/edit?tab=t.0",
+     "type": "protocol_doc"
+    }
+   },
+   "medals": {
+    "gold": "Скарлат Дмитро",
+    "silver": "Невінчаний Едуард",
+    "bronze": [
+     "Воронін Олександр"
+    ]
+   },
+   "medalsWomen": null,
+   "nakkaMedals": {
+    "gold": "Скарлат Дмитро",
+    "silver": "Невінчаний Едуард",
+    "bronze": [
+     "Воронін Олександр"
+    ]
+   },
+   "nakkaMedalsWomen": null
+  },
+  {
+   "total": 56,
+   "men": 47,
+   "menAvg": null,
+   "women": 9,
+   "womenAvg": null,
+   "name": "Кубок України",
+   "org": "ВФД",
+   "format": "501DO / 2 етап",
+   "date": "08.08.2009",
+   "city": "Луцьк",
+   "isUDL": false,
+   "chuCategory": "",
+   "links": {
+    "men": null,
+    "menAvg": null,
+    "women": null,
+    "womenAvg": null,
+    "tournament": {
+     "url": "https://docs.google.com/document/d/11HsN38r2KMxYXsmXecKYtn2c2ELR0tAtCdCgXO1fDmU/edit?tab=t.0",
+     "type": "protocol_doc"
+    }
+   },
+   "medals": {
+    "gold": "Сиром'ятников Олександр",
+    "silver": "Усик Артем",
+    "bronze": [
+     "Ледєньов Вадим"
+    ]
+   },
+   "medalsWomen": {
+    "gold": "Пугіна Єлизавета",
+    "silver": "Новікова Зоя",
+    "bronze": [
+     "Ткачук Вікторія"
+    ]
+   },
+   "nakkaMedals": {
+    "gold": "Сиром'ятников Олександр",
+    "silver": "Усик Артем",
+    "bronze": [
+     "Ледєньов Вадим"
+    ]
+   },
+   "nakkaMedalsWomen": {
+    "gold": "Пугіна Єлизавета",
+    "silver": "Новікова Зоя",
+    "bronze": [
+     "Ткачук Вікторія"
+    ]
+   }
+  },
+  {
+   "total": 39,
+   "men": 30,
+   "menAvg": null,
+   "women": 9,
+   "womenAvg": null,
+   "name": "Кубок України",
+   "org": "ВФД",
+   "format": "501DO / 1 етап",
+   "date": "24.05.2009",
+   "city": "Черкаси",
+   "isUDL": false,
+   "chuCategory": "",
+   "links": {
+    "men": null,
+    "menAvg": null,
+    "women": null,
+    "womenAvg": null,
+    "tournament": {
+     "url": "https://docs.google.com/document/d/1NE9gzAn1nGfyguxBmQjk2SPzeqIs2veos6qxSTWTjFA/edit?tab=t.0",
+     "type": "protocol_doc"
+    }
+   },
+   "medals": {
+    "gold": "Ледєньов Вадим",
+    "silver": "Чік Едуард",
+    "bronze": [
+     "Невінчаний Едуард"
+    ]
+   },
+   "medalsWomen": {
+    "gold": "Моісеєнко Віталіна",
+    "silver": "Устименко Вікторія",
+    "bronze": [
+     "Новікова Зоя"
+    ]
+   },
+   "nakkaMedals": {
+    "gold": "Ледєньов Вадим",
+    "silver": "Чік Едуард",
+    "bronze": [
+     "Невінчаний Едуард"
+    ]
+   },
+   "nakkaMedalsWomen": {
+    "gold": "Моісеєнко Віталіна",
+    "silver": "Устименко Вікторія",
+    "bronze": [
+     "Новікова Зоя"
+    ]
+   }
+  },
+  {
    "total": 36,
    "men": 36,
    "menAvg": null,
@@ -13329,19 +13473,19 @@
   {
    "name": "Усик Артем",
    "gold": 20,
-   "silver": 13,
+   "silver": 14,
    "bronze": 10,
    "champUA": 5,
-   "total": 43,
+   "total": 44,
    "rank": 2
   },
   {
    "name": "Ледєньов Вадим",
-   "gold": 18,
+   "gold": 19,
    "silver": 3,
-   "bronze": 3,
+   "bronze": 4,
    "champUA": 5,
-   "total": 24,
+   "total": 26,
    "rank": 3
   },
   {
@@ -13372,21 +13516,21 @@
    "rank": 6
   },
   {
+   "name": "Чік Едуард",
+   "gold": 4,
+   "silver": 2,
+   "bronze": 3,
+   "champUA": 0,
+   "total": 9,
+   "rank": 7
+  },
+  {
    "name": "Лец Дмитро",
    "gold": 4,
    "silver": 2,
    "bronze": 0,
    "champUA": 0,
    "total": 6,
-   "rank": 7
-  },
-  {
-   "name": "Чік Едуард",
-   "gold": 4,
-   "silver": 1,
-   "bronze": 3,
-   "champUA": 0,
-   "total": 8,
    "rank": 8
   },
   {
@@ -13491,10 +13635,10 @@
   {
    "name": "Невінчаний Едуард",
    "gold": 1,
-   "silver": 2,
-   "bronze": 3,
+   "silver": 3,
+   "bronze": 4,
    "champUA": 0,
-   "total": 6,
+   "total": 8,
    "rank": 20
   },
   {
@@ -13543,13 +13687,31 @@
    "rank": 25
   },
   {
+   "name": "Сиром'ятников Олександр",
+   "gold": 1,
+   "silver": 1,
+   "bronze": 3,
+   "champUA": 0,
+   "total": 5,
+   "rank": 26
+  },
+  {
+   "name": "Скарлат Дмитро",
+   "gold": 1,
+   "silver": 1,
+   "bronze": 2,
+   "champUA": 0,
+   "total": 4,
+   "rank": 27
+  },
+  {
    "name": "Лагутін Андрій",
    "gold": 1,
    "silver": 1,
    "bronze": 0,
    "champUA": 0,
    "total": 2,
-   "rank": 26
+   "rank": 28
   },
   {
    "name": "Рогов Віталій",
@@ -13558,7 +13720,16 @@
    "bronze": 3,
    "champUA": 0,
    "total": 4,
-   "rank": 27
+   "rank": 29
+  },
+  {
+   "name": "Воронін Олександр",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 2,
+   "champUA": 1,
+   "total": 3,
+   "rank": 30
   },
   {
    "name": "Гончаров Едуард",
@@ -13567,16 +13738,7 @@
    "bronze": 2,
    "champUA": 0,
    "total": 3,
-   "rank": 28
-  },
-  {
-   "name": "Воронін Олександр",
-   "gold": 1,
-   "silver": 0,
-   "bronze": 1,
-   "champUA": 1,
-   "total": 2,
-   "rank": 29
+   "rank": 31
   },
   {
    "name": "Єрашов Віталій",
@@ -13585,7 +13747,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 1,
-   "rank": 30
+   "rank": 32
   },
   {
    "name": "Григоренко Віктор",
@@ -13594,7 +13756,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 1,
-   "rank": 31
+   "rank": 33
   },
   {
    "name": "Клочков Володимир",
@@ -13603,7 +13765,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 1,
-   "rank": 32
+   "rank": 34
   },
   {
    "name": "Медведєв Олександр",
@@ -13612,7 +13774,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 1,
-   "rank": 33
+   "rank": 35
   },
   {
    "name": "Паскару Габріель",
@@ -13621,7 +13783,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 1,
-   "rank": 34
+   "rank": 36
   },
   {
    "name": "Пасічніченко Артем",
@@ -13630,7 +13792,7 @@
    "bronze": 0,
    "champUA": 1,
    "total": 1,
-   "rank": 35
+   "rank": 37
   },
   {
    "name": "Шнір Ганнес",
@@ -13639,7 +13801,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 1,
-   "rank": 36
+   "rank": 38
   },
   {
    "name": "Пекарук Ілля",
@@ -13648,7 +13810,7 @@
    "bronze": 5,
    "champUA": 0,
    "total": 7,
-   "rank": 37
+   "rank": 39
   },
   {
    "name": "Сташевський Валентин",
@@ -13657,7 +13819,7 @@
    "bronze": 4,
    "champUA": 0,
    "total": 6,
-   "rank": 38
+   "rank": 40
   },
   {
    "name": "Луков Олександр",
@@ -13666,7 +13828,7 @@
    "bronze": 2,
    "champUA": 0,
    "total": 4,
-   "rank": 39
+   "rank": 41
   },
   {
    "name": "Гетманцев Олександр",
@@ -13675,7 +13837,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 2,
-   "rank": 40
+   "rank": 42
   },
   {
    "name": "Кіфор Ярослав",
@@ -13684,16 +13846,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 2,
-   "rank": 41
-  },
-  {
-   "name": "Сиром'ятников Олександр",
-   "gold": 0,
-   "silver": 1,
-   "bronze": 3,
-   "champUA": 0,
-   "total": 4,
-   "rank": 42
+   "rank": 43
   },
   {
    "name": "Десинський Максим",
@@ -13702,19 +13855,10 @@
    "bronze": 2,
    "champUA": 0,
    "total": 3,
-   "rank": 43
-  },
-  {
-   "name": "Марабуоглу Мурат",
-   "gold": 0,
-   "silver": 1,
-   "bronze": 2,
-   "champUA": 0,
-   "total": 3,
    "rank": 44
   },
   {
-   "name": "Скарлат Дмитро",
+   "name": "Марабуоглу Мурат",
    "gold": 0,
    "silver": 1,
    "bronze": 2,
@@ -14203,11 +14347,11 @@
  "leaderboardWomen": [
   {
    "name": "Моісеєнко Віталіна",
-   "gold": 33,
+   "gold": 34,
    "silver": 13,
    "bronze": 9,
    "champUA": 7,
-   "total": 55,
+   "total": 56,
    "rank": 1
   },
   {
@@ -14303,10 +14447,10 @@
   {
    "name": "Новікова Зоя",
    "gold": 2,
-   "silver": 5,
-   "bronze": 0,
+   "silver": 6,
+   "bronze": 1,
    "champUA": 0,
-   "total": 7,
+   "total": 9,
    "rank": 12
   },
   {
@@ -14355,13 +14499,22 @@
    "rank": 17
   },
   {
+   "name": "Пугіна Єлизавета",
+   "gold": 1,
+   "silver": 2,
+   "bronze": 0,
+   "champUA": 0,
+   "total": 3,
+   "rank": 18
+  },
+  {
    "name": "Камелькова Людмила",
    "gold": 1,
    "silver": 1,
    "bronze": 2,
    "champUA": 0,
    "total": 4,
-   "rank": 18
+   "rank": 19
   },
   {
    "name": "Перетятько Тетяна",
@@ -14370,7 +14523,7 @@
    "bronze": 2,
    "champUA": 1,
    "total": 4,
-   "rank": 19
+   "rank": 20
   },
   {
    "name": "Пивошенко Олена",
@@ -14379,7 +14532,7 @@
    "bronze": 3,
    "champUA": 0,
    "total": 4,
-   "rank": 20
+   "rank": 21
   },
   {
    "name": "Ільясова Альбіна",
@@ -14388,7 +14541,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 2,
-   "rank": 21
+   "rank": 22
   },
   {
    "name": "Марет Лійрі",
@@ -14397,7 +14550,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 2,
-   "rank": 22
+   "rank": 23
   },
   {
    "name": "Квиклене Рената",
@@ -14406,7 +14559,7 @@
    "bronze": 0,
    "champUA": 1,
    "total": 1,
-   "rank": 23
+   "rank": 24
   },
   {
    "name": "Лузан Юлія",
@@ -14415,7 +14568,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 1,
-   "rank": 24
+   "rank": 25
   },
   {
    "name": "Ліра Світлана",
@@ -14424,7 +14577,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 1,
-   "rank": 25
+   "rank": 26
   },
   {
    "name": "Шауер Жасмін",
@@ -14433,7 +14586,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 1,
-   "rank": 26
+   "rank": 27
   },
   {
    "name": "Грушовець Ольга",
@@ -14442,7 +14595,7 @@
    "bronze": 7,
    "champUA": 0,
    "total": 9,
-   "rank": 27
+   "rank": 28
   },
   {
    "name": "Лановенко Ксенія",
@@ -14451,7 +14604,7 @@
    "bronze": 4,
    "champUA": 0,
    "total": 6,
-   "rank": 28
+   "rank": 29
   },
   {
    "name": "Спекторенко Катерина",
@@ -14460,7 +14613,7 @@
    "bronze": 2,
    "champUA": 0,
    "total": 4,
-   "rank": 29
+   "rank": 30
   },
   {
    "name": "Білоус Жанна",
@@ -14469,7 +14622,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 3,
-   "rank": 30
+   "rank": 31
   },
   {
    "name": "Журавель Алла",
@@ -14478,19 +14631,10 @@
    "bronze": 0,
    "champUA": 0,
    "total": 2,
-   "rank": 31
-  },
-  {
-   "name": "Пугіна Єлизавета",
-   "gold": 0,
-   "silver": 2,
-   "bronze": 0,
-   "champUA": 0,
-   "total": 2,
    "rank": 32
   },
   {
-   "name": "Чабанова Анна",
+   "name": "Устименко Вікторія",
    "gold": 0,
    "silver": 2,
    "bronze": 0,
@@ -14499,13 +14643,22 @@
    "rank": 33
   },
   {
+   "name": "Чабанова Анна",
+   "gold": 0,
+   "silver": 2,
+   "bronze": 0,
+   "champUA": 0,
+   "total": 2,
+   "rank": 34
+  },
+  {
    "name": "Соколова Вікторія",
    "gold": 0,
    "silver": 1,
    "bronze": 4,
    "champUA": 0,
    "total": 5,
-   "rank": 34
+   "rank": 35
   },
   {
    "name": "Зайцева Інна",
@@ -14514,7 +14667,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 2,
-   "rank": 35
+   "rank": 36
   },
   {
    "name": "Габєліч Ясміна",
@@ -14523,7 +14676,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 1,
-   "rank": 36
+   "rank": 37
   },
   {
    "name": "Дзюбій Юлія",
@@ -14532,7 +14685,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 1,
-   "rank": 37
+   "rank": 38
   },
   {
    "name": "Леонова Єлізавета",
@@ -14541,19 +14694,10 @@
    "bronze": 0,
    "champUA": 0,
    "total": 1,
-   "rank": 38
-  },
-  {
-   "name": "Молнар Неллі",
-   "gold": 0,
-   "silver": 1,
-   "bronze": 0,
-   "champUA": 0,
-   "total": 1,
    "rank": 39
   },
   {
-   "name": "Устименко Вікторія",
+   "name": "Молнар Неллі",
    "gold": 0,
    "silver": 1,
    "bronze": 0,
@@ -14607,16 +14751,16 @@
    "rank": 45
   },
   {
-   "name": "Ігнатюк Наталія",
+   "name": "Ткачук Вікторія",
    "gold": 0,
    "silver": 0,
-   "bronze": 1,
+   "bronze": 2,
    "champUA": 0,
-   "total": 1,
+   "total": 2,
    "rank": 46
   },
   {
-   "name": "Бородуліна Ганна",
+   "name": "Ігнатюк Наталія",
    "gold": 0,
    "silver": 0,
    "bronze": 1,
@@ -14625,7 +14769,7 @@
    "rank": 47
   },
   {
-   "name": "Букетова Ірина",
+   "name": "Бородуліна Ганна",
    "gold": 0,
    "silver": 0,
    "bronze": 1,
@@ -14634,7 +14778,7 @@
    "rank": 48
   },
   {
-   "name": "Білецька Олена",
+   "name": "Букетова Ірина",
    "gold": 0,
    "silver": 0,
    "bronze": 1,
@@ -14643,7 +14787,7 @@
    "rank": 49
   },
   {
-   "name": "Карнаух Валентина",
+   "name": "Білецька Олена",
    "gold": 0,
    "silver": 0,
    "bronze": 1,
@@ -14652,7 +14796,7 @@
    "rank": 50
   },
   {
-   "name": "Лях Світлана",
+   "name": "Карнаух Валентина",
    "gold": 0,
    "silver": 0,
    "bronze": 1,
@@ -14661,7 +14805,7 @@
    "rank": 51
   },
   {
-   "name": "Молдован Емілія",
+   "name": "Лях Світлана",
    "gold": 0,
    "silver": 0,
    "bronze": 1,
@@ -14670,7 +14814,7 @@
    "rank": 52
   },
   {
-   "name": "Некрістова Наталія",
+   "name": "Молдован Емілія",
    "gold": 0,
    "silver": 0,
    "bronze": 1,
@@ -14679,7 +14823,7 @@
    "rank": 53
   },
   {
-   "name": "Паламар Оксана",
+   "name": "Некрістова Наталія",
    "gold": 0,
    "silver": 0,
    "bronze": 1,
@@ -14688,7 +14832,7 @@
    "rank": 54
   },
   {
-   "name": "Полтавець Світлана",
+   "name": "Паламар Оксана",
    "gold": 0,
    "silver": 0,
    "bronze": 1,
@@ -14697,7 +14841,7 @@
    "rank": 55
   },
   {
-   "name": "Сидельникова Ганна",
+   "name": "Полтавець Світлана",
    "gold": 0,
    "silver": 0,
    "bronze": 1,
@@ -14706,7 +14850,7 @@
    "rank": 56
   },
   {
-   "name": "Стребиж Тетяна",
+   "name": "Сидельникова Ганна",
    "gold": 0,
    "silver": 0,
    "bronze": 1,
@@ -14715,7 +14859,7 @@
    "rank": 57
   },
   {
-   "name": "Ткачук Вікторія",
+   "name": "Стребиж Тетяна",
    "gold": 0,
    "silver": 0,
    "bronze": 1,
@@ -118735,48 +118879,60 @@
  },
  "youtubeVideos": [
   {
+   "id": "r7nIKvMjZaA",
+   "title": "Могилевський – Омельченко #shorts",
+   "published": "2026-11-30",
+   "thumbnail": "https://i3.ytimg.com/vi/r7nIKvMjZaA/hqdefault.jpg"
+  },
+  {
+   "id": "aRYeNq26Iek",
+   "title": "Омельченко – Абчугський #shorts",
+   "published": "2026-11-29",
+   "thumbnail": "https://i2.ytimg.com/vi/aRYeNq26Iek/hqdefault.jpg"
+  },
+  {
    "id": "0WH0bpEUsHU",
    "title": "Омельченко – Абчугський #shorts",
    "published": "2026-11-28",
    "thumbnail": "https://i1.ytimg.com/vi/0WH0bpEUsHU/hqdefault.jpg"
-  },
-  {
-   "id": "5GSPaxKYHDk",
-   "title": "Могилевський – Овсієнко #shorts",
-   "published": "2026-11-27",
-   "thumbnail": "https://i2.ytimg.com/vi/5GSPaxKYHDk/hqdefault.jpg"
-  },
-  {
-   "id": "XOFiv1kLDB8",
-   "title": "Могилевський – Овсієнко #shorts",
-   "published": "2026-11-26",
-   "thumbnail": "https://i1.ytimg.com/vi/XOFiv1kLDB8/hqdefault.jpg"
   }
  ],
  "telegramNews": [
   {
+   "text": "🎯Всеукраїнська Федерація Дартсу анонсує незабаром розширення функціоналу свого цифрового статистичного порталу. \nКористувачів також чекає оновлення дизайну.\n👨‍💻Наразі функціонал проходить бета тестування.\n📰",
+   "date": "2026-11-29",
+   "url": "https://t.me/fullbull/13109",
+   "photo": "https://cdn4.telesco.pe/file/IlBPnoxFqce6BXyHPw9CZPfN_VPAUB2PuBixRrGA1N_wFPMQwNrvGFZqAa0rA0XIRaUssY9jJXnmFScaOGG_rhGux9XU559nsZ7fYrFSwCb9ew_jiMVEYzeOb-m51wBDw7FXPCseNyPgRQUZXdFXwRho_hP3sA2nGhpbi6Az66-I5ld9t57JKuG37fHpUBHoY2f6NXcXjF_RJKB9DxAgT6hLbMJ1MMvG8UUePR6Z3FqFQ-uRQ9TfXQpb_RMmfxokxGm4AUTNpf96KXX3288z_esxwbbuxHbFs-jdksazCZtUpcdXCKYFO4fmHuHfdkNfsGe2HRxvGi370pCGYV69pg.jpg"
+  },
+  {
+   "text": "Визначились майже всі учасники майбутнього FullBull Kyiv Masters 2026.\nОстаннє місце, яке зарезервоване для гравців київської спільноти, буде визначено 30 листопада.",
+   "date": "2026-11-29",
+   "url": "https://t.me/fullbull/13107",
+   "photo": "https://cdn4.telesco.pe/file/cTnzT2GoPq4H9dZ9kiCUG-x5jQGx3DOVAl5VU4DROOmVVcJjsf5FtAS9_U310sa2R7H1aQpa_B0K5niPNrzEZrt7S8RbB1XL54XAwdiV5amYdf_jUmhopjvGlyY_dBBuuRttD5w48M1bt2km3tDDNRInehzvXZcbqcr_64BaCEpbGDhZRKLXjqX9m9XsA9_OJdTz8IP0EdTcoq8rg0_rurjONlH_O7RkdXLArbuu0QQU8KLYkDJs64B47cWt23fMPm6VD4LvLiLVJXphWnMLEr_AFCzUaQIqmYIgfxCk_raLi4BDcfrlJHmwqdNKbdJtLfYoAje6CSKqmGjAYs3OPg.jpg"
+  },
+  {
+   "text": "Переможець DartsNews Club 2026/6 - Овсієнко Євген!\n🥇Овсієнко Є.\n🥈Солтис М.\n🥉Аверін С.\n🥉Бабанін Д.\n1️⃣8️⃣0️⃣х4️⃣ - Овсієнко Є.\n1️⃣8️⃣0️⃣ - Солтис М.\n✅Чекаути 100+:\n1️⃣5️⃣7️⃣ - Овсієнко Є.\n1️⃣1️⃣2️⃣ - Бабанін Д.\n👀",
+   "date": "2026-11-29",
+   "url": "https://t.me/fullbull/13104",
+   "photo": "https://cdn4.telesco.pe/file/TkqSlbLlGTg6mX5n5IWJRQoV8KCkuqyiRhh9ym31K68lMIzJu9GmycaLp3Y4EOv7TpJzNrNtN0pJFZobxrzaeRFb6sq3hz8LU_EXWfFB9er0IC0tr8zny_BYsGbmB_To0KVDRP2OV_-oRPZbkVfDtXk4fsMSRbje0EUX4k-f1notcz8CQoLAdZ7jHo_xc6DDXStdpTcvM9yJfx1SvGyzuW73iUusWM8WlkkFSS8P3oG0158vSU6V5e9rDtzdqp-0oDFHErepwG4cnL6VUwN9XboTzvIJ3TsjVDMhlvmP0J4t3MKMsSxlRnEqESku_n_RABQjB4uB5G0Pmv1DZ2pAZg.jpg"
+  },
+  {
    "text": "Євген Овсієнко встановив новий рекорд київського дартс-клубу «Портер» за кількістю 180 на одному турнірі.",
    "date": "2026-11-28",
    "url": "https://t.me/fullbull/13096",
-   "photo": "https://cdn4.telesco.pe/file/JzAk7XIlctpUPUo_ZQg981DYrcx-ZFuVZKJaTTV4GGbqx9KRfWTTPg_KK9SUZsAQQ21gOc7UNO4a2rw4g4IPg0JT8MslhHraMsvtGXtSQRPYVvMDgtn8_UeJM81_zRAsqBUkGRdiyps5OTiYxZeVjlXP77lkzG99oGg5Ns1lCVjcaSEvVDfJG-FR6ibW8orOs0kd0veP0uPrJ2UsIad_cPUMqwKM7fZhmYTLzHCofGXQ27wywwNitdjp0_OjQG-R3GnqhvYdshkMSG6ixm_RiJsmGau0_pklRM00dEw56kDBajG0dFKZ-JOK2BV-9-Xapk3KomOUtkypOe-s4Rsl7Q.jpg"
+   "photo": "https://cdn4.telesco.pe/file/Y23vGQB1bAiR6SLgqcxFT-Umkz3PEgktygksb1MRQ3OGI0S0BI5QxbfI0DVEoE3HmDK4nxYCzC-IylF_nQNWZPyRyVLcnOnrt2XYhskk5aBeeYKdjziUl80VZWZLra9MhnO0xjHue7jdzs5SDzvxi6FwlaauDyYzxkYE1MuMyrXF7xisyDmisog6n4FOJWErbg0QOp_lSVFimo2ngoNxFmZLBvJOuGSw3lPDhPARR7ro9StDwpjtaK5a95ZOiDezEVrA4xy6t0iAp7e0Q-n2F3CrlQxaoRF02N_ohLc6VmbenmqLtwVnIPcNk2085Qf1waTfTP8U4ZozfoF08X9SPQ.jpg"
   },
   {
    "text": "Підсумковий рейтинг сезону «Дартс-клуб Портер — Осінь 2026».\nПереможець рейтингу - Овсієнко Євген отримує крім титулу переможця сезону, кваліфікаційне місце у київському FullBull Kyiv Masters 2026.",
    "date": "2026-11-28",
    "url": "https://t.me/fullbull/13095",
-   "photo": "https://cdn4.telesco.pe/file/CWQu2obRghxjb4r6kdMOL9sq4-eUt5Bu-eYTHlFK2kCkwhc-WsnBfY4mrufWx9AJFXu2_G8m-yFq6Dl8CcSe3E0HdR3qIQe-kv7QaYS7bC_xxgc3tA_aJ_ux-En546xDf1hzs3P1rv89wa7lvRmHaMvwgrW5WleJjhgbwWg0FFZgzYzg1GLylplb2chhm2FplUYFTsiM13BwrgePs6mQ5jOMI9RMouF2L_p1RTepTVdg7FeM6IQpsZ0QFcl2wh0_hFVKqXR0a0C5DfkQ2XZoLhRLRqMTeFIohaHWF9tIcyW1bvzhgBZTFb9U4OZzS2zhKr8smHPHEH38DzO7qhj_Zw.jpg"
+   "photo": "https://cdn4.telesco.pe/file/ZFm0HCEzciQC6kSWSCxh3CJq-ekBwYpHjlnqm4KadBQy72V_Z0CEKu416biRJb1si7714836DBry0IzPFUOdb2uCPRAJfOk6B-GGPDpX_KesB-chpVvbD9pq3Zz833aLDDVUWCdVKhtEt3ZUBoSLbAFF2S1Z_7IBjQAa4dyrEhTCeMvguIPLFCG6F7OHk7xsmkEmBTOOMrpT3ECVKJpud_-aBwqF-uj_j8CXOj_7c2_R5FyuvdbJMxfHWWLYiUd2sKsmND-in9lfHKiGu-zG_HzIqyQpJVdxYN9RbV-UcTzZtr6gGyOx_H1sfvrh7XrAmk4KAFknQ_IUIFpGkSJm4w.jpg"
   },
   {
    "text": "Виступи українських спортсменів на PDC South East Europe World Championship Qualifier.\nДенис Сенніков🇺🇦 зайшов далі усіх - до стадії ТОП 16 гравців.",
    "date": "2026-11-28",
    "url": "https://t.me/fullbull/13091",
-   "photo": "https://cdn4.telesco.pe/file/MmwQ-SKNXJbe3ZrKVnM0yTkdu3r5hjsdOWhHIWuS6Awqf_A7GWDnEx8FjnBb58DSQa5x0D918qWKvgPdnCCWM9VP-rG5IA8o_kPpbpnpuov0GSND5uty3IMAmxJhlfxOld5blYTY-70qumJpxkSo6b8-BEWnG7aBRUG69EnuZ6EM9Dqh5DqH1taFy8KIc7fZd8etaAMcI-FYR38BQa5vXpNOELsO0aIemL_l1B86BYkdIwBjbluPADvWHSE4I2bx_cLSVTwoxPejvFZPwxVlIw8NlWv7w6dLNreZgowM8wJ-oPszgPOux7SUadBd6Z-1UWyYh7OWe8qgqCdwxDLgrQ.jpg"
-  },
-  {
-   "text": "28 листопада, у словацькому місті Нове Замки проходить PDC South-East Europe World Championship Qualifier — відбірковий турнір до чемпіонату світу з дартсу PDC 2026/27.\n🇺🇦Україну на турнірі представляють п’ять спортсменів, які боротимуться за єдину путівку на чемпіонат світу:\nОмельченко Владислав, Мелашенко Владислав, Гакман Степан, Головень Юрій та Сенніков Деніс.\nДля українських гравців це можливість зробити ще один крок до найвищого рівня світового дартсу та представити Україну на головній сц",
-   "date": "2026-11-28",
-   "url": "https://t.me/fullbull/13084",
-   "photo": "https://cdn4.telesco.pe/file/OMvQ9FMeEbZKgQ_7jc23ID2ovPt1JQROYBGqwc-An1BPN0Z2_X1RGEOVoFqjJKIMHoCSYbwWAmr1c8gMvMrMveVXiZ6CquPwTH-cei4oWYI_ARQdkNqSeq1B3dTyV_AWUg4RPoqqg5ps3yPcOI3jadtd62h8Ts5BtPGFGBhwkeWI2VsX7o1lD11_RMX0S_HrIpsxS3vvRuyCtkv_YOZRn-MowDGGE2-dVw4BfGKOVrkz_JjxwIMJcDh8-y9iXRGFHB6jzjdO4K7LU8u2ksmEuluLcOvWqY7z8DR3MZrwiG5GrdD1hCUBTEIri-EfQaukmS5ps8kEFgo7zKuWIuuOSw.jpg"
+   "photo": "https://cdn4.telesco.pe/file/bLGj8jdF4SRWxGvq82Si9Jj_L_JRi6q-Ljhe-U6mP0PINie0TBx7edxpRX-FXEt832QOa4txDO5Hab5WQezFOOxP5kPUtGg4n92B1NwLcMkOuS3LAx6GNZiyz6dqGFkpV8fdBIFtbp8gGHmg35de033ddWbKNIZPiCSsXvEF2neV1dUfPDY0Rgkr_-GY8e3iW33Wy6LiPanoGRab2vOWvz7xrcq5_8E170JgKd19zx1LO4K7UHuBm66cg8fiv7WKE-pzAIVFZkPP4_3iTl6Ygs_0vYp4BHe6abfXyfv07W0fgtm8fUmt75GP8CDBFR3PaCzBOTtqL2hX9Q-zQhxOig.jpg"
   }
  ],
  "championsRecords": [
@@ -122400,6 +122556,15 @@
   },
   {
    "year": 2011,
+   "category": "команди",
+   "gender": "men",
+   "place": 3,
+   "names": [
+    "Ромашко Віталій"
+   ]
+  },
+  {
+   "year": 2011,
    "category": "пари",
    "gender": "men",
    "place": 3,
@@ -123683,6 +123848,7 @@
  "curatedPlayerNames": [
   "\"rus-ні Реасе-да\"",
   "DаrtsUnіtеd- Vоlуn Аrrоws",
+  "Абдуллаєв Ельдар",
   "Абчугський Олександр",
   "Аванесов Артур",
   "Авдєєнко Андрій",
@@ -123691,6 +123857,7 @@
   "Агневщиков Олег",
   "Агневщиков Юрій",
   "Адамко Тарас",
+  "Азизян Ірина",
   "Акользін Дмитро",
   "Алексане Віта",
   "Алексеєнко Олександр",
@@ -123825,6 +123992,7 @@
   "Верхоляк Любомир",
   "Верхоляк Роман",
   "Виговський Антон",
+  "Виноградов Олександр",
   "Витковський Анатолій",
   "Вишневецький Олег",
   "Вишневський Олег",
@@ -123871,6 +124039,7 @@
   "Гетманцев Олександр",
   "Глаголева Тетяна",
   "Гладка Ірина",
+  "Глобаж Олександр",
   "Глущенко Віталій",
   "Гниденко Валентин",
   "Гнилосир Сергій",
@@ -124016,6 +124185,7 @@
   "Кива Дмитро",
   "Кива Ірина",
   "Кисельов Дмитро",
+  "Кисельов Максим",
   "Клочек Ксенія",
   "Клочко Марина",
   "Клочков Володимир",
@@ -124046,6 +124216,7 @@
   "Кондратюк Сергій",
   "Кондратюк Юлія",
   "Коновалов Олег",
+  "Кононов Юрій",
   "Конопченко Віктор",
   "Конопченко Данило",
   "Конохов Сергій",
@@ -124368,6 +124539,7 @@
   "Приходько Сергій",
   "Приходько Євген",
   "Проданов Віталій",
+  "Пугачов Олександр",
   "Пугіна Єлизавета",
   "Пунцуле Аніта",
   "Пєлєнов Сергій",
@@ -124402,7 +124574,9 @@
   "Рошко Дмитро",
   "Руденко Анна",
   "Рудич",
+  "Ружанський Михайло",
   "Рукавишников Микола",
+  "Рум'янцев Антон",
   "Русанов Андрій",
   "Рутенберг Дмитро",
   "Сабунджуоглу Алі Енвер",
@@ -124574,6 +124748,7 @@
   "Халеєв Костянтин",
   "Ханін Євген",
   "Харченко Тетяна",
+  "Хмара Юлія",
   "Ходаков Владислав",
   "Ходяков Володимир",
   "Ходєєв Микола",
