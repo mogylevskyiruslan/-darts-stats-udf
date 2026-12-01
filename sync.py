@@ -6743,7 +6743,7 @@ def read_league_ids(path=LEAGUES_FILE):
     return ids
 
 
-def _api(path):
+def _api(path, quiet=False):
     """GET до Nakka API з однією повторною спробою; повертає dict або None."""
     for attempt in (0, 1):
         try:
@@ -6751,7 +6751,9 @@ def _api(path):
             time.sleep(0.05)
             return r
         except Exception as e:
-            if attempt:
+            if "400" in str(e):
+                return None   # напр. standings для турніру без груп — не помилка
+            if attempt and not quiet:
                 print(f"    API {path} не вдалося: {e}")
             time.sleep(0.5)
     return None
@@ -6785,6 +6787,14 @@ def build_leagues_file(name_index, canonical_names):
     print(f"  Ліги: {len(ids)} у leagues.txt")
     known = set(CURATED_PLAYER_NAMES)
     cache, match_cache = {}, {}
+    prev_events = {}
+    try:
+        with open(os.path.join(SHARD_DIR, "leagues.json"), encoding="utf-8") as f:
+            for L in json.load(f).get("leagues", []):
+                for e in L.get("events", []):
+                    prev_events[e["tdid"]] = e
+    except Exception:
+        pass
     leagues_out, report_leagues = [], []
     new_names = {}
 
@@ -6819,10 +6829,30 @@ def build_leagues_file(name_index, canonical_names):
                 tdid = ev.get("tdid")
                 status = ev.get("status")
                 completed = status == 40
-                data = fetch_nakka_tournament(tdid, cache)
-                if not data:
-                    rep["problems"].append(f"{tdid}: немає даних (get/stats)")
+                prev = prev_events.get(tdid)
+                if prev and prev.get("completed") and completed:
+                    # завершений етап не змінюється: беремо з попереднього запуску (швидко),
+                    # лише перераховуємо імена — аліаси могли змінитись
+                    for p in prev["players"]:
+                        raw = p.get("raw") or p["name"]
+                        p["name"] = resolve_name(raw, name_index, canonical_names)
+                        p["new"] = p["name"] not in known
+                        if p["new"]:
+                            d = new_names.setdefault(p["name"], {"raw": set(), "events": 0, "leagues": set()})
+                            d["raw"].add(raw); d["events"] += 1; d["leagues"].add(lgid)
+                    for m in prev["matches"]:
+                        m["a"] = resolve_name(m.get("ra") or m["a"], name_index, canonical_names)
+                        m["b"] = resolve_name(m.get("rb") or m["b"], name_index, canonical_names)
+                    events.append(prev)
+                    rep["events"] += 1; rep["completed"] += 1; rep["reused"] = rep.get("reused", 0) + 1
                     continue
+                data = fetch_nakka_tournament(tdid, cache)
+                if not data or not isinstance(data.get("stats"), dict):
+                    if data is not None and not data.get("stats"):
+                        data = {"entries": data.get("entries", {}), "stats": {}}
+                    else:
+                        rep["problems"].append(f"{tdid}: немає даних (get/stats)")
+                        continue
                 names = dict(lentries)
                 names.update(data["entries"])
                 if not data["entries"]:
@@ -6832,7 +6862,7 @@ def build_leagues_file(name_index, canonical_names):
                             if e.get("tpid") and e.get("name"):
                                 names[e["tpid"]] = e["name"]
                 ranks = {}
-                st = _api(f"tournament/standings?tdid={tdid}")
+                st = _api(f"tournament/standings?tdid={tdid}", quiet=True)
                 if st and st.get("result") == 0:
                     _find_ranks(st, ranks)
                 players = []
@@ -6849,7 +6879,7 @@ def build_leagues_file(name_index, canonical_names):
                         d = new_names.setdefault(name, {"raw": set(), "events": 0, "leagues": set()})
                         d["raw"].add(raw); d["events"] += 1; d["leagues"].add(lgid)
                     players.append({
-                        "tpid": tpid, "name": name, "new": is_new,
+                        "tpid": tpid, "name": name, "raw": raw, "new": is_new,
                         "avg": avg, "ton80": stat.get("ton80", 0),
                         "highOut": stat.get("highOut", 0), "highOutCount": stat.get("highOutCount", 0),
                         "bestLeg": stat.get("best", 0),
@@ -6879,7 +6909,7 @@ def build_leagues_file(name_index, canonical_names):
                     if na in EXCLUDED_FROM_STATS_NAMES or nb in EXCLUDED_FROM_STATS_NAMES:
                         continue
                     matches.append({
-                        "a": na, "b": nb, "sa": sa, "sb": sb,
+                        "a": na, "b": nb, "ra": a.get("name") or "", "rb": b.get("name") or "", "sa": sa, "sb": sb,
                         "aa": round(a["allScore"] / a["allDarts"] * 3, 2) if a.get("allScore") is not None else None,
                         "ba": round(b["allScore"] / b["allDarts"] * 3, 2) if b.get("allScore") is not None else None,
                         "ad": a.get("allDarts"), "as": a.get("allScore"), "bd": b.get("allDarts"), "bs": b.get("allScore"),
@@ -6896,6 +6926,8 @@ def build_leagues_file(name_index, canonical_names):
                                 "events": events})
             rep["title"] = title
             rep["ok"] = bool(events)
+            if not lst:
+                rep["problems"].append("ліга без етапів (порожня або недоступна)")
         except Exception as e:
             rep["problems"].append(f"виняток: {e}")
             print(f"    Ліга {lgid}: помилка {e}")
