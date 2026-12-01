@@ -374,20 +374,46 @@
     m.addEventListener('click', function (e) { if (e.target === m || e.target.getAttribute('data-close')) m.remove(); });
     document.body.appendChild(m);
   }
-  // блок «Ліги» для огляду: підсумки + динаміка середнього
-  function lgOverview() {
-    var all = lgVisible().filter(function (x) { return year === 'all' || lgYear(x) === year; });
-    if (!all.length) return '';
-    var sum = function (f) { return all.reduce(function (a, x) { return a + (x.p[f] || 0); }, 0); };
-    var avgs = all.map(function (x) { return x.p.avg; }), mt = sum('match'), mw = sum('winMatch');
-    var best = Math.max.apply(null, all.map(function (x) { return x.p.highOut || 0; }));
-    var pts = all.slice().reverse(), W = 300, H = 70, mn = Math.min.apply(null, avgs), mx = Math.max.apply(null, avgs), sp = mx - mn || 1;
-    var d = pts.map(function (x, i) { return (pts.length > 1 ? 4 + i * (W - 8) / (pts.length - 1) : W / 2).toFixed(1) + ',' + (H - 6 - (x.p.avg - mn) / sp * (H - 12)).toFixed(1); }).join(' ');
-    var chart = pts.length > 1 ? '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:70px;margin:8px 0 0" role="img" aria-label="Динаміка середнього в лігах"><polyline fill="none" stroke="var(--gold,#d4af37)" stroke-width="2" points="' + d + '"/></svg><p class="sub" style="margin:0">Динаміка середнього по етапах: від ' + mn.toFixed(2) + ' до ' + mx.toFixed(2) + '</p>' : '';
-    return '<div class="ms-src site"><div class="ms-srch"><b>🏅 Ліги Nakka</b><span class="ms-badge">авто · leagues</span></div><div class="ms-stats">' +
-      st(all.length, 'етапів ліг') + st((avgs.reduce(function (a, b) { return a + b; }, 0) / avgs.length).toFixed(2), 'середній по етапах') + st(mx.toFixed(2), 'найкращий середній') + st(mt ? mw + ' / ' + mt : '—', 'матчів виграно / зіграно') +
-      st(sum('ton80'), '180') + st(sum('highOutCount'), 'закриттів 100+') + st(best || '—', 'найкраще закриття') + st(all.filter(function (x) { return x.p.place === 1 && x.completed; }).length, 'перемог на етапах') + '</div>' + chart +
-      '<p class="ms-row" style="margin:12px 0 0"><button type="button" class="ms-btn sec sm" data-t="events">Етапи ліг ›</button></p></div>';
+  // динаміка середнього по всіх локальних іграх (ручні + ліги)
+  var lgcMode = 'games', lgcSel = -1, LGP = [];
+  function lgChart(ev, lgs) {
+    var pts = [];
+    ev.forEach(function (e) { if (e.avg_game != null) pts.push({ t: new Date(String(e.event_date).slice(0, 10) + 'T12:00:00').getTime(), a: Number(e.avg_game), n: e.title, src: 'm' }); });
+    lgs.forEach(function (x) { pts.push({ t: x.ts * 1000, a: x.p.avg, n: lgTitle(x), src: 'l', pl: lgPlace(x) }); });
+    if (pts.length < 2) return '';
+    pts.sort(function (x, y) { return x.t - y.t; });
+    var tot = pts.reduce(function (q, x) { return q + x.a; }, 0) / pts.length;
+    // ковзне середнє по 5 ігор
+    pts.forEach(function (x, i) { var w = pts.slice(Math.max(0, i - 4), i + 1); x.ma = w.reduce(function (q, y) { return q + y.a; }, 0) / w.length; });
+    var series;
+    if (lgcMode === 'months') {
+      var by = {}; pts.forEach(function (x) { var d = new Date(x.t), k = d.getFullYear() * 12 + d.getMonth(); (by[k] = by[k] || []).push(x); });
+      series = Object.keys(by).sort(function (x, y) { return x - y; }).map(function (k) { var g = by[k], d = new Date(g[0].t); return { t: g[0].t, a: g.reduce(function (q, y) { return q + y.a; }, 0) / g.length, n: ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'][d.getMonth()] + ' ' + d.getFullYear() + ': ' + g.length + ' ігор', src: 'mo' }; });
+    } else series = pts;
+    LGP = series;
+    var W = 320, H = 150, L = 30, R = 8, T = 10, B = 22, ys = series.map(function (x) { return x.a; });
+    var mn = Math.floor(Math.min.apply(null, ys) - 1), mx = Math.ceil(Math.max.apply(null, ys) + 1), sp = mx - mn || 1;
+    function X(i) { return L + (series.length > 1 ? i * (W - L - R) / (series.length - 1) : (W - L - R) / 2); }
+    function Y(v) { return T + (mx - v) / sp * (H - T - B); }
+    var g = '';
+    for (var k = 0; k <= 3; k++) { var v = mn + sp * k / 3; g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="currentColor" stroke-opacity=".12"/><text x="' + (L - 4) + '" y="' + (Y(v) + 3).toFixed(1) + '" text-anchor="end" font-size="9" fill="currentColor" fill-opacity=".6">' + v.toFixed(1) + '</text>'; }
+    // підписи осі X: рік/місяць
+    var lastLab = ''; series.forEach(function (x, i) { var d = new Date(x.t), lab = d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2); if (lab !== lastLab && (series.length < 14 || d.getMonth() % 3 === 0 || i === 0) && i % Math.max(1, Math.round(series.length / 6)) === 0) { g += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="currentColor" fill-opacity=".6">' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + String(d.getFullYear()).slice(2) + '</text>'; lastLab = lab; } });
+    g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(tot).toFixed(1) + '" y2="' + Y(tot).toFixed(1) + '" stroke="#8b9" stroke-dasharray="4 3" stroke-width="1"/>';
+    var line = series.map(function (x, i) { return X(i).toFixed(1) + ',' + Y(lgcMode === 'months' ? x.a : x.ma).toFixed(1); }).join(' ');
+    g += '<polyline fill="none" stroke="var(--gold,#d4af37)" stroke-width="2.2" points="' + line + '"/>';
+    series.forEach(function (x, i) { g += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(x.a).toFixed(1) + '" r="' + (i === lgcSel ? 5 : 3) + '" fill="' + (x.src === 'l' ? '#4aa3ff' : x.src === 'm' ? '#ff9f43' : 'var(--gold,#d4af37)') + '" fill-opacity="' + (lgcMode === 'months' ? 1 : .85) + '"/><circle data-lgpt="' + i + '" cx="' + X(i).toFixed(1) + '" cy="' + Y(x.a).toFixed(1) + '" r="11" fill="transparent" style="cursor:pointer"/>'; });
+    var sel = lgcSel >= 0 && series[lgcSel] ? series[lgcSel] : null;
+    var info = sel ? '<b>' + sel.a.toFixed(2) + '</b> · ' + esc(sel.n) + (sel.src !== 'mo' ? ' · ' + new Date(sel.t).toLocaleDateString('uk-UA') : '') + (sel.pl ? ' · ' + esc(sel.pl) : '') : 'Торкніться точки, щоб побачити гру';
+    var last5 = pts.slice(-5), prev5 = pts.slice(-10, -5), l5 = last5.reduce(function (q, y) { return q + y.a; }, 0) / last5.length;
+    var trend = prev5.length ? (l5 - prev5.reduce(function (q, y) { return q + y.a; }, 0) / prev5.length) : null;
+    var bestG = pts.reduce(function (q, y) { return y.a > q.a ? y : q; }, pts[0]);
+    return '<div style="margin-top:12px"><div class="ms-row" style="justify-content:space-between"><b style="font-size:14px">📈 Динаміка середнього</b></div>' +
+      '<div class="tr-mode" style="grid-template-columns:1fr 1fr;margin:6px 0"><button type="button" data-lgc="games" class="' + (lgcMode === 'games' ? 'on' : '') + '">По іграх</button><button type="button" data-lgc="months" class="' + (lgcMode === 'months' ? 'on' : '') + '">По місяцях</button></div>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;color:inherit" role="img" aria-label="Динаміка середнього">' + g + '</svg>' +
+      '<p class="sub" style="margin:2px 0 6px;min-height:20px">' + info + '</p>' +
+      '<p class="sub" style="margin:0">' + (lgcMode === 'games' ? 'Лінія: ковзне середнє за 5 ігор · ' : 'Лінія: середній за місяць · ') + 'пунктир: середній за період ' + tot.toFixed(2) + '<br><span style="color:#4aa3ff">●</span> ліги · <span style="color:#ff9f43">●</span> ваші записи</p>' +
+      '<div class="ms-stats" style="margin-top:8px">' + st(l5.toFixed(2), 'останні 5 ігор') + st(trend == null ? '—' : (trend >= 0 ? '▲ +' : '▼ ') + trend.toFixed(2), 'до попередніх 5') + st(bestG.a.toFixed(2), 'найкраща гра · ' + new Date(bestG.t).toLocaleDateString('uk-UA')) + st(pts.length, 'ігор у графіку') + '</div></div>';
   }
 
   // ---------- Огляд ----------
@@ -471,22 +497,24 @@
     var ev = D.events.filter(function (e) { return inY(e.event_date); });
     var done = D.skills.filter(function (k) { return k.status === 'done' && k.done_at && inY(k.done_at); });
     var uniq = {}; ck.forEach(function (c) { uniq[c.value] = 1; });
-    var avgs = ev.map(function (e) { return e.avg_game; }).filter(function (x) { return x != null; });
-    var avg = avgs.length ? (avgs.reduce(function (a, b) { return a + Number(b); }, 0) / avgs.length).toFixed(2) : '—';
-    var lp = 0, lw = 0, c180 = 0, c140 = 0, c100 = 0, best = null, hi = 0;
+    var lgs = lgVisible().filter(function (x) { return inY2(x); });
+    function inY2(x) { return year === 'all' || lgYear(x) === year; }
+    var avgs = ev.map(function (e) { return e.avg_game; }).filter(function (x) { return x != null; }).map(Number).concat(lgs.map(function (x) { return x.p.avg; }));
+    var avg = avgs.length ? (avgs.reduce(function (a, b) { return a + b; }, 0) / avgs.length).toFixed(2) : '—';
+    var lp = 0, lw = 0, c180 = 0, c140 = 0, c100 = 0, best = null, hi = 0, mt = 0, mw = 0;
     ev.forEach(function (e) { lp += e.legs_played || 0; lw += e.legs_won || 0; c180 += e.c180; c140 += e.c140; c100 += e.c100; (e.best_legs || []).forEach(function (b) { if (best == null || b < best) best = b; }); (e.checkouts100 || []).forEach(function (b) { if (b > hi) hi = b; }); });
+    lgs.forEach(function (x) { var q = x.p; lw += q.winLeg || 0; c180 += q.ton80 || 0; c100 += q.highOutCount || 0; mt += q.match || 0; mw += q.winMatch || 0; if (q.bestLeg > 8 && (best == null || q.bestLeg < best)) best = q.bestLeg; if ((q.highOut || 0) > hi) hi = q.highOut; });
     ck.forEach(function (c) { if (c.value > hi) hi = c.value; });
     var sel = '<select class="ms-in" id="ms-year" style="width:auto"><option value="all"' + (year === 'all' ? ' selected' : '') + '>За весь період</option>' + ys.map(function (y) { return '<option' + (y === year ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select>';
     var h = '<div class="ms-row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:17px">' + (year === 'all' ? 'Моя статистика · весь період' : 'Моя статистика · ' + year) + '</b>' + sel + '</div>' +
       '<p class="sub" style="margin:0 0 12px">У вас три окремі статистики. Вони не змішуються: різні джерела даних.</p>';
     h += siteBlock();
-    h += lgOverview();
-    h += '<div class="ms-src local"><div class="ms-srch"><b>🏆 Локальні турніри та зустрічі</b><span class="ms-badge">вручну · ваші записи</span></div>' +
-      '<p class="sub" style="margin:2px 0 10px">Те, що ви вносите самі: журнал ігор, таблиця закриттів, щоденник саморозвитку.</p><div class="ms-stats">' +
-      st(ev.length, 'ігор / турнірів у журналі') + st(avg, 'середній за гру') + st(lw + ' / ' + lp, 'леги виграно / зіграно') + st(c180 + ' · ' + c140 + ' · ' + c100, '180 · 140+ · 100+') +
+    h += '<div class="ms-src local"><div class="ms-srch"><b>🏆 Локальні турніри та зустрічі</b><span class="ms-badge">вручну + ліги Nakka</span></div>' +
+      '<p class="sub" style="margin:2px 0 10px">Усе, що ви граєте поза всеукраїнськими турнірами: ваші записи вручну та етапи ліг Nakka (додаються самі). Рахується разом.</p><div class="ms-stats">' +
+      st(ev.length + lgs.length, 'ігор / турнірів (' + ev.length + ' ваших + ' + lgs.length + ' ліг)') + st(avg, 'середній за гру') + st(lp ? lw + ' / ' + lp : String(lw), lp ? 'леги виграно / зіграно' : 'легів виграно') + (mt ? st(mw + ' / ' + mt, 'матчі виграно / зіграно (ліги)') : '') + st(c180 + ' · ' + c140 + ' · ' + c100, '180 · 140+ · 100+') +
       st(Object.keys(uniq).length + ' / ' + VALUES.length, 'різних закриттів у таблиці') + st(ck.length, 'усіх закриттів') + st(hi || '—', 'найвище закриття') + st(best != null ? best + ' дрот.' : '—', 'найкращий лег') +
       st(done.length, 'опанованих навичок') + '</div>' +
-      '<p class="ms-row" style="margin:12px 0 0"><button type="button" class="ms-btn sec sm" data-t="events">Журнал ігор ›</button><button type="button" class="ms-btn sec sm" data-t="checkouts">Таблиця закриттів ›</button><button type="button" class="ms-btn sec sm" data-t="skills">Щоденник ›</button></p></div>';
+      lgChart(ev, lgs) + '<p class="ms-row" style="margin:12px 0 0"><button type="button" class="ms-btn sec sm" data-t="events">Журнал ігор ›</button><button type="button" class="ms-btn sec sm" data-t="checkouts">Таблиця закриттів ›</button><button type="button" class="ms-btn sec sm" data-t="skills">Щоденник ›</button></p></div>';
     var tr = EXT.filter(function (x) { return x.overview; }).map(function (x) { return x.overview(year); }).join('');
     h += '<div class="ms-src train"><div class="ms-srch"><b>🎯 Тренування</b><span class="ms-badge">із тренувань у кабінеті</span></div>' +
       '<p class="sub" style="margin:2px 0 10px">Рахується з ваших тренувальних легів і вправ: 501DO, з тінню, 170+1, 60+10−1, сектор.</p>' + (tr || '<p class="sub">Ще немає тренувань за цей період.</p>') + '</div>';
@@ -545,7 +573,7 @@
   // ---------- Ігри ----------
   var evEdit = null;
   function viewEvents() {
-    var w = canWrite(), h = lgList();
+    var w = canWrite(), h = '';
     if (w) {
       var E = evEdit ? D.events.filter(function (x) { return x.id === evEdit; })[0] : null;
       function ev(k, d) { return E && E[k] != null ? esc(String(E[k])) : (d === undefined ? '' : d); }
@@ -565,12 +593,25 @@
         '<label class="w">Нотатки<input class="ms-in" name="notes" maxlength="500" value="' + ev('notes') + '"></label>' +
         '<div class="w ms-row"><button class="ms-btn" type="submit">' + (E ? 'Зберегти зміни' : 'Зберегти') + '</button>' + (E ? '<button class="ms-btn sec" type="button" data-evcancel="1">Скасувати</button>' : '') + '</div></form></div>';
     }
-    h += '<div class="ms-card"><b>Журнал</b>' + (D.events.length ? D.events.map(function (e) {
-      return '<div class="ms-item"><div><b>' + esc(e.title) + '</b> · ' + fmtDate(e.event_date) + '<small>' +
-        [e.avg_game != null ? 'сер. гра ' + e.avg_game : '', e.avg_tournament != null ? 'сер. турнір ' + e.avg_tournament : '', e.legs_played != null ? 'леги ' + (e.legs_won || 0) + '/' + e.legs_played : '',
-        '180: ' + e.c180 + ' · 140+: ' + e.c140 + ' · 100+: ' + e.c100, (e.checkouts100 || []).length ? 'закриття 100+: ' + e.checkouts100.join(', ') : '', e.bull_checkouts ? 'булл: ' + e.bull_checkouts : '', (e.best_legs || []).length ? 'найкращі леги: ' + e.best_legs.join(', ') : '', e.notes || ''].filter(Boolean).map(esc).join(' · ') + '</small></div>' +
-        (w ? '<button class="ms-x" data-evedit="' + e.id + '" type="button" title="Редагувати цей запис">✏️</button><button class="ms-x" data-delev="' + e.id + '" type="button" title="Видалити цей запис">🗑</button>' : '') + '</div>';
-    }).join('') : '<p class="sub">Поки порожньо.</p>') + '</div>';
+    var lall = lgMine(), items = [];
+    D.events.forEach(function (e) { items.push({ t: new Date(String(e.event_date).slice(0, 10) + 'T12:00:00').getTime(), m: e }); });
+    lgVisible().forEach(function (x) { items.push({ t: x.ts * 1000, l: x }); });
+    items.sort(function (x, y) { return y.t - x.t; });
+    var nHidL = lgHidden().filter(function (id) { return lall.some(function (x) { return x.id === id; }); }).length;
+    h += '<div class="ms-card"><b>Журнал ігор</b>' + (lall.length ? '<p class="sub" style="margin:4px 0 8px">Ваші записи та етапи ліг Nakka (🏅, додаються самі) в одному списку. Торкніться етапу ліги, щоб побачити статистику. 🙈 ховає запис тільки у вас.</p><div class="tr-mode" style="grid-template-columns:1fr 1fr;margin:0 0 8px"><button type="button" data-lgf="all" class="' + (lgDone ? '' : 'on') + '">Усі етапи</button><button type="button" data-lgf="done" class="' + (lgDone ? 'on' : '') + '">Лише завершені ліги</button></div>' : '') +
+      (items.length ? items.map(function (it) {
+        if (it.l) {
+          var x = it.l, q = x.p;
+          return '<div class="ms-item" style="cursor:pointer" data-lg="' + esc(x.id) + '"><div><b>🏅 ' + esc(lgTitle(x)) + '</b> · ' + esc(x.date) + (x.completed ? '' : ' <span class="ms-badge">триває</span>') +
+            '<small>' + esc(lgPlace(x)) + ' · сер. ' + q.avg + (q.match ? ' · матчі ' + q.winMatch + '/' + q.match : '') + (q.ton80 ? ' · 180: ' + q.ton80 : '') + '</small></div><button class="ms-x" data-lghide="' + esc(x.id) + '" type="button" title="Сховати цей етап">🙈</button></div>';
+        }
+        var e = it.m;
+        return '<div class="ms-item"><div><b>' + esc(e.title) + '</b> · ' + fmtDate(e.event_date) + '<small>' +
+          [e.avg_game != null ? 'сер. гра ' + e.avg_game : '', e.avg_tournament != null ? 'сер. турнір ' + e.avg_tournament : '', e.legs_played != null ? 'леги ' + (e.legs_won || 0) + '/' + e.legs_played : '',
+          '180: ' + e.c180 + ' · 140+: ' + e.c140 + ' · 100+: ' + e.c100, (e.checkouts100 || []).length ? 'закриття 100+: ' + e.checkouts100.join(', ') : '', e.bull_checkouts ? 'булл: ' + e.bull_checkouts : '', (e.best_legs || []).length ? 'найкращі леги: ' + e.best_legs.join(', ') : '', e.notes || ''].filter(Boolean).map(esc).join(' · ') + '</small></div>' +
+          (w ? '<button class="ms-x" data-evedit="' + e.id + '" type="button" title="Редагувати цей запис">✏️</button><button class="ms-x" data-delev="' + e.id + '" type="button" title="Видалити цей запис">🗑</button>' : '') + '</div>';
+      }).join('') : '<p class="sub">Поки порожньо.</p>') +
+      (nHidL ? '<p style="margin:10px 0 0"><button type="button" class="ms-btn sec sm" data-lgunhide="1">Показати сховані етапи ліг (' + nHidL + ')</button></p>' : '') + '</div>';
     return h;
   }
   function saveEvent(form) {
@@ -701,8 +742,10 @@
 
   sec.addEventListener('click', function (e) {
     var t = e.target;
-    var b = t.closest('[data-prof],[data-t],[data-a],[data-v],[data-cm],[data-delev-co],[data-evedit],[data-evcancel],[data-delev],[data-lg],[data-lghide],[data-lgunhide],[data-lgf],[data-skdone],[data-skopen],[data-skdel]'); if (!b) return;
-    if (b.hasAttribute('data-lghide')) { var lid = b.getAttribute('data-lghide'); var lh = lgHidden(); if (lh.indexOf(lid) < 0) lh.push(lid); lgSetHidden(lh); LGM = null; render(); toast('Сховано. Повернути можна кнопкою «Показати сховані»', function () { lgSetHidden(lgHidden().filter(function (z) { return z !== lid; })); render(); }); }
+    var b = t.closest('[data-prof],[data-t],[data-a],[data-v],[data-cm],[data-delev-co],[data-evedit],[data-evcancel],[data-delev],[data-lgpt],[data-lgc],[data-lg],[data-lghide],[data-lgunhide],[data-lgf],[data-skdone],[data-skopen],[data-skdel]'); if (!b) return;
+    if (b.hasAttribute('data-lgc')) { lgcMode = b.getAttribute('data-lgc'); lgcSel = -1; render(); }
+    else if (b.hasAttribute('data-lgpt')) { var pi = Number(b.getAttribute('data-lgpt')); lgcSel = lgcSel === pi ? -1 : pi; var sy = window.scrollY; render(); window.scrollTo(0, sy); }
+    else if (b.hasAttribute('data-lghide')) { var lid = b.getAttribute('data-lghide'); var lh = lgHidden(); if (lh.indexOf(lid) < 0) lh.push(lid); lgSetHidden(lh); LGM = null; render(); toast('Сховано. Повернути можна кнопкою «Показати сховані»', function () { lgSetHidden(lgHidden().filter(function (z) { return z !== lid; })); render(); }); }
     else if (b.hasAttribute('data-lgunhide')) { lgSetHidden([]); render(); }
     else if (b.hasAttribute('data-lgf')) { lgDone = b.getAttribute('data-lgf') === 'done'; try { localStorage.setItem('ms_lgdone', lgDone ? '1' : '0'); } catch (x) {} render(); }
     else if (b.hasAttribute('data-lg')) lgModal(b.getAttribute('data-lg'));
