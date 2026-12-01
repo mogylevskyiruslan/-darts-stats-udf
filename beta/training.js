@@ -52,6 +52,7 @@
     '.bd-big{display:flex;gap:0;overflow:hidden;border:1px solid var(--line);border-top:0}',
     '.bd-p{flex:1;min-width:0;text-align:center;padding:8px 4px 6px;background:var(--panel);color:var(--cream)}.bd-p.on{background:var(--gold);color:#161c46}',
     '.bd-p .v{font:800 52px/1.05 Montserrat,Inter,sans-serif}.bd-p .t{font-size:11px;opacity:.8;font-weight:600}',
+    '.tr-flash{position:fixed;z-index:99999;pointer-events:none;background:rgba(255,255,255,.55);box-shadow:0 0 0 4px #fff,0 0 22px 6px rgba(252,194,2,.95);animation:trfl .5s ease-out forwards}@keyframes trfl{0%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1)}}',
     '.tr-live:not(.tr-fs) .tr-top{font-size:17px;font-weight:800;color:var(--text);margin-bottom:10px}.tr-live:not(.tr-fs) .tr-top>span:last-child{font:800 20px Montserrat,Inter,sans-serif;color:var(--gold);white-space:nowrap}',
     '.tr-live:not(.tr-fs) .tr-prog{margin:14px 0 6px}.tr-live:not(.tr-fs) .tr-prog .seg{gap:5px;margin-bottom:10px}.tr-live:not(.tr-fs) .tr-prog .seg i{height:16px;border-radius:8px}.tr-live:not(.tr-fs) .tr-prog b{font:800 24px Montserrat,Inter,sans-serif}.tr-live:not(.tr-fs) .tr-prog span{font-size:15px}',
     '.tr-live:not(.tr-fs) .tr-last{gap:8px;min-height:40px;margin:10px 0}.tr-live:not(.tr-fs) .tr-last span{font:800 20px Inter,sans-serif;padding:7px 15px;border-radius:12px}',
@@ -897,6 +898,15 @@
     el.innerHTML = res.map(function (x) { return '<button type="button" data-tr="du-pick" data-n="' + esc(x.n) + '"><span>' + esc(x.n) + '</span>' + (x.c ? '<i>кабінет</i>' : '') + '</button>'; }).join('');
   }
   function duHint(n) { n = (n || '').trim(); if (!n) return 'Підказка: гравці з позначкою «кабінет» отримають матч на підтвердження.'; return isMember(n) ? '✓ У цього гравця є кабінет: після матчу його можна буде надіслати на підтвердження.' : 'Суперник без кабінету: матч збережеться лише у вас.'; }
+  // коротка яскрава підсвітка натиснутої кнопки (для людей зі слабким зором); окремий шар, тож не зникає при перемальовуванні екрана
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest('.tr-live button, .tr-live [data-tr], .tr-live [data-dx]');
+    if (!b || b.disabled) return;
+    var r = b.getBoundingClientRect(); if (!r.width) return;
+    var f = document.createElement('div'); f.className = 'tr-flash';
+    f.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;border-radius:' + (getComputedStyle(b).borderRadius || '12px');
+    document.body.appendChild(f); setTimeout(function () { f.remove(); }, 520);
+  }, true);
   document.addEventListener('focusin', function (e) { if (e.target.id === 'du-name' && DU.setup) duSuggest(); });
   document.addEventListener('click', function (e) { if (!e.target.closest('#du-sg') && e.target.id !== 'du-name') { var sg = document.getElementById('du-sg'); if (sg) sg.innerHTML = ''; } });
   document.addEventListener('input', function (e) { if (e.target.id === 'du-name' && DU.setup) { duSuggest(); DU.setup.name = e.target.value; var b = document.getElementById('du-f1'); if (b) b.textContent = e.target.value.trim() || 'Суперник'; var hh = document.getElementById('du-hint'); if (hh) hh.textContent = duHint(e.target.value); } });
