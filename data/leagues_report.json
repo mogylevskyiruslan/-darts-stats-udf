@@ -1,0 +1,2427 @@
+{
+ "leagues": [
+  {
+   "lgid": "lg_B48f_2813",
+   "title": "Cherkasy Ranking 2026",
+   "events": 10,
+   "completed": 10,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_omGX_8432",
+   "title": "",
+   "events": 0,
+   "completed": 0,
+   "ok": false,
+   "problems": [
+    "виняток: 'list' object has no attribute 'items'"
+   ]
+  },
+  {
+   "lgid": "lg_Cr7H_8676",
+   "title": "Ukrainian Ladies Online Ligue 2026",
+   "events": 11,
+   "completed": 10,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_Qdwt_2169",
+   "title": "Ukrainian Cyber Darts League",
+   "events": 6,
+   "completed": 1,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_ENLC_5144",
+   "title": "Open Cup Ukrainian Online 2026",
+   "events": 11,
+   "completed": 10,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_AEga_2797",
+   "title": "Open Cup Ukrainian Online 2025",
+   "events": 12,
+   "completed": 12,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_R3CQ_9959",
+   "title": "Ukrainian Ladies Online Ligue 2025",
+   "events": 12,
+   "completed": 12,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_57lb_2501",
+   "title": "Ukrainian Ladies Online Ligue 2024",
+   "events": 12,
+   "completed": 12,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_xYEv_1986",
+   "title": "Porter Summer 🌞 2026",
+   "events": 10,
+   "completed": 10,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_lYgO_3348",
+   "title": "Porter PUB 2026",
+   "events": 16,
+   "completed": 16,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_iadv_5085",
+   "title": "Porter PUB autumn 2025",
+   "events": 10,
+   "completed": 10,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_K9SP_6547",
+   "title": "Porter Summer 2025",
+   "events": 10,
+   "completed": 10,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_cFcs_3077",
+   "title": "Kyiv Porter Spring 2024",
+   "events": 8,
+   "completed": 8,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_cEO9_3660",
+   "title": "ПАБ Портер Осінь 2026",
+   "events": 11,
+   "completed": 11,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_XNPO_4224",
+   "title": "Київ Портер Літо 2024",
+   "events": 13,
+   "completed": 13,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_Du7T_6608",
+   "title": "Портер Зима 2024/25",
+   "events": 10,
+   "completed": 10,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_HuBv_3876",
+   "title": "Портер Осінь 2024",
+   "events": 9,
+   "completed": 9,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_lR4N_2090",
+   "title": "Портер  Зима 2023/24",
+   "events": 10,
+   "completed": 10,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_qWjF_8540",
+   "title": "Портер Літо 2024",
+   "events": 0,
+   "completed": 0,
+   "ok": false,
+   "problems": []
+  },
+  {
+   "lgid": "lg_zNVF_9193",
+   "title": "O'Brien's tour Kyiv 2026",
+   "events": 43,
+   "completed": 43,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_XCQA_8744",
+   "title": "FullBull Series 2026",
+   "events": 25,
+   "completed": 25,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_1CEe_0818",
+   "title": "FullBull Series 2025",
+   "events": 25,
+   "completed": 25,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_buJf_9832",
+   "title": "FullBull Series 2024",
+   "events": 28,
+   "completed": 28,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_DiTo_2952",
+   "title": "Lemberg Darts Club",
+   "events": 21,
+   "completed": 21,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_SexV_5877",
+   "title": "Odessa Sharks League 01.07.26-02.10.26",
+   "events": 10,
+   "completed": 10,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_EPO3_5488",
+   "title": "Odessa Sharks League 15.10.26-24.12.26",
+   "events": 6,
+   "completed": 5,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_0aG9_0231",
+   "title": "Poltava league 2025",
+   "events": 24,
+   "completed": 24,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "lgid": "lg_EYOC_8223",
+   "title": "PODL2026",
+   "events": 6,
+   "completed": 5,
+   "ok": true,
+   "problems": []
+  }
+ ],
+ "newNames": [
+  {
+   "name": "Martin",
+   "raw": [
+    "Martin"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_zNVF_9193"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Nauris",
+   "raw": [
+    "Nauris"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_EPO3_5488"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Paladin",
+   "raw": [
+    "Paladin"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_ENLC_5144"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Ramy Dridi",
+   "raw": [
+    "Ramy Dridi"
+   ],
+   "events": 9,
+   "leagues": [
+    "lg_lYgO_3348"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Riaan Roux",
+   "raw": [
+    "Riaan Roux"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_AEga_2797"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Soul Deen",
+   "raw": [
+    "Soul Deen"
+   ],
+   "events": 13,
+   "leagues": [
+    "lg_EPO3_5488",
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Yanenko Serhii",
+   "raw": [
+    "Yanenko Serhii"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_AEga_2797",
+    "lg_ENLC_5144"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Євген Логоша",
+   "raw": [
+    "Євген Логоша"
+   ],
+   "events": 17,
+   "leagues": [
+    "lg_1CEe_0818",
+    "lg_HuBv_3876",
+    "lg_buJf_9832"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Івасюк Тимофій",
+   "raw": [
+    "Івасюк Тимофій"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_Qdwt_2169"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Ігнатюк Наталья",
+   "raw": [
+    "Ігнатюк Наталья"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_ENLC_5144"
+   ],
+   "similarTo": [
+    "Ігнатюк Наталія"
+   ]
+  },
+  {
+   "name": "Аверін Богдан",
+   "raw": [
+    "Аверін Богдан"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_xYEv_1986"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Ананеко Альона",
+   "raw": [
+    "Ананеко Альона"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_AEga_2797"
+   ],
+   "similarTo": [
+    "Ананенко Альона"
+   ]
+  },
+  {
+   "name": "Ананенко/Жадан",
+   "raw": [
+    "Ананенко/Жадан"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Ананенко/Коломієць",
+   "raw": [
+    "Ананенко/Коломієць"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Анастасія Бессонова",
+   "raw": [
+    "Анастасія Бессонова"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_HuBv_3876"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Андрій Ковальов",
+   "raw": [
+    "Андрій Ковальов"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_HuBv_3876"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Андрій Попков",
+   "raw": [
+    "Андрій Попков"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_ENLC_5144"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Бадовський Сергій",
+   "raw": [
+    "Бадовський Сергій"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": [
+    "Градовий Сергій"
+   ]
+  },
+  {
+   "name": "Бендрик/Орловський",
+   "raw": [
+    "Бендрик/Орловський"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Бершак Єлізавета",
+   "raw": [
+    "Бершак Єлізавета"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_Cr7H_8676"
+   ],
+   "similarTo": [
+    "Бершак Єлизавета"
+   ]
+  },
+  {
+   "name": "Бублик Вʼячеслав",
+   "raw": [
+    "Бублик Вʼячеслав"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": [
+    "Бублик В'ячеслав"
+   ]
+  },
+  {
+   "name": "Бутов Олександ",
+   "raw": [
+    "Бутов Олександ"
+   ],
+   "events": 5,
+   "leagues": [
+    "lg_B48f_2813"
+   ],
+   "similarTo": [
+    "Бутов Олександр",
+    "Луков Олександр"
+   ]
+  },
+  {
+   "name": "Білокінь Валерій",
+   "raw": [
+    "Білокінь Валерій"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Білоус Жана",
+   "raw": [
+    "Білоус Жана"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_R3CQ_9959"
+   ],
+   "similarTo": [
+    "Білоус Жанна",
+    "Білоус Іван"
+   ]
+  },
+  {
+   "name": "Білянський Віталій",
+   "raw": [
+    "Білянський Віталій"
+   ],
+   "events": 6,
+   "leagues": [
+    "lg_AEga_2797",
+    "lg_ENLC_5144"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Вадім Ледєньов",
+   "raw": [
+    "Вадім Ледєньов"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_HuBv_3876"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Валерий Петухов",
+   "raw": [
+    "Валерий Петухов"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Валерій",
+   "raw": [
+    "Валерiй"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Валерій Дзябура",
+   "raw": [
+    "Валерій Дзябура"
+   ],
+   "events": 8,
+   "leagues": [
+    "lg_HuBv_3876"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Валерій Петухов",
+   "raw": [
+    "Валерiй Петухов"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Вишняков Артур",
+   "raw": [
+    "Вишняков Артур"
+   ],
+   "events": 7,
+   "leagues": [
+    "lg_Du7T_6608",
+    "lg_XNPO_4224",
+    "lg_lR4N_2090"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Влад Цілуйко",
+   "raw": [
+    "Влад Цілуйко"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_1CEe_0818"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Возіков Василь",
+   "raw": [
+    "Возіков Василь"
+   ],
+   "events": 16,
+   "leagues": [
+    "lg_AEga_2797",
+    "lg_ENLC_5144"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Володимир Грабінський",
+   "raw": [
+    "Володимир Грабінський"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_HuBv_3876"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Володимир Хоміч",
+   "raw": [
+    "Володимир Хоміч"
+   ],
+   "events": 4,
+   "leagues": [
+    "lg_EYOC_8223"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Віталій Глущенко",
+   "raw": [
+    "Віталій Глущенко"
+   ],
+   "events": 4,
+   "leagues": [
+    "lg_EYOC_8223"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Гавриленко /Капран",
+   "raw": [
+    "Гавриленко /Капран"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Глущенко Наталія",
+   "raw": [
+    "Глущенко Наталія"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": [
+    "Глущенко Віталій"
+   ]
+  },
+  {
+   "name": "Гомелюк Олександр",
+   "raw": [
+    "Гомелюк Олександр"
+   ],
+   "events": 61,
+   "leagues": [
+    "lg_AEga_2797",
+    "lg_ENLC_5144",
+    "lg_K9SP_6547",
+    "lg_Qdwt_2169",
+    "lg_XCQA_8744",
+    "lg_cEO9_3660",
+    "lg_iadv_5085",
+    "lg_lYgO_3348",
+    "lg_xYEv_1986"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Гомелюк Юля",
+   "raw": [
+    "Гомелюк Юля"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_lYgO_3348"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Гончаренко Вадім",
+   "raw": [
+    "Гончаренко Вадім"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_B48f_2813"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Горай Максим",
+   "raw": [
+    "Горай Максим"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_lYgO_3348"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Горай Максим син",
+   "raw": [
+    "Горай Максим син"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_lYgO_3348"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Деніс Григоренко",
+   "raw": [
+    "Деніс Григоренко"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_HuBv_3876"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Десинський Максим Олександрович",
+   "raw": [
+    "Десинський Максим Олександрович"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_AEga_2797"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Дзябура Валерій",
+   "raw": [
+    "Дзябура Валерій"
+   ],
+   "events": 82,
+   "leagues": [
+    "lg_Du7T_6608",
+    "lg_K9SP_6547",
+    "lg_XNPO_4224",
+    "lg_cEO9_3660",
+    "lg_cFcs_3077",
+    "lg_iadv_5085",
+    "lg_lR4N_2090",
+    "lg_lYgO_3348",
+    "lg_xYEv_1986"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Дмитро Михалевич",
+   "raw": [
+    "Дмитро Михалевич"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_EPO3_5488",
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Дриди Рами",
+   "raw": [
+    "Дриди Рами"
+   ],
+   "events": 9,
+   "leagues": [
+    "lg_cEO9_3660",
+    "lg_xYEv_1986"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Дриди Сайфдин",
+   "raw": [
+    "Дриди Сайфдин"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_xYEv_1986"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Дубовенко Валерій",
+   "raw": [
+    "Дубовенко Валерiй"
+   ],
+   "events": 8,
+   "leagues": [
+    "lg_EPO3_5488",
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Діденко Ксюша",
+   "raw": [
+    "Діденко Ксюша"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_AEga_2797"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Дімкова Ольга",
+   "raw": [
+    "Дімкова Ольга"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_iadv_5085"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Евгений Окулицкий",
+   "raw": [
+    "Евгений Окулицкий"
+   ],
+   "events": 4,
+   "leagues": [
+    "lg_EYOC_8223"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Евгеній Окулицкий",
+   "raw": [
+    "Евгеній Окулицкий"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_EYOC_8223"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Еременко Віктор",
+   "raw": [
+    "Еременко Віктор"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Жадан Надія",
+   "raw": [
+    "Жадан Надія"
+   ],
+   "events": 6,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Жигура/Тарасюк",
+   "raw": [
+    "Жигура/Тарасюк"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Жук Станіслав",
+   "raw": [
+    "Жук Станіслав"
+   ],
+   "events": 4,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Забашта Станіслав",
+   "raw": [
+    "Забашта Станіслав"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Забрудська Марина",
+   "raw": [
+    "Забрудська Марина"
+   ],
+   "events": 4,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Заєць Тетяна",
+   "raw": [
+    "Заєць Тетяна"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Казирід Валерія",
+   "raw": [
+    "Казирід Валерія"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Казирід/Забрудська",
+   "raw": [
+    "Казирід/Забрудська"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Калмурзаєва Аня",
+   "raw": [
+    "Калмурзаєва Аня"
+   ],
+   "events": 5,
+   "leagues": [
+    "lg_EPO3_5488",
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Калмурзаєва Ганна",
+   "raw": [
+    "Калмурзаєва Ганна"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Каменчук Богдан",
+   "raw": [
+    "Каменчук Богдан"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Капран/Гавриленко",
+   "raw": [
+    "Капран/Гавриленко"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Кобець Тарас",
+   "raw": [
+    "Кобець Тарас"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_Qdwt_2169"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Ковальчук Дарʼя",
+   "raw": [
+    "Ковальчук Дарʼя"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_Cr7H_8676"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Ковальчук Дарья",
+   "raw": [
+    "Ковальчук Дарья"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_Qdwt_2169"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Коломиець Андрей",
+   "raw": [
+    "Коломиець Андрей"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_EYOC_8223"
+   ],
+   "similarTo": [
+    "Коломієць Андрій"
+   ]
+  },
+  {
+   "name": "Коломиєць Андрей",
+   "raw": [
+    "Коломиєць Андрей"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_EYOC_8223"
+   ],
+   "similarTo": [
+    "Коломієць Андрій"
+   ]
+  },
+  {
+   "name": "Коломієць Вероніка",
+   "raw": [
+    "Коломієць Вероніка"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_0aG9_0231",
+    "lg_Cr7H_8676"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Коломієць/Десинський",
+   "raw": [
+    "Коломієць/Десинський"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Коломієць/Жадан",
+   "raw": [
+    "Коломієць/Жадан"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Коломієць/Чайковський",
+   "raw": [
+    "Коломієць/Чайковський"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Конопляна Ольга",
+   "raw": [
+    "Конопляна Ольга"
+   ],
+   "events": 46,
+   "leagues": [
+    "lg_57lb_2501",
+    "lg_AEga_2797",
+    "lg_B48f_2813",
+    "lg_Cr7H_8676",
+    "lg_ENLC_5144",
+    "lg_K9SP_6547",
+    "lg_R3CQ_9959",
+    "lg_lYgO_3348"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Конопляна Оля",
+   "raw": [
+    "Конопляна Оля"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_zNVF_9193"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Корбʼяк Ігор",
+   "raw": [
+    "Корбʼяк Ігор"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_DiTo_2952"
+   ],
+   "similarTo": [
+    "Корб'як Ігор"
+   ]
+  },
+  {
+   "name": "Кордиш Олександр",
+   "raw": [
+    "Кордиш Олександр"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_cEO9_3660"
+   ],
+   "similarTo": [
+    "Гриб Олександр"
+   ]
+  },
+  {
+   "name": "Костянтин Боцюн",
+   "raw": [
+    "Костянтин Боцюн"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_ENLC_5144"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Кріпак Юрій",
+   "raw": [
+    "Кріпак Юрій"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Кузовкин Сергій",
+   "raw": [
+    "Кузовкин Сергій"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_cFcs_3077"
+   ],
+   "similarTo": [
+    "Кузовкін Сергій"
+   ]
+  },
+  {
+   "name": "Кулумбегова Олена",
+   "raw": [
+    "Кулумбегова Олена"
+   ],
+   "events": 4,
+   "leagues": [
+    "lg_0aG9_0231",
+    "lg_R3CQ_9959"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Курочкін Роман",
+   "raw": [
+    "Курочкін Роман"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_Qdwt_2169"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Кучик Максим",
+   "raw": [
+    "Кучик Максим"
+   ],
+   "events": 5,
+   "leagues": [
+    "lg_0aG9_0231",
+    "lg_ENLC_5144"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Лагутин Андрій",
+   "raw": [
+    "Лагутин Андрій"
+   ],
+   "events": 16,
+   "leagues": [
+    "lg_cEO9_3660",
+    "lg_iadv_5085",
+    "lg_lYgO_3348",
+    "lg_xYEv_1986",
+    "lg_zNVF_9193"
+   ],
+   "similarTo": [
+    "Лагутін Андрій"
+   ]
+  },
+  {
+   "name": "Ломоносов Максим",
+   "raw": [
+    "Ломоносов Максим"
+   ],
+   "events": 9,
+   "leagues": [
+    "lg_ENLC_5144"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Лях Світалана",
+   "raw": [
+    "Лях Світалана"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_Cr7H_8676",
+    "lg_R3CQ_9959"
+   ],
+   "similarTo": [
+    "Лях Світлана"
+   ]
+  },
+  {
+   "name": "Лєдєньов Вадим",
+   "raw": [
+    "Лєдєньов Вадим"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_cFcs_3077"
+   ],
+   "similarTo": [
+    "Ледєньов Вадим"
+   ]
+  },
+  {
+   "name": "Ліза Бершак",
+   "raw": [
+    "Ліза Бершак"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_1CEe_0818"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Макарець Денис",
+   "raw": [
+    "Макарець Денис"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_B48f_2813"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Максим Забуга",
+   "raw": [
+    "Максим Забуга"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_1CEe_0818"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Максим Ломоносов",
+   "raw": [
+    "Максим Ломоносов"
+   ],
+   "events": 4,
+   "leagues": [
+    "lg_AEga_2797",
+    "lg_ENLC_5144"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Максим Медведєв",
+   "raw": [
+    "Максим Медведєв"
+   ],
+   "events": 18,
+   "leagues": [
+    "lg_1CEe_0818",
+    "lg_HuBv_3876"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Малига Юрій",
+   "raw": [
+    "Малига Юрій"
+   ],
+   "events": 6,
+   "leagues": [
+    "lg_XCQA_8744",
+    "lg_lYgO_3348",
+    "lg_xYEv_1986"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Малюк Людмила",
+   "raw": [
+    "Малюк Людмила"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_XNPO_4224"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Матийцов Ростислав",
+   "raw": [
+    "Матийцов Ростислав"
+   ],
+   "events": 4,
+   "leagues": [
+    "lg_EYOC_8223"
+   ],
+   "similarTo": [
+    "Матійцов Ростислав"
+   ]
+  },
+  {
+   "name": "Матійцов Ростислав Ігорович",
+   "raw": [
+    "Матійцов Ростислав Ігорович"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": [
+    "Матійцов Ростислав"
+   ]
+  },
+  {
+   "name": "Мачоган Юлія",
+   "raw": [
+    "Мачоган Юлія"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_XNPO_4224"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Мельник Олександр",
+   "raw": [
+    "Мельник Олександр"
+   ],
+   "events": 5,
+   "leagues": [
+    "lg_EPO3_5488",
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "МельниченкоОксана",
+   "raw": [
+    "МельниченкоОксана"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_SexV_5877"
+   ],
+   "similarTo": [
+    "Мельниченко Оксана"
+   ]
+  },
+  {
+   "name": "Мерний Євген",
+   "raw": [
+    "Мерний Євген"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_EPO3_5488",
+    "lg_SexV_5877"
+   ],
+   "similarTo": [
+    "Мєрний Євген"
+   ]
+  },
+  {
+   "name": "Московенко Максим",
+   "raw": [
+    "Московенко Максим"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": [
+    "Мороко Максим"
+   ]
+  },
+  {
+   "name": "Назаренко/Гнилосир",
+   "raw": [
+    "Назаренко/Гнилосир"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Овчаренко Сергей",
+   "raw": [
+    "Овчаренко Сергей"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_SexV_5877"
+   ],
+   "similarTo": [
+    "Овчаренко Сергій"
+   ]
+  },
+  {
+   "name": "Оксана Гой",
+   "raw": [
+    "Оксана Гой"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_Qdwt_2169"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Олександр Мельнік",
+   "raw": [
+    "Олександр Мельнiк"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Олексій Пекарук",
+   "raw": [
+    "Олексій Пекарук"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_buJf_9832"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Олексій Свида",
+   "raw": [
+    "Олексій Свида"
+   ],
+   "events": 7,
+   "leagues": [
+    "lg_HuBv_3876"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Олексій Свіда",
+   "raw": [
+    "Олексій Свіда"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_buJf_9832"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Омесь Илья",
+   "raw": [
+    "Омесь Илья"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_AEga_2797"
+   ],
+   "similarTo": [
+    "Омесь Ілля"
+   ]
+  },
+  {
+   "name": "Орловський Олександр",
+   "raw": [
+    "Орловський Олександр"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": [
+    "Сосновський Олександр"
+   ]
+  },
+  {
+   "name": "Павло Зінченко",
+   "raw": [
+    "Павло Зінченко"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_HuBv_3876"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Парамонова Лидия",
+   "raw": [
+    "Парамонова Лидия"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Парамонова Лідія",
+   "raw": [
+    "Парамонова Лідія"
+   ],
+   "events": 5,
+   "leagues": [
+    "lg_EPO3_5488",
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Пащенко Анна",
+   "raw": [
+    "Пащенко Анна"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_Cr7H_8676",
+    "lg_ENLC_5144",
+    "lg_Qdwt_2169"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Пивошенко Алёна",
+   "raw": [
+    "Пивошенко Алёна"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_AEga_2797"
+   ],
+   "similarTo": [
+    "Пивошенко Олена"
+   ]
+  },
+  {
+   "name": "Пивошенко/Назаренко",
+   "raw": [
+    "Пивошенко/Назаренко"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Писаревский Віталій",
+   "raw": [
+    "Писаревский Віталій"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_SexV_5877"
+   ],
+   "similarTo": [
+    "Писаревський Віталій"
+   ]
+  },
+  {
+   "name": "Побережець Євген",
+   "raw": [
+    "Побережець Євген"
+   ],
+   "events": 4,
+   "leagues": [
+    "lg_EPO3_5488",
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Подольський Свят",
+   "raw": [
+    "Подольський Свят"
+   ],
+   "events": 11,
+   "leagues": [
+    "lg_AEga_2797",
+    "lg_ENLC_5144"
+   ],
+   "similarTo": [
+    "Подольський Святослав"
+   ]
+  },
+  {
+   "name": "Поляков - Лагода Артур",
+   "raw": [
+    "Поляков - Лагода Артур"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": [
+    "Поляков-Лагода Артур"
+   ]
+  },
+  {
+   "name": "Поляков-Лагода А",
+   "raw": [
+    "Поляков-Лагода А"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": [
+    "Поляков-Лагода Артур"
+   ]
+  },
+  {
+   "name": "Поляков-Лагода/Московенко",
+   "raw": [
+    "Поляков-Лагода/Московенко"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Порошан Олена",
+   "raw": [
+    "Порошан Олена"
+   ],
+   "events": 60,
+   "leagues": [
+    "lg_57lb_2501",
+    "lg_AEga_2797",
+    "lg_B48f_2813",
+    "lg_Cr7H_8676",
+    "lg_ENLC_5144",
+    "lg_K9SP_6547",
+    "lg_R3CQ_9959",
+    "lg_XNPO_4224",
+    "lg_cFcs_3077",
+    "lg_iadv_5085",
+    "lg_lR4N_2090",
+    "lg_lYgO_3348",
+    "lg_zNVF_9193"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Прачук Оксана",
+   "raw": [
+    "Прачук Оксана"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Прачук Сергій",
+   "raw": [
+    "Прачук Сергій"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": [
+    "Ткачук Сергій"
+   ]
+  },
+  {
+   "name": "Прачук/Штанько",
+   "raw": [
+    "Прачук/Штанько"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Пунейко Вадім",
+   "raw": [
+    "Пунейко Вадiм"
+   ],
+   "events": 9,
+   "leagues": [
+    "lg_EPO3_5488",
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Рашоянц/Тіщенко",
+   "raw": [
+    "Рашоянц/Тіщенко"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Ращоянц Ігор",
+   "raw": [
+    "Ращоянц Ігор"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": [
+    "Рашоянц Ігор"
+   ]
+  },
+  {
+   "name": "Роман Бочан",
+   "raw": [
+    "Роман Бочан"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_lYgO_3348"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Рудич/Діденко",
+   "raw": [
+    "Рудич/Діденко"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Рукавишников Николай",
+   "raw": [
+    "Рукавишников Николай"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_Qdwt_2169"
+   ],
+   "similarTo": [
+    "Рукавишников Микола"
+   ]
+  },
+  {
+   "name": "Рябцев Дмитро",
+   "raw": [
+    "Рябцев Дмитро"
+   ],
+   "events": 5,
+   "leagues": [
+    "lg_EYOC_8223"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Савицький Юрій",
+   "raw": [
+    "Савицький Юрій"
+   ],
+   "events": 21,
+   "leagues": [
+    "lg_AEga_2797",
+    "lg_ENLC_5144",
+    "lg_Qdwt_2169"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Свида Олексій",
+   "raw": [
+    "Свида Олексій"
+   ],
+   "events": 71,
+   "leagues": [
+    "lg_Du7T_6608",
+    "lg_K9SP_6547",
+    "lg_XNPO_4224",
+    "lg_cEO9_3660",
+    "lg_cFcs_3077",
+    "lg_iadv_5085",
+    "lg_lR4N_2090",
+    "lg_lYgO_3348",
+    "lg_xYEv_1986"
+   ],
+   "similarTo": [
+    "Свіда Олексій"
+   ]
+  },
+  {
+   "name": "Свида Юрій",
+   "raw": [
+    "Свида Юрій"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_K9SP_6547"
+   ],
+   "similarTo": [
+    "Свіда Юрій"
+   ]
+  },
+  {
+   "name": "Сенніков Денис",
+   "raw": [
+    "Сенніков Денис"
+   ],
+   "events": 24,
+   "leagues": [
+    "lg_AEga_2797",
+    "lg_ENLC_5144",
+    "lg_Qdwt_2169"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Сергій Ананенко",
+   "raw": [
+    "Сергій Ананенко"
+   ],
+   "events": 4,
+   "leagues": [
+    "lg_EYOC_8223"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Сергій Стрельчук",
+   "raw": [
+    "Сергій Стрельчук"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_1CEe_0818"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Соколова Анастасія",
+   "raw": [
+    "Соколова Анастасія"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_B48f_2813"
+   ],
+   "similarTo": [
+    "Скуртова Анастасія"
+   ]
+  },
+  {
+   "name": "Солтис Володимир",
+   "raw": [
+    "Солтис Володимир"
+   ],
+   "events": 11,
+   "leagues": [
+    "lg_AEga_2797",
+    "lg_XCQA_8744",
+    "lg_cEO9_3660",
+    "lg_lYgO_3348",
+    "lg_zNVF_9193"
+   ],
+   "similarTo": [
+    "Смик Володимир"
+   ]
+  },
+  {
+   "name": "Солтис Никита",
+   "raw": [
+    "Солтис Никита"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_AEga_2797"
+   ],
+   "similarTo": [
+    "Солтис Микита"
+   ]
+  },
+  {
+   "name": "Солтіс Микита",
+   "raw": [
+    "Солтіс Микита"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_ENLC_5144"
+   ],
+   "similarTo": [
+    "Солтис Микита"
+   ]
+  },
+  {
+   "name": "Станислав Забашта",
+   "raw": [
+    "Станислав Забашта"
+   ],
+   "events": 5,
+   "leagues": [
+    "lg_EYOC_8223"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Стрельчук Сергій",
+   "raw": [
+    "Стрельчук Сергій"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_K9SP_6547"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Тарас Торський",
+   "raw": [
+    "Тарас Торський"
+   ],
+   "events": 5,
+   "leagues": [
+    "lg_buJf_9832"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Торська Вікторія",
+   "raw": [
+    "Торська Вікторія"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_Du7T_6608"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Удовенко Василь",
+   "raw": [
+    "Удовенко Василь"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_DiTo_2952"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Урсакі Олександр",
+   "raw": [
+    "Урсакi Олександр"
+   ],
+   "events": 7,
+   "leagues": [
+    "lg_EPO3_5488",
+    "lg_SexV_5877"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Усик Олександр",
+   "raw": [
+    "Усик Олександр"
+   ],
+   "events": 6,
+   "leagues": [
+    "lg_0aG9_0231",
+    "lg_AEga_2797",
+    "lg_ENLC_5144"
+   ],
+   "similarTo": [
+    "Рихлюк Олександр",
+    "Петрик Олександр",
+    "Мамика Олександр"
+   ]
+  },
+  {
+   "name": "Халєєв Константин",
+   "raw": [
+    "Халєєв Константин"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_SexV_5877"
+   ],
+   "similarTo": [
+    "Халеєв Костянтин"
+   ]
+  },
+  {
+   "name": "Хоменко Влад",
+   "raw": [
+    "Хоменко Влад"
+   ],
+   "events": 6,
+   "leagues": [
+    "lg_B48f_2813"
+   ],
+   "similarTo": [
+    "Хоменко Владислав"
+   ]
+  },
+  {
+   "name": "Хоміч Дмитро",
+   "raw": [
+    "Хоміч Дмитро"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Хоміч/Хоміч",
+   "raw": [
+    "Хоміч/Хоміч"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Цейко Антон",
+   "raw": [
+    "Цейко Антон"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_AEga_2797"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Цилуйко Владислав",
+   "raw": [
+    "Цилуйко Владислав"
+   ],
+   "events": 4,
+   "leagues": [
+    "lg_EYOC_8223"
+   ],
+   "similarTo": [
+    "Цілуйко Владислав"
+   ]
+  },
+  {
+   "name": "Цікура Віталій",
+   "raw": [
+    "Цікура Віталій"
+   ],
+   "events": 8,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Цікура/Терновий",
+   "raw": [
+    "Цікура/Терновий"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Цілуйко Влад",
+   "raw": [
+    "Цілуйко Влад"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_AEga_2797",
+    "lg_K9SP_6547"
+   ],
+   "similarTo": [
+    "Цілуйко Владислав"
+   ]
+  },
+  {
+   "name": "Цілуйко/Окуліцкий",
+   "raw": [
+    "Цілуйко/Окуліцкий"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Чайковский Руслан",
+   "raw": [
+    "Чайковский Руслан"
+   ],
+   "events": 4,
+   "leagues": [
+    "lg_EYOC_8223"
+   ],
+   "similarTo": [
+    "Чайковський Руслан"
+   ]
+  },
+  {
+   "name": "Чепурна Поліна",
+   "raw": [
+    "Чепурна Поліна"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_B48f_2813"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Черевко Світлана Юріївна",
+   "raw": [
+    "Черевко Світлана Юріївна"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_AEga_2797"
+   ],
+   "similarTo": [
+    "Черевко Світлана"
+   ]
+  },
+  {
+   "name": "Чернявський Максим",
+   "raw": [
+    "Чернявський Максим"
+   ],
+   "events": 2,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": [
+    "Десинський Максим"
+   ]
+  },
+  {
+   "name": "Чумак Олександр",
+   "raw": [
+    "Чумак Олександр"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": [
+    "Шумко Олександр",
+    "Шум Олександр",
+    "Хімко Олександр"
+   ]
+  },
+  {
+   "name": "Шапка Євгеній",
+   "raw": [
+    "Шапка Євгеній"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_ENLC_5144"
+   ],
+   "similarTo": [
+    "Шапка Євген"
+   ]
+  },
+  {
+   "name": "Шапка Евгений",
+   "raw": [
+    "Шапка Евгений"
+   ],
+   "events": 22,
+   "leagues": [
+    "lg_AEga_2797",
+    "lg_ENLC_5144",
+    "lg_Qdwt_2169"
+   ],
+   "similarTo": [
+    "Шапка Євген"
+   ]
+  },
+  {
+   "name": "Швед Мар'яна",
+   "raw": [
+    "Швед Мар'яна"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_cEO9_3660"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Шильцин/Десинський",
+   "raw": [
+    "Шильцин/Десинський"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Шильцин/Шийка",
+   "raw": [
+    "Шильцин/Шийка"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Шильцина Юлія",
+   "raw": [
+    "Шильцина Юлія"
+   ],
+   "events": 33,
+   "leagues": [
+    "lg_0aG9_0231",
+    "lg_57lb_2501",
+    "lg_AEga_2797",
+    "lg_Cr7H_8676",
+    "lg_ENLC_5144",
+    "lg_Qdwt_2169",
+    "lg_R3CQ_9959"
+   ],
+   "similarTo": [
+    "Шильцин Юрій"
+   ]
+  },
+  {
+   "name": "Шостя Євгеній",
+   "raw": [
+    "Шостя Євгеній"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Шпак/Кучик",
+   "raw": [
+    "Шпак/Кучик"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Штанько/Прачук",
+   "raw": [
+    "Штанько/Прачук"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Юрій Малига",
+   "raw": [
+    "Юрій Малига"
+   ],
+   "events": 4,
+   "leagues": [
+    "lg_XNPO_4224",
+    "lg_buJf_9832"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Юрій Свіда",
+   "raw": [
+    "Юрій Свіда"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_HuBv_3876"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Якименко Дима",
+   "raw": [
+    "Якименко Дима"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_lYgO_3348"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "гакман степан",
+   "raw": [
+    "гакман степан"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_ENLC_5144"
+   ],
+   "similarTo": [
+    "Гакман Степан"
+   ]
+  }
+ ]
+}
