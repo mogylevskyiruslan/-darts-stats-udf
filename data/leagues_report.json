@@ -6,17 +6,16 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_omGX_8432",
-   "title": "",
-   "events": 0,
-   "completed": 0,
-   "ok": false,
-   "problems": [
-    "виняток: 'list' object has no attribute 'items'"
-   ]
+   "title": "Cherkasy Ranking 2025",
+   "events": 15,
+   "completed": 15,
+   "ok": true,
+   "problems": []
   },
   {
    "lgid": "lg_Cr7H_8676",
@@ -24,7 +23,8 @@
    "events": 11,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_Qdwt_2169",
@@ -32,7 +32,8 @@
    "events": 6,
    "completed": 1,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 1
   },
   {
    "lgid": "lg_ENLC_5144",
@@ -40,7 +41,8 @@
    "events": 11,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_AEga_2797",
@@ -48,7 +50,8 @@
    "events": 12,
    "completed": 12,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 12
   },
   {
    "lgid": "lg_R3CQ_9959",
@@ -56,7 +59,8 @@
    "events": 12,
    "completed": 12,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 12
   },
   {
    "lgid": "lg_57lb_2501",
@@ -64,7 +68,8 @@
    "events": 12,
    "completed": 12,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 12
   },
   {
    "lgid": "lg_xYEv_1986",
@@ -72,7 +77,8 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_lYgO_3348",
@@ -80,7 +86,8 @@
    "events": 16,
    "completed": 16,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 16
   },
   {
    "lgid": "lg_iadv_5085",
@@ -88,7 +95,8 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_K9SP_6547",
@@ -96,7 +104,8 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_cFcs_3077",
@@ -104,7 +113,8 @@
    "events": 8,
    "completed": 8,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 8
   },
   {
    "lgid": "lg_cEO9_3660",
@@ -112,7 +122,8 @@
    "events": 11,
    "completed": 11,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 11
   },
   {
    "lgid": "lg_XNPO_4224",
@@ -120,7 +131,8 @@
    "events": 13,
    "completed": 13,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 13
   },
   {
    "lgid": "lg_Du7T_6608",
@@ -128,7 +140,8 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_HuBv_3876",
@@ -136,7 +149,8 @@
    "events": 9,
    "completed": 9,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 9
   },
   {
    "lgid": "lg_lR4N_2090",
@@ -144,7 +158,8 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_qWjF_8540",
@@ -152,7 +167,9 @@
    "events": 0,
    "completed": 0,
    "ok": false,
-   "problems": []
+   "problems": [
+    "ліга без етапів (порожня або недоступна)"
+   ]
   },
   {
    "lgid": "lg_zNVF_9193",
@@ -160,7 +177,8 @@
    "events": 43,
    "completed": 43,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 43
   },
   {
    "lgid": "lg_XCQA_8744",
@@ -168,7 +186,8 @@
    "events": 25,
    "completed": 25,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 25
   },
   {
    "lgid": "lg_1CEe_0818",
@@ -176,7 +195,8 @@
    "events": 25,
    "completed": 25,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 25
   },
   {
    "lgid": "lg_buJf_9832",
@@ -184,7 +204,8 @@
    "events": 28,
    "completed": 28,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 28
   },
   {
    "lgid": "lg_DiTo_2952",
@@ -192,7 +213,8 @@
    "events": 21,
    "completed": 21,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 21
   },
   {
    "lgid": "lg_SexV_5877",
@@ -200,7 +222,8 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_EPO3_5488",
@@ -208,7 +231,8 @@
    "events": 6,
    "completed": 5,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 5
   },
   {
    "lgid": "lg_0aG9_0231",
@@ -216,7 +240,8 @@
    "events": 24,
    "completed": 24,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 24
   },
   {
    "lgid": "lg_EYOC_8223",
@@ -224,7 +249,8 @@
    "events": 6,
    "completed": 5,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 5
   }
  ],
  "newNames": [
@@ -488,6 +514,20 @@
    ]
   },
   {
+   "name": "Бутов Олесандр",
+   "raw": [
+    "Бутов Олесандр"
+   ],
+   "events": 10,
+   "leagues": [
+    "lg_omGX_8432"
+   ],
+   "similarTo": [
+    "Бутов Олександр",
+    "Луков Олександр"
+   ]
+  },
+  {
    "name": "Білокінь Валерій",
    "raw": [
     "Білокінь Валерій"
@@ -549,7 +589,7 @@
   {
    "name": "Валерій",
    "raw": [
-    "Валерiй"
+    "Валерій"
    ],
    "events": 1,
    "leagues": [
@@ -571,7 +611,7 @@
   {
    "name": "Валерій Петухов",
    "raw": [
-    "Валерiй Петухов"
+    "Валерій Петухов"
    ],
    "events": 3,
    "leagues": [
@@ -707,9 +747,10 @@
    "raw": [
     "Гончаренко Вадім"
    ],
-   "events": 3,
+   "events": 15,
    "leagues": [
-    "lg_B48f_2813"
+    "lg_B48f_2813",
+    "lg_omGX_8432"
    ],
    "similarTo": []
   },
@@ -814,7 +855,8 @@
   {
    "name": "Дубовенко Валерій",
    "raw": [
-    "Дубовенко Валерiй"
+    "Дубовенко Валерiй",
+    "Дубовенко Валерій"
    ],
    "events": 8,
    "leagues": [
@@ -921,6 +963,19 @@
     "lg_0aG9_0231"
    ],
    "similarTo": []
+  },
+  {
+   "name": "Забожан Олександр",
+   "raw": [
+    "Забожан Олександр"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_omGX_8432"
+   ],
+   "similarTo": [
+    "Жадан Олександр"
+   ]
   },
   {
    "name": "Забрудська Марина",
@@ -1466,6 +1521,17 @@
    ]
   },
   {
+   "name": "Міщенко Дмитро",
+   "raw": [
+    "Міщенко Дмитро"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_omGX_8432"
+   ],
+   "similarTo": []
+  },
+  {
    "name": "Назаренко/Гнилосир",
    "raw": [
     "Назаренко/Гнилосир"
@@ -1503,7 +1569,7 @@
   {
    "name": "Олександр Мельнік",
    "raw": [
-    "Олександр Мельнiк"
+    "Олександр Мельнік"
    ],
    "events": 1,
    "leagues": [
@@ -1778,7 +1844,8 @@
   {
    "name": "Пунейко Вадім",
    "raw": [
-    "Пунейко Вадiм"
+    "Пунейко Вадiм",
+    "Пунейко Вадім"
    ],
    "events": 9,
    "leagues": [
@@ -1810,6 +1877,17 @@
    "similarTo": [
     "Рашоянц Ігор"
    ]
+  },
+  {
+   "name": "Рева Роман",
+   "raw": [
+    "Рева Роман"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_omGX_8432"
+   ],
+   "similarTo": []
   },
   {
    "name": "Роман Бочан",
@@ -1953,6 +2031,17 @@
    ]
   },
   {
+   "name": "Солонько Надія",
+   "raw": [
+    "Солонько Надія"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_omGX_8432"
+   ],
+   "similarTo": []
+  },
+  {
    "name": "Солтис Володимир",
    "raw": [
     "Солтис Володимир"
@@ -2029,6 +2118,19 @@
    "similarTo": []
   },
   {
+   "name": "Ткаченко Максим",
+   "raw": [
+    "Ткаченко Максим"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_omGX_8432"
+   ],
+   "similarTo": [
+    "Вальченко Максим"
+   ]
+  },
+  {
    "name": "Торська Вікторія",
    "raw": [
     "Торська Вікторія"
@@ -2051,9 +2153,21 @@
    "similarTo": []
   },
   {
+   "name": "Улітко Тарас",
+   "raw": [
+    "Улітко Тарас"
+   ],
+   "events": 3,
+   "leagues": [
+    "lg_omGX_8432"
+   ],
+   "similarTo": []
+  },
+  {
    "name": "Урсакі Олександр",
    "raw": [
-    "Урсакi Олександр"
+    "Урсакi Олександр",
+    "Урсакі Олександр"
    ],
    "events": 7,
    "leagues": [
@@ -2091,6 +2205,17 @@
    "similarTo": [
     "Халеєв Костянтин"
    ]
+  },
+  {
+   "name": "Хоменко",
+   "raw": [
+    "Хоменко"
+   ],
+   "events": 6,
+   "leagues": [
+    "lg_omGX_8432"
+   ],
+   "similarTo": []
   },
   {
    "name": "Хоменко Влад",
