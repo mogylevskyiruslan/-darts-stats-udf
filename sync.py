@@ -6834,6 +6834,7 @@ def build_leagues_file(name_index, canonical_names):
     except Exception:
         pass
     leagues_out, report_leagues = [], []
+    stat_keys = set()
     new_names = {}
 
     for lgid in ids:
@@ -6868,7 +6869,7 @@ def build_leagues_file(name_index, canonical_names):
                 status = ev.get("status")
                 completed = status == 40
                 prev = prev_events.get(tdid)
-                if prev and prev.get("completed") and completed and prev.get("v") == 2:
+                if prev and prev.get("completed") and completed and prev.get("v") == 4:
                     # завершений етап не змінюється: беремо з попереднього запуску (швидко),
                     # лише перераховуємо імена — аліаси могли змінитись
                     for p in prev["players"]:
@@ -6904,6 +6905,9 @@ def build_leagues_file(name_index, canonical_names):
                 if st and st.get("result") == 0:
                     _find_ranks(st, ranks)
                 players = []
+                for _st in data["stats"].values():
+                    if isinstance(_st, dict):
+                        stat_keys.update(_st.keys())
                 for tpid, stat in data["stats"].items():
                     avg = player_avg(stat)
                     if avg is None:
@@ -6918,7 +6922,7 @@ def build_leagues_file(name_index, canonical_names):
                         d["raw"].add(raw); d["events"] += 1; d["leagues"].add(lgid)
                     players.append({
                         "tpid": tpid, "name": name, "raw": raw, "new": is_new,
-                        "avg": avg, "ton80": stat.get("ton80", 0),
+                        "avg": avg, "ton80": stat.get("ton80", 0), "ton40": stat.get("ton40"), "ton00": stat.get("ton00"), "ton70": stat.get("ton70", 0),
                         "highOut": stat.get("highOut", 0), "highOutCount": stat.get("highOutCount", 0),
                         "bestLeg": stat.get("best", 0),
                         "match": stat.get("match", 0), "winMatch": stat.get("winMatch", 0),
@@ -6955,7 +6959,7 @@ def build_leagues_file(name_index, canonical_names):
                     mts = [m["ts"] for m in matches if m.get("ts")]
                     ets = min(mts) if mts else int((ev.get("createTime") or ev.get("updateTime") or 0) / (1000 if (ev.get("createTime") or ev.get("updateTime") or 0) > 10**11 else 1))
                 events.append({
-                    "v": 2, "tdid": tdid, "title": ev.get("title") or tdid, "ts": ets,
+                    "v": 4, "tdid": tdid, "title": ev.get("title") or tdid, "ts": ets,
                     "date": _ts_to_date(ets), "status": status, "completed": completed,
                     "n": len(players), "players": players, "matches": matches,
                 })
@@ -6984,7 +6988,7 @@ def build_leagues_file(name_index, canonical_names):
         json.dump({"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "leagues": leagues_out},
                   f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(SHARD_DIR, "leagues_report.json"), "w", encoding="utf-8") as f:
-        json.dump({"leagues": report_leagues, "newNames": new_list}, f, ensure_ascii=False, indent=1)
+        json.dump({"statKeys": sorted(stat_keys), "leagues": report_leagues, "newNames": new_list}, f, ensure_ascii=False, indent=1)
     print(f"  Ліги: записано data/leagues.json; нових імен: {len(new_list)}")
 
 if __name__ == "__main__":
