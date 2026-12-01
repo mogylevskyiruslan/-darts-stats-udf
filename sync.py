@@ -6662,6 +6662,11 @@ def main():
 
     write_split_output(data, OUTPUT_PATH)
 
+    try:
+        build_leagues_file(name_index, canonical_names)
+    except Exception as e:   # ліги не повинні ламати основну синхронізацію
+        print(f"  ЛІГИ: пропущено через помилку: {e}")
+
 
 # Правка 25.11.2026: додані гравці до списку (за вказівкою власника сайту)
 _NEW_PLAYERS_25_11 = ['Гребскіс Гунтарс', 'Юріс Алексанс', 'Шендер Ігор', 'Баланс Сергій', 'Проданов Віталій', 'Данчик Сергій', 'Чижов Віталій', 'Федотов Артем', 'Волобуєв Роман', 'Тияра Володимир', 'Аінарс Лієпсалдс', 'Сосновський Олександр', 'Шамаєва Олена', 'Якимович Анастасія', 'Романюк Людмила', 'Осипчук Світлана', 'Алексане Віта', 'Рибнікова Наталія', 'Цвєткова Дарина', 'Гриндюк Галина', 'Синюк Юлія', 'Гуменюк', 'Вашук Олексій', 'Варивода Олександр', 'Балуха', 'Шинкаренко Валерій', 'Сливінський', 'Балевський', 'Шони', 'Слинько Броніслав', 'Колобков Максим', 'Сорокін', 'Ясюченя Дмитро', 'Шамига', 'Хіміч Микола', 'Бизонич', 'Сура', 'Строков', 'Кузьмин', 'Богданов', 'Тайполе', 'Печенін Петро', 'Коропчук Олексій', 'Бобров', 'Федулова Ольга', 'Боровенська Тетяна', 'Онофрійчук Любомир', 'Жартун Вал']
@@ -6709,6 +6714,207 @@ MANUAL_MEDAL_OVERRIDES.update({
 CURATED_PLAYER_NAMES = list(dict.fromkeys(CURATED_PLAYER_NAMES + ['Кисельов Максим', 'Кононов Юрій', 'Азизян Ірина', 'Хмара Юлія', "Рум'янцев Антон", 'Глобаж Олександр', 'Абдуллаєв Ельдар', 'Пугачов Олександр', 'Ружанський Михайло', 'Виноградов Олександр']))
 PLAYER_GENDER_WOMEN.update(["Азизян Ірина", "Хмара Юлія"])
 PLAYER_GENDER_MEN.update(['Кисельов Максим', 'Кононов Юрій', "Рум'янцев Антон", 'Глобаж Олександр', 'Абдуллаєв Ельдар', 'Пугачов Олександр', 'Ружанський Михайло', 'Виноградов Олександр'])
+
+
+# ---------------------------------------------------------------------------
+# ЛІГИ Nakka (для секції «Ігри» в «Моєму просторі»)
+# ---------------------------------------------------------------------------
+# Список ліг лежить у файлі leagues.txt (корінь репозиторію): одне посилання або
+# lgid на рядок. Дублі та формати посилань (http/https) ігноруються.
+# Результат: data/leagues.json (дані для кабінету) та data/leagues_report.json
+# (звіт: які ліги/етапи підтягнулись, нові імена, схожі на існуючі).
+# Ліги НЕ потрапляють у data.json: ні в рейтинги, ні в рекорди, ні в «всеукраїнські».
+LEAGUES_FILE = "leagues.txt"
+LEAGUE_RE = re.compile(r"lg_[A-Za-z0-9_]+")
+
+
+def read_league_ids(path=LEAGUES_FILE):
+    ids, seen = [], set()
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.split("#", 1)[0]
+                for m in LEAGUE_RE.findall(line):
+                    if m not in seen:
+                        seen.add(m)
+                        ids.append(m)
+    except OSError:
+        pass
+    return ids
+
+
+def _api(path):
+    """GET до Nakka API з однією повторною спробою; повертає dict або None."""
+    for attempt in (0, 1):
+        try:
+            r = fetch_json(f"{NAKKA_API_BASE}/{path}")
+            time.sleep(0.05)
+            return r
+        except Exception as e:
+            if attempt:
+                print(f"    API {path} не вдалося: {e}")
+            time.sleep(0.5)
+    return None
+
+
+def _find_ranks(obj, out):
+    """Шукає у відповіді standings будь-які словники з 'p' (tpid) і 'rank'."""
+    if isinstance(obj, dict):
+        if "rank" in obj and ("p" in obj or "tpid" in obj):
+            out.setdefault(obj.get("p") or obj.get("tpid"), obj.get("rank"))
+        for v in obj.values():
+            _find_ranks(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _find_ranks(v, out)
+
+
+def _ts_to_date(ts):
+    try:
+        return datetime.fromtimestamp(int(ts), timezone.utc).strftime("%d.%m.%Y")
+    except Exception:
+        return ""
+
+
+def build_leagues_file(name_index, canonical_names):
+    import difflib
+    ids = read_league_ids()
+    if not ids:
+        print("  Ліги: leagues.txt порожній або відсутній — пропускаємо")
+        return
+    print(f"  Ліги: {len(ids)} у leagues.txt")
+    known = set(CURATED_PLAYER_NAMES)
+    cache, match_cache = {}, {}
+    leagues_out, report_leagues = [], []
+    new_names = {}
+
+    for lgid in ids:
+        rep = {"lgid": lgid, "title": "", "events": 0, "completed": 0, "ok": False, "problems": []}
+        try:
+            g = _api(f"league/get?lgid={lgid}")
+            title = ""
+            if g and g.get("result") == 0:
+                lg = g.get("league") or g.get("data") or g
+                title = (lg.get("title") if isinstance(lg, dict) else "") or ""
+            lst = []
+            skip = 0
+            while True:
+                r = _api(f"league/tournament/list?lgid={lgid}&count=100&skip={skip}")
+                if not r or r.get("result") != 0:
+                    rep["problems"].append("не вдалося отримати список етапів")
+                    break
+                batch = r.get("list", [])
+                lst.extend(batch)
+                if len(batch) < 100:
+                    break
+                skip += 100
+            lentries = {}
+            er = _api(f"league/entry/list?lgid={lgid}")
+            if er and er.get("result") == 0:
+                for e in er.get("list", []) or er.get("entry_list", []) or []:
+                    if e.get("lpid") and e.get("name"):
+                        lentries[e["lpid"]] = e["name"]
+            events = []
+            for ev in sorted(lst, key=lambda x: x.get("t_date") or 0):
+                tdid = ev.get("tdid")
+                status = ev.get("status")
+                completed = status == 40
+                data = fetch_nakka_tournament(tdid, cache)
+                if not data:
+                    rep["problems"].append(f"{tdid}: немає даних (get/stats)")
+                    continue
+                names = dict(lentries)
+                names.update(data["entries"])
+                if not data["entries"]:
+                    el = _api(f"tournament/entry/list?tdid={tdid}")
+                    if el and el.get("result") == 0:
+                        for e in el.get("list", []) or el.get("entry_list", []) or []:
+                            if e.get("tpid") and e.get("name"):
+                                names[e["tpid"]] = e["name"]
+                ranks = {}
+                st = _api(f"tournament/standings?tdid={tdid}")
+                if st and st.get("result") == 0:
+                    _find_ranks(st, ranks)
+                players = []
+                for tpid, stat in data["stats"].items():
+                    avg = player_avg(stat)
+                    if avg is None:
+                        continue
+                    raw = names.get(tpid, tpid)
+                    name = resolve_name(raw, name_index, canonical_names)
+                    if name in EXCLUDED_FROM_STATS_NAMES:
+                        continue
+                    is_new = name not in known
+                    if is_new:
+                        d = new_names.setdefault(name, {"raw": set(), "events": 0, "leagues": set()})
+                        d["raw"].add(raw); d["events"] += 1; d["leagues"].add(lgid)
+                    players.append({
+                        "tpid": tpid, "name": name, "new": is_new,
+                        "avg": avg, "ton80": stat.get("ton80", 0),
+                        "highOut": stat.get("highOut", 0), "highOutCount": stat.get("highOutCount", 0),
+                        "bestLeg": stat.get("best", 0),
+                        "match": stat.get("match", 0), "winMatch": stat.get("winMatch", 0),
+                        "winLeg": stat.get("winLeg", 0), "coPct": nakka_checkout_pct(stat),
+                        "darts": stat.get("darts", 0), "score": stat.get("score", 0),
+                        "place": ranks.get(tpid) or stat.get("rank") or 0,
+                    })
+                if players and not any(p["place"] for p in players):
+                    for i, p in enumerate(sorted(players, key=lambda p: (-p["winMatch"], -p["winLeg"], -p["avg"])), 1):
+                        p["place"] = i
+                        p["placeEst"] = True
+                # матчі етапу (компактно)
+                matches = []
+                for m in fetch_match_averages(tdid, match_cache):
+                    sd = m.get("statsData") or []
+                    if len(sd) != 2:
+                        continue
+                    a, b = sd
+                    if (a.get("allDarts") or 0) <= 0 or (b.get("allDarts") or 0) <= 0:
+                        continue
+                    na = resolve_name(a.get("name") or "", name_index, canonical_names)
+                    nb = resolve_name(b.get("name") or "", name_index, canonical_names)
+                    sa, sb = ((a.get("winSets") or 0), (b.get("winSets") or 0))
+                    if not (sa or sb):
+                        sa, sb = (a.get("winLegs") or 0), (b.get("winLegs") or 0)
+                    if na in EXCLUDED_FROM_STATS_NAMES or nb in EXCLUDED_FROM_STATS_NAMES:
+                        continue
+                    matches.append({
+                        "a": na, "b": nb, "sa": sa, "sb": sb,
+                        "aa": round(a["allScore"] / a["allDarts"] * 3, 2) if a.get("allScore") is not None else None,
+                        "ba": round(b["allScore"] / b["allDarts"] * 3, 2) if b.get("allScore") is not None else None,
+                        "ad": a.get("allDarts"), "as": a.get("allScore"), "bd": b.get("allDarts"), "bs": b.get("allScore"),
+                        "rd": (m.get("title") or "").strip(), "ts": m.get("startTime"),
+                    })
+                events.append({
+                    "tdid": tdid, "title": ev.get("title") or tdid, "ts": ev.get("t_date"),
+                    "date": _ts_to_date(ev.get("t_date")), "status": status, "completed": completed,
+                    "n": len(players), "players": players, "matches": matches,
+                })
+                rep["events"] += 1
+                rep["completed"] += 1 if completed else 0
+            leagues_out.append({"lgid": lgid, "title": title or (events[0]["title"].split(".")[0] if events else lgid),
+                                "events": events})
+            rep["title"] = title
+            rep["ok"] = bool(events)
+        except Exception as e:
+            rep["problems"].append(f"виняток: {e}")
+            print(f"    Ліга {lgid}: помилка {e}")
+        report_leagues.append(rep)
+        print(f"    {lgid} «{rep['title']}»: етапів {rep['events']} (завершених {rep['completed']}) {'; '.join(rep['problems'])}")
+
+    # нові імена + схожі на існуючі (для підтвердження аліасів)
+    new_list = []
+    for name, d in sorted(new_names.items()):
+        close = difflib.get_close_matches(name, list(known), n=3, cutoff=0.8)
+        new_list.append({"name": name, "raw": sorted(d["raw"]), "events": d["events"],
+                         "leagues": sorted(d["leagues"]), "similarTo": close})
+    os.makedirs(SHARD_DIR, exist_ok=True)
+    with open(os.path.join(SHARD_DIR, "leagues.json"), "w", encoding="utf-8") as f:
+        json.dump({"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "leagues": leagues_out},
+                  f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(SHARD_DIR, "leagues_report.json"), "w", encoding="utf-8") as f:
+        json.dump({"leagues": report_leagues, "newNames": new_list}, f, ensure_ascii=False, indent=1)
+    print(f"  Ліги: записано data/leagues.json; нових імен: {len(new_list)}")
 
 if __name__ == "__main__":
     main()
