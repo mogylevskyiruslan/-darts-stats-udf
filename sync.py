@@ -6778,6 +6778,44 @@ def _ts_to_date(ts):
         return ""
 
 
+def _league_bracket_places(matches):
+    """{ім'я: місце} з сітки плей-оф: фінал -> 1/2, матч за 3 -> 3/4,
+    без нього півфіналісти, що програли, -> 3. Береться ОСТАННІЙ за часом фінал."""
+    by = {"final": [], "third": [], "semi": []}
+    for m in matches:
+        k = classify_round_title(m.get("rd"))
+        if k and m["sa"] != m["sb"]:
+            by[k].append(m)
+    out = {}
+    def wl(m):
+        return (m["a"], m["b"]) if m["sa"] > m["sb"] else (m["b"], m["a"])
+    if by["final"]:
+        f = sorted(by["final"], key=lambda m: m.get("ts") or 0)[-1]
+        w, l = wl(f)
+        out[w], out[l] = 1, 2
+        if by["third"]:
+            t = sorted(by["third"], key=lambda m: m.get("ts") or 0)[-1]
+            w, l = wl(t)
+            out[w], out[l] = 3, 4
+        else:
+            for m in by["semi"]:
+                l = wl(m)[1]
+                out.setdefault(l, 3)
+    return out
+
+
+def _league_set_places(players, matches):
+    """place: 1) rank зі статистики Nakka, 2) сітка плей-оф, 3) 0 (невідомо);
+    pk: r/b — звідки місце; gr — місце в групі/таблиці (довідково)."""
+    br = _league_bracket_places(matches)
+    for p in players:
+        if p.get("rank"):
+            p["place"], p["pk"] = p["rank"], "r"
+        elif p["name"] in br:
+            p["place"], p["pk"] = br[p["name"]], "b"
+        else:
+            p["place"], p["pk"] = 0, ""
+
 def build_leagues_file(name_index, canonical_names):
     import difflib
     ids = read_league_ids()
@@ -6830,7 +6868,7 @@ def build_leagues_file(name_index, canonical_names):
                 status = ev.get("status")
                 completed = status == 40
                 prev = prev_events.get(tdid)
-                if prev and prev.get("completed") and completed:
+                if prev and prev.get("completed") and completed and prev.get("v") == 2:
                     # завершений етап не змінюється: беремо з попереднього запуску (швидко),
                     # лише перераховуємо імена — аліаси могли змінитись
                     for p in prev["players"]:
@@ -6886,12 +6924,8 @@ def build_leagues_file(name_index, canonical_names):
                         "match": stat.get("match", 0), "winMatch": stat.get("winMatch", 0),
                         "winLeg": stat.get("winLeg", 0), "coPct": nakka_checkout_pct(stat),
                         "darts": stat.get("darts", 0), "score": stat.get("score", 0),
-                        "place": ranks.get(tpid) or stat.get("rank") or 0,
+                        "rank": stat.get("rank") or 0, "gr": ranks.get(tpid) or 0,
                     })
-                if players and not any(p["place"] for p in players):
-                    for i, p in enumerate(sorted(players, key=lambda p: (-p["winMatch"], -p["winLeg"], -p["avg"])), 1):
-                        p["place"] = i
-                        p["placeEst"] = True
                 # матчі етапу (компактно)
                 matches = []
                 for m in fetch_match_averages(tdid, match_cache):
@@ -6915,9 +6949,14 @@ def build_leagues_file(name_index, canonical_names):
                         "ad": a.get("allDarts"), "as": a.get("allScore"), "bd": b.get("allDarts"), "bs": b.get("allScore"),
                         "rd": (m.get("title") or "").strip(), "ts": m.get("startTime"),
                     })
+                _league_set_places(players, matches)
+                ets = ev.get("t_date") or 0
+                if not ets:
+                    mts = [m["ts"] for m in matches if m.get("ts")]
+                    ets = min(mts) if mts else int((ev.get("createTime") or ev.get("updateTime") or 0) / (1000 if (ev.get("createTime") or ev.get("updateTime") or 0) > 10**11 else 1))
                 events.append({
-                    "tdid": tdid, "title": ev.get("title") or tdid, "ts": ev.get("t_date"),
-                    "date": _ts_to_date(ev.get("t_date")), "status": status, "completed": completed,
+                    "v": 2, "tdid": tdid, "title": ev.get("title") or tdid, "ts": ets,
+                    "date": _ts_to_date(ets), "status": status, "completed": completed,
                     "n": len(players), "players": players, "matches": matches,
                 })
                 rep["events"] += 1
