@@ -1,0 +1,30 @@
+# Ліги Nakka: одне посилання або lgid на рядок. Нову лігу додай новим рядком.
+# Дублі та http/https не мають значення. Текст після # ігнорується.
+https://n01darts.com/n01/league/portal.php?lgid=lg_B48f_2813
+https://n01darts.com/n01/league/portal.php?lgid=lg_omGX_8432
+https://n01darts.com/n01/league/portal.php?lgid=lg_Cr7H_8676
+https://n01darts.com/n01/league/portal.php?lgid=lg_Qdwt_2169
+https://n01darts.com/n01/league/portal.php?lgid=lg_ENLC_5144
+https://n01darts.com/n01/league/portal.php?lgid=lg_AEga_2797
+https://n01darts.com/n01/league/portal.php?lgid=lg_R3CQ_9959
+https://n01darts.com/n01/league/portal.php?lgid=lg_57lb_2501
+https://n01darts.com/n01/league/portal.php?lgid=lg_xYEv_1986
+https://n01darts.com/n01/league/portal.php?lgid=lg_lYgO_3348
+https://n01darts.com/n01/league/portal.php?lgid=lg_iadv_5085
+https://n01darts.com/n01/league/portal.php?lgid=lg_K9SP_6547
+https://n01darts.com/n01/league/portal.php?lgid=lg_cFcs_3077
+https://n01darts.com/n01/league/portal.php?lgid=lg_cEO9_3660
+https://n01darts.com/n01/league/portal.php?lgid=lg_XNPO_4224
+https://n01darts.com/n01/league/portal.php?lgid=lg_Du7T_6608
+https://n01darts.com/n01/league/portal.php?lgid=lg_HuBv_3876
+https://n01darts.com/n01/league/portal.php?lgid=lg_lR4N_2090
+https://n01darts.com/n01/league/portal.php?lgid=lg_qWjF_8540
+https://n01darts.com/n01/league/portal.php?lgid=lg_zNVF_9193
+https://n01darts.com/n01/league/portal.php?lgid=lg_XCQA_8744
+https://n01darts.com/n01/league/portal.php?lgid=lg_1CEe_0818
+https://n01darts.com/n01/league/portal.php?lgid=lg_buJf_9832
+https://n01darts.com/n01/league/portal.php?lgid=lg_DiTo_2952
+https://n01darts.com/n01/league/portal.php?lgid=lg_SexV_5877
+https://n01darts.com/n01/league/portal.php?lgid=lg_EPO3_5488
+https://n01darts.com/n01/league/portal.php?lgid=lg_0aG9_0231
+https://n01darts.com/n01/league/portal.php?lgid=lg_EYOC_8223
