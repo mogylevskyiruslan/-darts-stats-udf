@@ -498,13 +498,13 @@
     var done = D.skills.filter(function (k) { return k.status === 'done' && k.done_at && inY(k.done_at); });
     var uniq = {}; ck.forEach(function (c) { uniq[c.value] = 1; });
     var lgs = lgVisible().filter(function (x) { return inY2(x); });
-    var has140 = lgs.every(function (x) { return x.p.ton40 != null; }), has100 = lgs.every(function (x) { return x.p.ton00 != null; });
+    var hasLeg = lgs.every(function (x) { return x.p.leg != null; }), has140 = lgs.every(function (x) { return x.p.ton40 != null; }), has100 = lgs.every(function (x) { return x.p.ton00 != null; });
     function inY2(x) { return year === 'all' || lgYear(x) === year; }
     var avgs = ev.map(function (e) { return e.avg_game; }).filter(function (x) { return x != null; }).map(Number).concat(lgs.map(function (x) { return x.p.avg; }));
     var avg = avgs.length ? (avgs.reduce(function (a, b) { return a + b; }, 0) / avgs.length).toFixed(2) : '—';
     var lp = 0, lw = 0, c180 = 0, c140 = 0, c100 = 0, best = null, hi = 0, mt = 0, mw = 0;
     ev.forEach(function (e) { lp += e.legs_played || 0; lw += e.legs_won || 0; c180 += e.c180; c140 += e.c140; c100 += e.c100; (e.best_legs || []).forEach(function (b) { if (best == null || b < best) best = b; }); (e.checkouts100 || []).forEach(function (b) { if (b > hi) hi = b; }); });
-    lgs.forEach(function (x) { var q = x.p; lw += q.winLeg || 0; c180 += q.ton80 || 0; c140 += (q.ton40 || 0) + (q.ton70 || 0); c100 += q.ton00 || 0; mt += q.match || 0; mw += q.winMatch || 0; if (q.bestLeg > 8 && (best == null || q.bestLeg < best)) best = q.bestLeg; if ((q.highOut || 0) > hi) hi = q.highOut; });
+    lgs.forEach(function (x) { var q = x.p; lw += q.winLeg || 0; if (q.leg != null) lp += q.leg; c180 += q.ton80 || 0; c140 += (q.ton40 || 0) + (q.ton70 || 0); c100 += q.ton00 || 0; mt += q.match || 0; mw += q.winMatch || 0; if (q.bestLeg > 8 && (best == null || q.bestLeg < best)) best = q.bestLeg; if ((q.highOut || 0) > hi) hi = q.highOut; });
     ck.forEach(function (c) { if (c.value > hi) hi = c.value; });
     var sel = '<select class="ms-in" id="ms-year" style="width:auto"><option value="all"' + (year === 'all' ? ' selected' : '') + '>За весь період</option>' + ys.map(function (y) { return '<option' + (y === year ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select>';
     var h = '<div class="ms-row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:17px">' + (year === 'all' ? 'Моя статистика · весь період' : 'Моя статистика · ' + year) + '</b>' + sel + '</div>' +
@@ -512,8 +512,8 @@
     h += siteBlock();
     h += '<div class="ms-src local"><div class="ms-srch"><b>🏆 Локальні турніри та зустрічі</b><span class="ms-badge">вручну + ліги Nakka</span></div>' +
       '<p class="sub" style="margin:2px 0 10px">Усе, що ви граєте поза всеукраїнськими турнірами: ваші записи вручну та етапи ліг Nakka (додаються самі). Рахується разом.</p><div class="ms-stats">' +
-      st(ev.length + lgs.length, 'ігор / турнірів (' + ev.length + ' ваших + ' + lgs.length + ' ліг)') + st(avg, 'середній за гру') + st(lp ? lw + ' / ' + lp : String(lw), lp ? 'леги виграно / зіграно' : 'легів виграно') + (mt ? st(mw + ' / ' + mt, 'матчі виграно / зіграно (ліги)') : '') + st([c180].concat(has140 ? [c140] : []).concat(has100 ? [c100] : []).join(' · '), ['180'].concat(has140 ? ['140+'] : []).concat(has100 ? ['100+'] : []).join(' · ')) +
-      st(Object.keys(uniq).length + ' / ' + VALUES.length, 'різних закриттів у таблиці') + st(ck.length, 'усіх закриттів') + st(hi || '—', 'найвище закриття') + st(best != null ? best + ' дрот.' : '—', 'найкращий лег') +
+      st(ev.length + lgs.length, 'ігор / турнірів (' + ev.length + ' ваших + ' + lgs.length + ' ліг)') + st(avg, 'середній за гру') + st(hasLeg && lp ? lw + ' / ' + lp : String(lw), hasLeg && lp ? 'леги виграно / зіграно' : 'легів виграно') + (mt ? st(mw + ' / ' + mt, 'матчі виграно / зіграно (ліги)') : '') + st([c180].concat(has140 ? [c140] : []).concat(has100 ? [c100] : []).join(' · '), ['180'].concat(has140 ? ['140+'] : []).concat(has100 ? ['100+'] : []).join(' · ')) +
+      st(ck.length, 'усіх закриттів') + st(hi || '—', 'найвище закриття') + st(best != null ? best + ' дрот.' : '—', 'найкращий лег') +
       st(done.length, 'опанованих навичок') + '</div>' +
       lgChart(ev, lgs) + '<p class="ms-row" style="margin:12px 0 0"><button type="button" class="ms-btn sec sm" data-t="events">Журнал ігор ›</button><button type="button" class="ms-btn sec sm" data-t="checkouts">Таблиця закриттів ›</button><button type="button" class="ms-btn sec sm" data-t="skills">Щоденник ›</button></p></div>';
     var tr = EXT.filter(function (x) { return x.overview; }).map(function (x) { return x.overview(year); }).join('');
