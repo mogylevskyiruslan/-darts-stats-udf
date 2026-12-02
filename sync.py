@@ -6816,6 +6816,57 @@ def _league_set_places(players, matches):
         else:
             p["place"], p["pk"] = 0, ""
 
+def _lg_key(name):
+    """Ключ для зведення варіантів одного імені: без регістру, апострофів, ь,
+    з однаковими и/і/ы/ї та е/є/ё, і з ігноруванням порядку слів («Ім'я Прізвище»)."""
+    t = re.sub(r"[\u02bc'’`ʼ\-.]", "", name.lower())
+    t = t.replace("ь", "").replace("ё", "е")
+    t = "".join("і" if c in "иыїi" else ("е" if c in "єе" else c) for c in t)
+    return " ".join(sorted(t.split()))
+
+
+def _lg_postprocess(leagues_out, known):
+    """1) пари (через «/») не гравці: прибираємо; 2) варіанти написання одного
+    імені зводимо до відомого гравця (або до найчастішого варіанту). Тільки точний
+    збіг за ключем — нічого «на око»."""
+    import collections
+    cnt = collections.Counter()
+    for L in leagues_out:
+        for e in L["events"]:
+            e["players"] = [p for p in e["players"] if "/" not in p["name"]]
+            e["matches"] = [m for m in e["matches"] if "/" not in m["a"] and "/" not in m["b"]]
+            for p in e["players"]:
+                cnt[p["name"]] += 1
+    known_key = {}
+    for n in sorted(known):
+        known_key.setdefault(_lg_key(n), n)
+    clusters = collections.defaultdict(list)
+    for n in cnt:
+        clusters[_lg_key(n)].append(n)
+    remap = {}
+    for k, names in clusters.items():
+        target = known_key.get(k)
+        if not target:
+            target = max(names, key=lambda n: (cnt[n], n in known))
+        for n in names:
+            if n != target:
+                remap[n] = target
+    merged = {}
+    for L in leagues_out:
+        for e in L["events"]:
+            seen = {}
+            for p in e["players"]:
+                p["name"] = remap.get(p["name"], p["name"])
+                p["new"] = p["name"] not in known
+                if p["name"] in seen:      # той самий гравець двічі на етапі — залишаємо кращий запис
+                    continue
+                seen[p["name"]] = p
+            e["players"] = list(seen.values())
+            for m in e["matches"]:
+                m["a"] = remap.get(m["a"], m["a"]); m["b"] = remap.get(m["b"], m["b"])
+    return remap
+
+
 def build_leagues_file(name_index, canonical_names):
     import difflib
     ids = read_league_ids()
@@ -6869,7 +6920,7 @@ def build_leagues_file(name_index, canonical_names):
                 status = ev.get("status")
                 completed = status == 40
                 prev = prev_events.get(tdid)
-                if prev and prev.get("completed") and completed and prev.get("v") == 4:
+                if prev and prev.get("completed") and completed and prev.get("v") == 5:
                     # завершений етап не змінюється: беремо з попереднього запуску (швидко),
                     # лише перераховуємо імена — аліаси могли змінитись
                     for p in prev["players"]:
@@ -6922,7 +6973,7 @@ def build_leagues_file(name_index, canonical_names):
                         d["raw"].add(raw); d["events"] += 1; d["leagues"].add(lgid)
                     players.append({
                         "tpid": tpid, "name": name, "raw": raw, "new": is_new,
-                        "avg": avg, "ton80": stat.get("ton80", 0), "ton40": stat.get("ton40"), "ton00": stat.get("ton00"), "ton70": stat.get("ton70", 0),
+                        "avg": avg, "ton80": stat.get("ton80", 0), "ton40": stat.get("ton40"), "ton00": stat.get("ton00"), "ton70": stat.get("ton70", 0), "leg": stat.get("leg"),
                         "highOut": stat.get("highOut", 0), "highOutCount": stat.get("highOutCount", 0),
                         "bestLeg": stat.get("best", 0),
                         "match": stat.get("match", 0), "winMatch": stat.get("winMatch", 0),
@@ -6959,7 +7010,7 @@ def build_leagues_file(name_index, canonical_names):
                     mts = [m["ts"] for m in matches if m.get("ts")]
                     ets = min(mts) if mts else int((ev.get("createTime") or ev.get("updateTime") or 0) / (1000 if (ev.get("createTime") or ev.get("updateTime") or 0) > 10**11 else 1))
                 events.append({
-                    "v": 4, "tdid": tdid, "title": ev.get("title") or tdid, "ts": ets,
+                    "v": 5, "tdid": tdid, "title": ev.get("title") or tdid, "ts": ets,
                     "date": _ts_to_date(ets), "status": status, "completed": completed,
                     "n": len(players), "players": players, "matches": matches,
                 })
@@ -6977,7 +7028,14 @@ def build_leagues_file(name_index, canonical_names):
         report_leagues.append(rep)
         print(f"    {lgid} «{rep['title']}»: етапів {rep['events']} (завершених {rep['completed']}) {'; '.join(rep['problems'])}")
 
-    # нові імена + схожі на існуючі (для підтвердження аліасів)
+    remap = _lg_postprocess(leagues_out, known)
+    new_names = {}
+    for L in leagues_out:
+        for e in L["events"]:
+            for p in e["players"]:
+                if p["new"]:
+                    d = new_names.setdefault(p["name"], {"raw": set(), "events": 0, "leagues": set()})
+                    d["raw"].add(p.get("raw") or p["name"]); d["events"] += 1; d["leagues"].add(L["lgid"])
     new_list = []
     for name, d in sorted(new_names.items()):
         close = difflib.get_close_matches(name, list(known), n=3, cutoff=0.8)
@@ -6988,7 +7046,7 @@ def build_leagues_file(name_index, canonical_names):
         json.dump({"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "leagues": leagues_out},
                   f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(SHARD_DIR, "leagues_report.json"), "w", encoding="utf-8") as f:
-        json.dump({"statKeys": sorted(stat_keys), "leagues": report_leagues, "newNames": new_list}, f, ensure_ascii=False, indent=1)
+        json.dump({"statKeys": sorted(stat_keys), "leagues": report_leagues, "merged": remap, "newNames": new_list}, f, ensure_ascii=False, indent=1)
     print(f"  Ліги: записано data/leagues.json; нових імен: {len(new_list)}")
 
 if __name__ == "__main__":
