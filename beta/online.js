@@ -101,16 +101,23 @@
   }
   function joinRoom(room, host, cfgIn, logIn) {
     leaveRoom(true);
-    var sb = MS().sb();
     S = { room: room, host: !!host, cfg: cfgIn || null, log: logIn || [], status: 'wait' };
     if (S.host && !S.cfg) { var me = myMeta(); S.cfg = { A: { uid: me.uid, name: me.name }, B: null, bestOf: S.bestOf || 3 }; }
-    ch = sb.channel('ms-on-' + room, { config: { broadcast: { self: false, ack: false }, presence: { key: dev } } });
-    ch.on('broadcast', { event: 'g' }, function (m) { try { onMsg(m.payload || m); } catch (e) { console.error(e); } });
-    ch.on('presence', { event: 'sync' }, function () { reconcile(); });
-    ch.on('presence', { event: 'leave' }, function () { reconcile(); });
-    ch.subscribe(function (st) { if (st === 'SUBSCRIBED') { track(); send({ t: 'hello', meta: myMeta() }); } });
-    document.body.classList.add('ms-live'); wakeOn(); persist(); ensureWrap(); paint(); MS().render();
+    document.body.classList.add('ms-live'); try { wakeOn(); persist(); ensureWrap(); paint(); } catch (e0) { console.error(e0); }
+    try {
+      var sb = MS().sb();
+      ch = sb.channel('ms-on-' + room, { config: { broadcast: { self: false, ack: false }, presence: { key: dev } } });
+      ch.on('broadcast', { event: 'g' }, function (m) { try { onMsg(m.payload || m); } catch (e) { console.error(e); } });
+      ch.on('presence', { event: 'sync' }, function () { reconcile(); });
+      ch.on('presence', { event: 'leave' }, function () { reconcile(); });
+      ch.subscribe(function (st, err) {
+        if (st === 'SUBSCRIBED') { track(); send({ t: 'hello', meta: myMeta() }); }
+        else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { console.error('realtime', st, err); netErr('Немає зв\'язку із сервером гри (' + st + '). Перевірте інтернет і спробуйте ще раз.'); }
+      });
+    } catch (e) { console.error(e); netErr('Не вдалося підключитись: ' + (e && e.message || e)); }
+    MS().render();
   }
+  function netErr(t) { camErr = t; try { paint(); } catch (e) {} var c = document.querySelector('#on-wrap .on-card p'); if (c) c.innerHTML = esc(t); }
   function leaveRoom(silent) {
     stopCam(); Object.keys(peers).forEach(closePeer);
     try { if (ch) { ch.unsubscribe(); var sb = MS().sb(); sb.removeChannel && sb.removeChannel(ch); } } catch (e) {}
@@ -382,8 +389,8 @@
     else if (a === 'join') joinByCode();
     else if (a === 'accept') acceptInvite(Number(b.getAttribute('data-id')));
     else if (a === 'decline') answer(Number(b.getAttribute('data-id')), false);
-    else if (a === 'resume') { var sv = lget('ms_on'); if (sv) joinRoom(sv.room, sv.host, sv.cfg, sv.log); }
-    else if (a === 'drop') { lset('ms_on', null); MS().render(); }
+    else if (a === 'resume') { if (S) { ensureWrap(); paint(); } else { var sv = lget('ms_on'); if (sv) joinRoom(sv.room, sv.host, sv.cfg, sv.log); } }
+    else if (a === 'drop') { if (S) leaveRoom(false); else { lset('ms_on', null); MS().render(); } }
   });
 
   // ---------- Лобі ----------
@@ -458,7 +465,7 @@
         if (m && !S) { var code = m[1].toLowerCase(); history.replaceState(null, '', location.pathname + location.hash); setTimeout(function () { if (MS().canWrite()) joinRoom(code, false, null, []); else MS().toast('Для онлайн-гри потрібна чинна тур-карта'); }, 300); }
       });
     },
-    override: function () { return S ? '<div class="ms-card"><b>🎥 Онлайн-гра триває</b></div>' : ''; },
+    override: function () { return S ? '<div class="ms-card"><b>🎥 Онлайн-гра триває</b><p style="margin:10px 0 0"><button type="button" class="ms-btn sm" data-on="resume">Повернутись</button> <button type="button" class="ms-btn sec sm" data-on="drop">Вийти з гри</button></p></div>' : ''; },
     reset: function () { leaveRoom(true); invites = []; members = []; }
   });
 })();
