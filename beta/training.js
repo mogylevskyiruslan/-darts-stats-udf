@@ -667,7 +667,7 @@
     if (!setupMode && pend) h += '<div class="ms-warn">⏳ Чекають на синхронізацію: ' + pend + '. Відправиться, коли з\'явиться інтернет.</div>';
     if (!setupMode) h += '<div class="ms-card"><b>501DO · лічильник</b><p class="sub" style="margin:4px 0 10px">Рахуйте свої леги. Статистика накопичується автоматично.</p><div class="ms-row">' +
       '<button type="button" class="ms-btn" data-tr="start" ' + (w ? '' : 'disabled') + '>▶ Новий лег</button>' +
-      '<button type="button" class="ms-btn sec" data-tr="ghost" ' + (w && allN >= 10 ? '' : 'disabled') + '>👻 Гра з тінню' + (allN >= 10 ? '' : ' · ' + allN + '/10') + '</button><button type="button" class="ms-btn sec" data-tr="du-open" ' + (w ? '' : 'disabled') + '>🤝 Матч із людиною</button></div>' +
+      '<button type="button" class="ms-btn sec" data-tr="ghost" ' + (w && allN >= 10 ? '' : 'disabled') + '>👻 Гра з тінню' + (allN >= 10 ? '' : ' · ' + allN + '/10') + '</button><button type="button" class="ms-btn sec" data-tr="du-open" ' + (w ? '' : 'disabled') + '>🤝 Матч із людиною</button><button type="button" class="ms-btn sec" data-t="online">🎥 Онлайн-гра</button></div>' +
       (allN >= 10 ? '' : '<p class="sub" style="margin:8px 0 0">«Тінь» відкриється після 10 завершених легів: вона відтворює один із ваших останніх 50 легів.</p>') + '</div>';
     if (!setupMode) h += inboxHtml();
     if (DU.setup) h += duSetupView();

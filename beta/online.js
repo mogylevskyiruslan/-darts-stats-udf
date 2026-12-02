@@ -13,7 +13,7 @@
   function rnd(n) { var a = new Uint8Array(n), s = ''; (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < n; i++) s += 'abcdefghjkmnpqrstuvwxyz23456789'[a[i] % 31]; return s; }
   function ICE() { return window.MS_ICE && window.MS_ICE.length ? window.MS_ICE : [{ urls: 'stun:stun.l.google.com:19302' }]; }
 
-  var ext = null, members = [], invites = [], pollT = null;
+  var lobbyBo = 3, ext = null, members = [], invites = [], pollT = null;
   var S = null;          // активна гра
   var ch = null, dev = rnd(6), peers = {}, local = null, facing = 'user', camErr = '', wake = null;
   var wrap = null, vMe = null, vOpp = null;   // постійні DOM-вузли (не пересоздаються при render)
@@ -377,7 +377,8 @@
       else if (a === 'leave') { var dv = S.cfg && S.cfg.B ? derive(S.log, S.cfg) : null; if (dv && !dv.over && S.log.length && !confirm('Вийти з матчу? Незавершений матч не збережеться.')) return; if (!dv || dv.over) lset('ms_on', null); leaveRoom(false); }
       return;
     }
-    if (a === 'new') newGame(b.getAttribute('data-bo'));
+    if (a === 'bo') { var oe = document.getElementById('on-opp'), ov = oe ? oe.value : ''; lobbyBo = Number(b.getAttribute('data-bo')); MS().render(); oe = document.getElementById('on-opp'); if (oe && ov) oe.value = ov; }
+    else if (a === 'new') newGame(b.getAttribute('data-bo'));
     else if (a === 'join') joinByCode();
     else if (a === 'accept') acceptInvite(Number(b.getAttribute('data-id')));
     else if (a === 'decline') answer(Number(b.getAttribute('data-id')), false);
@@ -437,7 +438,8 @@
       }).join('') + '</div>';
     }
     h += '<div class="ms-card"><b>Нова гра</b><label class="sub" style="display:block;margin:8px 0 0">Суперник</label><select id="on-opp" class="ms-in"><option value="">Без запрошення (надішлю посилання сам)</option>' + members.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('') + '</select>' +
-      '<p class="sub" style="margin:8px 0">До скількох виграних легів?</p><div class="ms-row">' + [[1, 'BO1'], [3, 'BO3'], [5, 'BO5']].map(function (x) { return '<button type="button" class="ms-btn sm" data-on="new" data-bo="' + x[0] + '"' + (w ? '' : ' disabled') + '>' + x[1] + '</button>'; }).join('') + '</div></div>';
+      '<label class="sub" style="display:block;margin:12px 0 4px">Формат: best of</label><div class="tr-sg" style="grid-template-columns:repeat(4,1fr)">' + [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21].map(function (n) { return '<button type="button" data-on="bo" data-bo="' + n + '"' + (lobbyBo === n ? ' style="background:var(--royal);color:#fff;border-color:var(--royal-light)"' : '') + '>' + n + '</button>'; }).join('') + '</div>' +
+      '<div class="ms-row" style="margin-top:14px"><button type="button" class="ms-btn" data-on="new" data-bo="' + lobbyBo + '"' + (w ? '' : ' disabled') + '>▶ Створити гру · best of ' + lobbyBo + '</button></div></div>';
     h += '<div class="ms-card"><b>Приєднатись за посиланням</b><input id="on-code" class="ms-in" placeholder="Вставте посилання або код кімнати"><p style="margin:6px 0 0"><button type="button" class="ms-btn sec sm" data-on="join">Приєднатись</button></p></div>';
     h += '<p class="sub">Потрібен стабільний інтернет з обох боків. Камеру можна ввімкнути вже в самій грі. Бета-функція: якщо відео не з\'єднується, перезапустіть камеру кнопкою «Вимкнути і ввімкнути».</p></div>';
     return h;
