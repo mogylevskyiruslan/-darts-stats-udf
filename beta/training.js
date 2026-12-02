@@ -156,6 +156,7 @@
     T.legs.unshift(Object.assign({ id: 'local-' + row.client_id }, row));
     var q = queue(); q.push(row); lset('ms_q', q); flush();
   }
+  window.__trSaveLeg = saveLeg;   // для онлайн-гри (online.js)
 
   // ---------- логіка лега ----------
   function rem() { return (live.start || 501) - sum(live.scores); }
@@ -527,7 +528,7 @@
       sb.from('duels').select('id,from_user,from_name,to_name,to_email,match_id,payload,status,created_at').order('created_at', { ascending: false }).limit(100).then(function (r) { T.duels = r.error ? [] : (r.data || []); }, function () { T.duels = []; })
     ]).then(function () { if (trainExt) trainExt.label = '🎯 Тренування' + (inbox().length ? ' · ' + inbox().length : ''); });
   }
-  function inbox() { var me = MS().uid(); return T.duels.filter(function (d) { return d.from_user !== me && d.status === 'pending'; }); }
+  function inbox() { var me = MS().uid(); return T.duels.filter(function (d) { return d.from_user !== me && d.status === 'pending' && !(d.payload && d.payload.online); }); }
   function sentFor(mid) { var me = MS().uid(); return T.duels.filter(function (d) { return d.from_user === me && d.match_id === mid; })[0]; }
   function isMember(n) { return !!n && T.members.indexOf(n) >= 0; }
   function sendDuel(mid) {

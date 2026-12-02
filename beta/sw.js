@@ -1,6 +1,6 @@
 // Service worker: мережа в пріоритеті (завжди свіжа версія), а коли інтернету немає - остання збережена копія.
 var CACHE = 'vfd-offline-v1';
-var CORE = ['./', 'index.html', 'registration.js', 'supabase.js', 'training.js', 'drills2.js', 'growth.js', 'myspace.js',
+var CORE = ['./', 'index.html', 'registration.js', 'supabase.js', 'training.js', 'drills2.js', 'growth.js', 'ice.js', 'online.js', 'myspace.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png', 'vfd-logo.svg', 'data.json', '../data.json'];
 self.addEventListener('install', function (e) {
   self.skipWaiting();
