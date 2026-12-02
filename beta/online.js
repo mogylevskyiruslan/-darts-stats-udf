@@ -13,7 +13,7 @@
   function rnd(n) { var a = new Uint8Array(n), s = ''; (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < n; i++) s += 'abcdefghjkmnpqrstuvwxyz23456789'[a[i] % 31]; return s; }
   function ICE() { return window.MS_ICE && window.MS_ICE.length ? window.MS_ICE : [{ urls: 'stun:stun.l.google.com:19302' }]; }
 
-  var lobbyBo = 3, ext = null, members = [], invites = [], pollT = null;
+  var chSt = '—', helloT = null, lobbyBo = 3, ext = null, members = [], invites = [], pollT = null;
   var S = null;          // активна гра
   var ch = null, dev = rnd(6), peers = {}, local = null, facing = 'user', camErr = '', wake = null;
   var wrap = null, vMe = null, vOpp = null;   // постійні DOM-вузли (не пересоздаються при render)
@@ -110,15 +110,18 @@
       ch.on('broadcast', { event: 'g' }, function (m) { try { onMsg(m.payload || m); } catch (e) { console.error(e); } });
       ch.on('presence', { event: 'sync' }, function () { reconcile(); });
       ch.on('presence', { event: 'leave' }, function () { reconcile(); });
-      ch.subscribe(function (st, err) {
+      chSt = 'підключаємось'; ch.subscribe(function (st, err) {
+        chSt = st === 'SUBSCRIBED' ? 'є' : String(st).toLowerCase(); if (S) try { paint(); } catch (e1) {}
         if (st === 'SUBSCRIBED') { track(); send({ t: 'hello', meta: myMeta() }); }
         else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { console.error('realtime', st, err); netErr('Немає зв\'язку із сервером гри (' + st + '). Перевірте інтернет і спробуйте ще раз.'); }
       });
     } catch (e) { console.error(e); netErr('Не вдалося підключитись: ' + (e && e.message || e)); }
+    clearInterval(helloT); helloT = setInterval(function () { if (!S) return clearInterval(helloT); if (S.cfg && S.cfg.B) return; track(); send({ t: 'hello', meta: myMeta() }); try { paint(); } catch (e2) {} }, 3000);
     MS().render();
   }
   function netErr(t) { camErr = t; try { paint(); } catch (e) {} var c = document.querySelector('#on-wrap .on-card p'); if (c) c.innerHTML = esc(t); }
   function leaveRoom(silent) {
+    clearInterval(helloT);
     stopCam(); Object.keys(peers).forEach(closePeer);
     try { if (ch) { ch.unsubscribe(); var sb = MS().sb(); sb.removeChannel && sb.removeChannel(ch); } } catch (e) {}
     ch = null; S = null; ent = ''; askDarts = false; document.body.classList.remove('ms-live'); wakeOff();
@@ -306,10 +309,12 @@
     paintVideos();
   }
   function waitHtml() {
+    var rs = roster(), others = rs.filter(function (m) { return m.dev !== dev; }), same = others.filter(function (m) { return m.uid === MS().uid(); }).length;
+    var diag = '<p style="color:var(--muted);font-size:12px;margin:10px 0 0">Зв\'язок із сервером: ' + esc(chSt) + ' · інших пристроїв у кімнаті: ' + others.length + (same ? ' (з вашого ж акаунта: ' + same + ' — суперник має зайти зі свого акаунта)' : '') + '</p>';
     var link = location.origin + location.pathname + '?online=' + S.room + '#my-space';
     return '<div class="on-top"><b>🎥 Онлайн 501DO</b><span class="sp"></span><button class="on-btn sec" style="padding:6px 10px;font-size:12px" data-on="leave">Вийти</button></div>' +
       '<div class="on-center"><div class="on-card"><b>' + (S.host ? 'Очікуємо суперника…' : 'Підключаємось до гри…') + '</b><p style="color:var(--muted);font-size:13px;margin:8px 0">' + (S.host ? 'Суперник побачить запрошення в «🎥 Онлайн» у своєму кабінеті. Або надішліть посилання в месенджері:' : 'Якщо нічого не відбувається, переконайтесь, що автор гри ще в кімнаті.') + '</p>' +
-      (S.host ? '<input readonly value="' + esc(link) + '" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream)" onclick="this.select()"><p style="margin:10px 0 0;display:flex;gap:8px"><button class="on-btn" data-on="copy">📋 Скопіювати посилання</button>' + (navigator.share ? '<button class="on-btn sec" data-on="share">Поділитись</button>' : '') + '</p>' : '') + '</div></div>';
+      (S.host ? '<input readonly value="' + esc(link) + '" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream)" onclick="this.select()"><p style="margin:10px 0 0;display:flex;gap:8px"><button class="on-btn" data-on="copy">📋 Скопіювати посилання</button>' + (navigator.share ? '<button class="on-btn sec" data-on="share">Поділитись</button>' : '') + '</p>' : '') + diag + '</div></div>';
   }
   function keypad(d, me, mine) {
     var rm = d.rem[me], dis = mine ? '' : ' disabled';
