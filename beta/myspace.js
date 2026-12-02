@@ -496,6 +496,8 @@
     var ck = COS().filter(function (c) { return inY(c.achieved_at); });
     var ev = D.events.filter(function (e) { return inY(e.event_date); });
     var done = D.skills.filter(function (k) { return k.status === 'done' && k.done_at && inY(k.done_at); });
+    var ckSite = ck.length;
+    ck = ck.filter(function (c) { return c.auto !== 'site'; });   // локальна статистика: без закриттів із всеукраїнських турнірів
     var uniq = {}; ck.forEach(function (c) { uniq[c.value] = 1; });
     var lgs = lgVisible().filter(function (x) { return inY2(x); });
     var hasLeg = lgs.every(function (x) { return x.p.leg != null; }), has140 = lgs.every(function (x) { return x.p.ton40 != null; }), has100 = lgs.every(function (x) { return x.p.ton00 != null; });
