@@ -141,7 +141,8 @@
       if (p.idx === S.log.length - 1) { S.log.pop(); afterLog(); }
     } else if (p.t === 'need') {
       if (p.to === dev) send({ t: 'sync', to: p.dev, cfg: S.cfg, log: S.log });
-    } else if (p.t === 'rtc') { if (p.to === dev) onRtc(p); }
+    } else if (p.t === 'reneg') { closePeer('view:' + p.dev); setTimeout(reconcile, 200); }
+    else if (p.t === 'rtc') { if (p.to === dev) onRtc(p); }
   }
   function flashMsg(t) { flash = t; paint(); setTimeout(function () { if (flash === t) { flash = ''; paint(); } }, 1600); }
   function afterLog() { var d = derive(S.log, S.cfg); persist(); ent = ''; askDarts = false; paint(); if (d.over) saveResults(d); }
@@ -149,19 +150,30 @@
   // ---------- Камера і WebRTC ----------
   function wakeOn() { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { wake = w; }, function () {}); } catch (e) {} }
   function wakeOff() { try { wake && wake.release(); } catch (e) {} wake = null; }
-  function startCam() {
+  var AUDIO = { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, spk = true;
+  function startCam(flip) {
     camErr = '';
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camErr = 'Браузер не підтримує камеру'; paint(); return; }
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 960 }, height: { ideal: 540 }, frameRate: { ideal: 24, max: 30 } }, audio: false }).then(function (st) {
-      var had = !!local; stopCam(true); local = st; track(); applyLocal();
-      Object.keys(peers).forEach(function (k) {
-        if (peers[k].role !== 'pub') return;
-        var snd = peers[k].pc.getSenders().filter(function (x) { return x.track && x.track.kind === 'video' || (!x.track && had); })[0];
-        if (snd) snd.replaceTrack(st.getVideoTracks()[0]).catch(function () { closePeer(k); }); else closePeer(k);
-      });
+    var oldA = flip && local ? local.getAudioTracks()[0] : null, vc = { facingMode: facing, width: { ideal: 960 }, height: { ideal: 540 }, frameRate: { ideal: 24, max: 30 } };
+    navigator.mediaDevices.getUserMedia({ video: vc, audio: oldA ? false : AUDIO }).catch(function (e) {
+      if (e && e.name === 'NotAllowedError') throw e;
+      return navigator.mediaDevices.getUserMedia({ video: vc, audio: false });      // немає мікрофона: лише відео
+    }).then(function (st) {
+      var had = !!local;
+      if (local) local.getTracks().forEach(function (t) { if (t !== oldA) t.stop(); });
+      local = st; if (oldA) st.addTrack(oldA);
+      track(); applyLocal();
+      if (had && flip) {
+        Object.keys(peers).forEach(function (k) {
+          if (peers[k].role !== 'pub') return;
+          var snd = peers[k].pc.getSenders().filter(function (x) { return x.track && x.track.kind === 'video'; })[0];
+          if (snd) snd.replaceTrack(st.getVideoTracks()[0]).catch(function () { closePeer(k); });
+        });
+      } else if (had) { Object.keys(peers).forEach(function (k) { if (peers[k].role === 'pub') closePeer(k); }); send({ t: 'reneg' }); }
       paint();
     }, function (e) { camErr = e && e.name === 'NotAllowedError' ? 'Немає дозволу на камеру. Дозвольте доступ у налаштуваннях браузера.' : 'Не вдалося увімкнути камеру'; paint(); });
   }
+  function micTrack() { return local && local.getAudioTracks()[0]; }
   function stopCam(keep) { if (local) { local.getTracks().forEach(function (t) { t.stop(); }); local = null; } if (!keep) { Object.keys(peers).forEach(function (k) { if (peers[k].role === 'pub') closePeer(k); }); track(); applyLocal(); paint(); } }
   function applyLocal() { if (vMe && S) paintVideos(); }
   function ensurePeer(d, role) {
@@ -191,7 +203,7 @@
   }
   function viewerConnect(d) {
     var o = ensurePeer(d, 'view');
-    try { o.pc.addTransceiver('video', { direction: 'recvonly' }); } catch (e) {}
+    try { o.pc.addTransceiver('video', { direction: 'recvonly' }); o.pc.addTransceiver('audio', { direction: 'recvonly' }); } catch (e) {}
     o.pc.createOffer().then(function (of) { return o.pc.setLocalDescription(of).then(function () { send({ t: 'rtc', to: d, k: 'offer', d: of }); }); }, function () { closePeer(o.key); });
   }
   function onRtc(p) {
@@ -240,6 +252,7 @@
     var me = myRole(), op = me ? other(me) : 'B', sm = streamFor(me || 'A'), so = streamFor(op);
     if (vMe.srcObject !== sm) vMe.srcObject = sm;
     if (vOpp.srcObject !== so) vOpp.srcObject = so;
+    vMe.muted = true; vOpp.muted = !spk;
     if (sm && vMe.paused) vMe.play().catch(function () {});
     if (so && vOpp.paused) vOpp.play().catch(function () {});
     var pm = document.getElementById('on-ph-me'), po = document.getElementById('on-ph-opp');
@@ -277,7 +290,7 @@
     zone('on-vid').className = 'on-vid ' + (turn === op ? 'bo' : 'bm');
     zone('lb-me').textContent = cfg[me].name || 'Ви'; zone('lb-opp').textContent = cfg[op].name || 'Суперник';
     zone('on-ph-me').textContent = local ? 'Вмикаємо…' : 'Ваша камера вимкнена';
-    zone('z-cam').innerHTML = '<button type="button" data-on="cam" class="' + (local ? 'on' : '') + '">📷 ' + (local ? 'Камера ввімкнена' : 'Увімкнути камеру') + '</button>' + (local ? '<button type="button" data-on="flip">🔄</button>' : '');
+    zone('z-cam').innerHTML = '<button type="button" data-on="cam" class="' + (local ? 'on' : '') + '">📷 ' + (local ? 'Камера ввімкнена' : 'Увімкнути камеру') + '</button>' + (local ? '<button type="button" data-on="flip">🔄</button>' + (micTrack() ? '<button type="button" data-on="mic" class="' + (micTrack().enabled ? 'on' : '') + '">' + (micTrack().enabled ? '🎤' : '🎤✕') + '</button>' : '') : '') + '<button type="button" data-on="spk">' + (spk ? '🔊' : '🔇') + '</button>';
     zone('z-info').innerHTML = d.over ? '<div class="on-turn"><b>Матч завершено</b></div>' : '<div class="on-turn">' + (camErr ? '<span style="color:#ff8a8a">' + esc(camErr) + '</span><br>' : '') + (mine ? '<b>Ваш візит</b> · введіть набрані очки' : 'Кидає <b>' + nm(turn) + '</b>…') + '</div>';
     zone('z-kp').innerHTML = d.over ? overHtml(d, me) : keypad(d, me, mine);
     wrap.classList.toggle('over', !!d.over); zone('z-kp').style.flex = d.over ? '1 1 auto' : '0 1 auto';
@@ -356,7 +369,9 @@
       else if (a === 'back') { askDarts = false; ent = ''; paint(); }
       else if (a === 'undo') undo();
       else if (a === 'cam') { if (local) stopCam(); else startCam(); }
-      else if (a === 'flip') { facing = facing === 'user' ? 'environment' : 'user'; startCam(); }
+      else if (a === 'flip') { facing = facing === 'user' ? 'environment' : 'user'; startCam(true); }
+      else if (a === 'mic') { var mt = micTrack(); if (mt) { mt.enabled = !mt.enabled; paint(); } }
+      else if (a === 'spk') { spk = !spk; paintVideos(); paint(); }
       else if (a === 'copy') { var link = location.origin + location.pathname + '?online=' + S.room + '#my-space'; try { navigator.clipboard.writeText(link); MS().toast('Посилання скопійовано'); } catch (x) { MS().toast(link); } }
       else if (a === 'share') { var l2 = location.origin + location.pathname + '?online=' + S.room + '#my-space'; try { navigator.share({ title: 'Онлайн-гра в дартс', url: l2 }); } catch (x) {} }
       else if (a === 'leave') { var dv = S.cfg && S.cfg.B ? derive(S.log, S.cfg) : null; if (dv && !dv.over && S.log.length && !confirm('Вийти з матчу? Незавершений матч не збережеться.')) return; if (!dv || dv.over) lset('ms_on', null); leaveRoom(false); }
