@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://zlqggxwjqqiyhqfujaza.supabase.co wss://zlqggxwjqqiyhqfujaza.supabase.co https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Всеукраїнська Федерація Дартсу — Статистика</title>
@@ -760,7 +760,98 @@
     .pp-stat-row{grid-template-columns:1fr 1fr;}
   }
 </style>
-</head>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0c1230">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ВФД">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style id="beta-menu-css">
+/* ===== БЕТА: нове меню ===== */
+nav{display:none !important}
+.beta-hide{display:none !important}
+body{padding-bottom:78px}
+.bt{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:9px 14px;background:rgba(12,18,48,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bt .lg{display:flex;align-items:center;gap:8px;font:800 14px Montserrat,Inter,sans-serif;color:var(--cream);cursor:pointer;text-decoration:none;white-space:nowrap}
+.bt .lg i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#101535;display:grid;place-items:center;font:800 9px Inter,sans-serif;font-style:normal}
+.bt .beta-tag{background:#c0392b;color:#fff;font:700 10px Inter,sans-serif;padding:2px 6px;border-radius:5px;letter-spacing:.06em}
+.bt .sp{flex:1}
+.bt .cta{background:var(--gold);color:#101535;border:0;border-radius:10px;padding:9px 12px;font:700 12px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.bt .ic{width:36px;height:36px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--cream);font-size:16px;display:grid;place-items:center;cursor:pointer}
+.dnav{display:none;gap:2px;margin-left:10px}
+.dnav .dd{position:relative}
+.dnav .dd>button{background:none;border:0;color:var(--cream);font:600 13px Inter,sans-serif;padding:9px 11px;border-radius:8px;cursor:pointer}
+.dnav .dd>button:hover,.dnav .dd>button.on,.dnav .dd:focus-within>button{background:var(--panel);color:var(--gold)}
+.dnav .menu{display:none;position:absolute;top:100%;left:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:220px;z-index:70;box-shadow:0 10px 30px #0008}
+.dnav .dd:hover .menu,.dnav .dd:focus-within .menu{display:block}
+.dnav .menu a{display:block;padding:9px 11px;border-radius:8px;font-size:13px;color:var(--cream);cursor:pointer;text-decoration:none}
+.dnav .menu a:hover{background:var(--royal)}
+.dnav .menu a.on{color:var(--gold)}
+.chipbar{position:sticky;top:51px;z-index:49;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.chipbar::-webkit-scrollbar{display:none}
+.chipbar .chip{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 14px;border-radius:999px;font:600 12px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chipbar .chip.on{background:var(--royal);border-color:var(--royal-light);color:#fff}
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;background:rgba(14,20,54,.98);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+.bbar button{flex:1;background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font:600 10px Inter,sans-serif;padding:6px 0;cursor:pointer}
+.bbar button .e{font-size:19px;line-height:1}
+.bbar button.on{color:var(--gold)}
+#beta-quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:1080px;margin:0 auto;padding:18px 16px 8px}
+#beta-quick .q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 12px;cursor:pointer;display:flex;flex-direction:column;gap:6px;color:var(--cream)}
+#beta-quick .q .e{font-size:22px}#beta-quick .q b{font-size:14px}#beta-quick .q small{color:var(--muted);font-size:11px}
+#beta-quick .q.reg{background:linear-gradient(135deg,#2b3cae,#22318f);border-color:var(--royal-light)}
+.bsheet{position:fixed;inset:0;z-index:150;background:rgba(5,8,25,.72);display:none}
+.bsheet.open{display:block}
+.bpanel{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:var(--bg);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px 16px 30px}
+.bpanel .grip{width:42px;height:4px;background:var(--line);border-radius:4px;margin:0 auto 14px}
+.bpanel .grp{margin-bottom:16px}
+.bpanel .grp h3{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.bpanel .grp a{display:flex;justify-content:space-between;padding:11px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:6px;font-size:14px;color:var(--cream);cursor:pointer;text-decoration:none}
+.bpanel .set{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media(max-width:480px){.bt .lg span{display:none}.bt{gap:8px;padding:9px 10px}}
+@media(min-width:900px){
+  body{padding-bottom:0}
+  .bbar{display:none}
+  .dnav{display:flex}
+  #beta-quick{grid-template-columns:repeat(4,1fr);padding:22px 24px 8px}
+  .chipbar{top:55px;padding:12px 24px;justify-content:flex-start}
+  .bsheet .bpanel{left:50%;right:auto;bottom:auto;top:12%;transform:translateX(-50%);width:460px;border-radius:18px;border:1px solid var(--line)}
+}
+</style>
+<style id="beta-theme-css">
+html[data-theme=light]{--bg:#f2f4fb;--panel:#ffffff;--panel-2:#eaeefa;--line:#d3d9ee;--royal-dark:#dfe5ff;--royal:#2b3cae;--royal-light:#4a64e8;--gold:#c48a00;--gold-2:#d97706;--cream:#161c46;--muted:#5a6390;color-scheme:light}
+html[data-theme=light] body{background:var(--bg);color:var(--cream)}
+html[data-theme=light] .hero{background:linear-gradient(135deg,#e6ebff,#f6f8ff)!important;color:var(--cream)}
+html[data-theme=light] .bt{background:rgba(255,255,255,.92)}
+html[data-theme=light] .ms-btn{color:#161c46}
+html[data-theme=light] .ms-toast{color:#eef1fb}
+html[data-theme=light] .ms-toast button{color:#fcc202}
+html[data-theme=light] #beta-quick .q.reg b{color:#fff}
+html[data-theme=light] #beta-quick .q.reg small{color:#dbe3ff}
+html[data-theme=light] .bbar{background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
+html[data-theme=light] .ms-btn.sec{color:var(--cream)}
+html[data-theme=light] .tr-kp button.ok,html[data-theme=light] .ms-btn.ok{color:#fff}
+html[data-theme=light] .ms-badge{color:#fff}
+html[data-theme=light] .bsheet{background:rgba(20,28,70,.35)}
+html[data-theme=light] ::-webkit-scrollbar-thumb{background:#c2c9e4}
+.theme-sw{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--cream);border-radius:10px;padding:9px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+</style><script id="beta-theme-js">
+(function(){
+  function get(){ try{ return localStorage.getItem('vfd_theme') || 'dark'; }catch(e){ return 'dark'; } }
+  function apply(t){
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.querySelector('meta[name=theme-color]'); if(m) m.setAttribute('content', t === 'light' ? '#f2f4fb' : '#0c1230');
+    Array.prototype.forEach.call(document.querySelectorAll('.theme-sw'), function(b){ b.textContent = t === 'light' ? '🌙 Темна тема' : '☀ Світла тема'; });
+  }
+  window.__getTheme = get;
+  window.__setTheme = function(t){ try{ localStorage.setItem('vfd_theme', t); }catch(e){} apply(t); };
+  window.__toggleTheme = function(){ window.__setTheme(get() === 'light' ? 'dark' : 'light'); };
+  apply(get());
+  document.addEventListener('DOMContentLoaded', function(){ apply(get()); });
+  document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('.theme-sw'); if(b){ e.preventDefault(); window.__toggleTheme(); } });
+})();
+</script></head>
 <body>
 
 <div class="hero">
@@ -2437,7 +2528,7 @@ async function loadData(){
     currentRatingMen = data.currentRatingMen || null;
     currentRatingWomen = data.currentRatingWomen || null;
     championsRecords = data.championsRecords || [];
-    playerBios = data.playerBios || {};
+    playerBios = data.playerBios || {}; window.__nameAliases = data.nameAliases || {};
     curatedPlayerNames = data.curatedPlayerNames || [];
     I18N.setOverrides(data.nameEn || {});
 
@@ -4100,6 +4191,176 @@ document.addEventListener('keydown', (e) => {
 
 loadData();
 </script>
+<template id="beta-html-src">
+<header class="bt" id="beta-top">
+  <a class="lg" id="beta-home" href="#" data-i18n-skip><i>ВФД</i><span>Дартс · Статистика</span></a>
+  <div class="dnav" id="beta-dnav" data-i18n-skip></div>
+  <div class="sp"></div>
+  <button class="cta" id="beta-reg" data-i18n-skip>Реєстрація</button>
+  <div class="ic" id="beta-me" title="Мій простір" role="button" aria-label="Мій простір">👤</div>
+  <div class="ic" id="beta-search" title="Пошук гравця" role="button" aria-label="Пошук гравця">🔍</div>
+  <div class="ic" id="beta-gear" title="Меню та налаштування" role="button" aria-label="Меню">☰</div>
+</header>
+<div class="chipbar beta-hide" id="beta-chips" data-i18n-skip></div>
+<div id="beta-quick" data-i18n-skip>
+  <div class="q reg" data-go="registration"><span class="e">📝</span><b>Реєстрація</b><small>ЧУ та фінал КУ · грудень 2026</small></div>
+  <div class="q" data-search="1"><span class="e">🔍</span><b>Пошук гравця</b><small>Профіль і статистика</small></div>
+  <div class="q" data-go="calendar-2026"><span class="e">📅</span><b>Календар</b><small>Усі етапи 2026</small></div>
+  <div class="q" data-go="current-rating"><span class="e">🏆</span><b>Рейтинг</b><small>Поточний сезон</small></div>
+</div>
+<div class="bbar" id="beta-bar" data-i18n-skip></div>
+<div class="bsheet" id="beta-sheet" data-i18n-skip><div class="bpanel" id="beta-panel"></div></div>
+</template>
 <script src="registration.js"></script>
+
+<script id="beta-menu-js">
+(function(){
+  'use strict';
+  // група -> [назва, id секції]
+  // група -> [назва, ключ сторінки, [id секцій на цій сторінці]]
+  var GROUPS = [
+    {id:'tour', e:'📅', t:'Турніри', items:[['Календар 2026','calendar-2026',['calendar-2026']],['Усі турніри','tournaments',['tournaments','geography']],['Реєстрація','registration',['registration']]]},
+    {id:'rate', e:'🏆', t:'Рейтинги', items:[['Поточний рейтинг','current-rating',['current-rating']],['Рейтинги сезонів','ratings',['ratings']]]},
+    {id:'med',  e:'🥇', t:'Медалі',  items:[['Чемпіони ЧУ','champions',['champions']],['Призери КУ','leaderboard',['leaderboard']],['Гонка лідерів ЧУ','champions-race',['champions-race']],['Майстри спорту','masters',['masters']]]},
+    {id:'stat', e:'📊', t:'Статистика', items:[['Рекорди','records',['records','nakka-records']],['Динаміка участі','growth',['growth']],['Учасники та ТОП-10','participants-chart',['participants-chart','top10-race']]]},
+    {id:'me', e:'👤', t:'Мій простір', items:[['Мій простір','my-space',['my-space']]]},
+    {id:'more', e:'ℹ️', t:'Про проєкт', items:[['Історія','history',['history']]]}
+  ];
+  var HOME_IDS = ['player-search','h2h-lookup','youtube','news'];
+  var BAR = [['home','🏠','Головна'],['tour','📅','Турніри'],['rate','🏆','Рейтинги'],['med','🥇','Медалі'],['stat','📊','Статистика'],['more','☰','Ще']];
+  var ALL = {}, PAGE_IDS = {}, ID2PAGE = {};
+  GROUPS.forEach(function(g){ g.items.forEach(function(it){ ALL[it[1]] = g; PAGE_IDS[it[1]] = it[2]; it[2].forEach(function(x){ ID2PAGE[x] = it[1]; }); }); });
+  HOME_IDS.forEach(function(x){ ID2PAGE[x] = 'home'; });
+  var cur = 'home';
+  function $(s){ return document.querySelector(s); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  // ---- вставка інтерфейсу
+  var tmp = document.createElement('div'); tmp.innerHTML = document.getElementById('beta-html-src').innerHTML;
+  var navEl = document.querySelector('nav');
+  var hero = document.querySelector('.hero');
+  var frag = document.createDocumentFragment();
+  while(tmp.firstChild) frag.appendChild(tmp.firstChild);
+  var topEl = frag.querySelector('#beta-top'), chipsEl = frag.querySelector('#beta-chips'), quickEl = frag.querySelector('#beta-quick');
+  document.body.insertBefore(topEl, document.body.firstChild);
+  hero.parentNode.insertBefore(chipsEl, hero);
+  hero.parentNode.insertBefore(quickEl, hero);
+  document.body.appendChild(frag); // нижня панель + шторка
+
+  // ---- меню на комп'ютері
+  $('#beta-dnav').innerHTML = GROUPS.map(function(g){
+    return '<div class="dd"><button type="button" data-g="'+g.id+'">'+esc(g.t)+' ▾</button><div class="menu">'+
+      g.items.map(function(it){ return '<a href="#'+it[1]+'" data-go="'+it[1]+'">'+esc(it[0])+'</a>'; }).join('')+'</div></div>';
+  }).join('');
+
+  // ---- нижня панель
+  $('#beta-bar').innerHTML = BAR.map(function(b){
+    return '<button type="button" data-bar="'+b[0]+'"><span class="e">'+b[1]+'</span>'+b[2]+'</button>';
+  }).join('');
+
+  // ---- шторка: усі розділи + налаштування (переносимо наявні елементи, а не копіюємо — щоб працювали їхні обробники)
+  function buildSheet(){
+    var p = $('#beta-panel');
+    p.innerHTML = '<div class="grip"></div>' + GROUPS.map(function(g){
+      return '<div class="grp"><h3>'+g.e+' '+esc(g.t)+'</h3>'+g.items.map(function(it){
+        return '<a href="#'+it[1]+'" data-go="'+it[1]+'">'+esc(it[0])+'<span>›</span></a>';
+      }).join('')+'</div>';
+    }).join('') + '<div class="grp"><h3>⚙ Налаштування</h3><div class="set" id="beta-set"></div></div>';
+    var set = $('#beta-set');
+    var lang = document.getElementById('lang-toggle'), udl = document.querySelector('.global-udl-toggle');
+    var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'theme-sw'; tb.textContent = (window.__getTheme && window.__getTheme() === 'light') ? '🌙 Темна тема' : '☀ Світла тема'; set.appendChild(tb);
+    if(lang) set.appendChild(lang);
+    if(udl) set.appendChild(udl);
+  }
+  buildSheet();
+  function sheet(open){ $('#beta-sheet').classList.toggle('open', !!open); }
+
+  // ---- показ розділу
+  function sections(){ return Array.prototype.slice.call(document.querySelectorAll('body > section, section[id]')); }
+  function apply(){
+    var home = cur === 'home';
+    if(hero) hero.classList.toggle('beta-hide', !home);
+    quickEl.classList.toggle('beta-hide', !home);
+    var seen = {};
+    sections().forEach(function(s){
+      if(seen[s.id]) return; seen[s.id] = 1;
+      var show = home ? (HOME_IDS.indexOf(s.id) >= 0) : (PAGE_IDS[cur] || []).indexOf(s.id) >= 0;
+      s.classList.toggle('beta-hide', !show);
+    });
+    // чипи
+    var g = ALL[cur];
+    chipsEl.classList.toggle('beta-hide', home || !g);
+    if(g && !home){
+      chipsEl.innerHTML = g.items.map(function(it){ return '<div class="chip'+(it[1]===cur?' on':'')+'" data-go="'+it[1]+'">'+esc(it[0])+'</div>'; }).join('');
+      var on = chipsEl.querySelector('.on'); if(on && on.scrollIntoView){ try{ chipsEl.scrollLeft = on.offsetLeft - 20; }catch(e){} }
+    }
+    // нижня панель і меню
+    var gid = home ? 'home' : (g ? g.id : '');
+    var barId = gid;
+    Array.prototype.forEach.call(document.querySelectorAll('#beta-bar button'), function(b){ b.classList.toggle('on', b.getAttribute('data-bar') === barId); });
+    Array.prototype.forEach.call(document.querySelectorAll('#beta-dnav button'), function(b){ b.classList.toggle('on', b.getAttribute('data-g') === gid); });
+    Array.prototype.forEach.call(document.querySelectorAll('#beta-dnav a'), function(a){ a.classList.toggle('on', a.getAttribute('data-go') === cur); });
+  }
+  function show(id, noScroll){
+    id = ID2PAGE[id] || 'home';
+    cur = id; apply(); sheet(false);
+    try{ history.replaceState(null, '', id === 'home' ? location.pathname + location.search : '#' + id); }catch(e){}
+    if(!noScroll) window.scrollTo(0, 0);
+  }
+  window.__betaShow = show;
+  function focusSearch(){
+    show('home');
+    var i = document.getElementById('global-player-search');
+    if(i){ setTimeout(function(){ try{ i.focus(); i.scrollIntoView({block:'center'}); }catch(e){} }, 60); }
+  }
+
+  // ---- події
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-go],[data-bar],[data-search],#beta-home,#beta-reg,#beta-search,#beta-gear,#beta-me,#beta-sheet');
+    if(!t) {
+      // будь-які внутрішні посилання #id, які вже є на сторінці
+      var a = e.target.closest('a[href^="#"]');
+      if(a && a.getAttribute('href').length > 1){
+        var id = a.getAttribute('href').slice(1);
+        if(ID2PAGE[id]){ e.preventDefault(); show(id); }
+      }
+      return;
+    }
+    if(t.id === 'beta-sheet'){ if(e.target === t) sheet(false); return; }
+    if(t.id === 'beta-home'){ e.preventDefault(); show('home'); return; }
+    if(t.id === 'beta-reg'){ show('registration'); return; }
+    if(t.id === 'beta-search'){ focusSearch(); return; }
+    if(t.id === 'beta-me'){ show('my-space'); return; }
+    if(t.id === 'beta-gear'){ sheet(true); return; }
+    if(t.hasAttribute('data-search')){ focusSearch(); return; }
+    if(t.hasAttribute('data-bar')){
+      var b = t.getAttribute('data-bar');
+      if(b === 'home') show('home');
+      else if(b === 'more') sheet(true);
+      else show(GROUPS.filter(function(g){return g.id===b;})[0].items[0][1]);
+      return;
+    }
+    if(t.hasAttribute('data-go')){ e.preventDefault(); show(t.getAttribute('data-go')); }
+  });
+  window.addEventListener('hashchange', function(){ var id = location.hash.slice(1); show(id || 'home', true); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') sheet(false); });
+
+  // секція реєстрації створюється скриптом пізніше — перемальовуємо видимість, коли з'являються нові секції
+  new MutationObserver(function(){ apply(); }).observe(document.body, {childList:true});
+
+  var h0 = location.hash.slice(1);
+  cur = (h0 && ID2PAGE[h0]) ? ID2PAGE[h0] : 'home';
+  apply();
+})();
+</script>
+
+<script src="supabase.js"></script>
+<script src="training.js"></script>
+<script src="drills2.js"></script>
+<script src="growth.js"></script>
+<script src="ice.js"></script>
+<script src="online.js"></script>
+<script src="myspace.js"></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>
