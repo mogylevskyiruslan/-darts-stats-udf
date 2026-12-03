@@ -252,7 +252,7 @@
   function ensureWrap() {
     if (wrap && wrap.parentNode) return;
     if (!wrap) {
-      wrap = document.createElement('div'); wrap.id = 'on-wrap';
+      wrap = document.createElement('div'); wrap.id = 'on-wrap'; wrap.setAttribute('data-i18n-skip', '');
       wrap.innerHTML = '<div id="on-ui" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>';
     }
     document.body.appendChild(wrap);

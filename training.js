@@ -164,10 +164,11 @@
   function ghostStatus() {
     if (!live.ghost) return null;
     var n = live.scores.length, g = live.ghost.scores.length;
-    if (live.finished) { return n <= g ? 'win' : 'loss'; }   // гравець кидає першим у кожному раунді: однакова кількість візитів = закрив раніше тіні
-    return n >= g ? 'loss' : null;
+    var gf = !!live.gFirst;   // тінь кидає першою в цьому леті
+    if (live.finished) { return (gf ? n < g : n <= g) ? 'win' : 'loss'; }   // хто кидає першим, той при однаковій кількості візитів закриває раніше
+    return (gf ? n >= g - 1 : n >= g) ? 'loss' : null;
   }
-  function ghostRem() { if (!live.ghost) return null; var n = Math.min(live.scores.length, live.ghost.scores.length); return 501 - sum(live.ghost.scores.slice(0, n)); }
+  function ghostRem() { if (!live.ghost) return null; var n = Math.min(live.scores.length + (live.gFirst ? 1 : 0), live.ghost.scores.length); return 501 - sum(live.ghost.scores.slice(0, n)); }
   function persist() { lset('ms_live', live && !live.done ? live : null); }
   function wakeOn() { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { wake = w; }, function () {}); } catch (e) {} }
   function wakeOff() { try { wake && wake.release(); } catch (e) {} wake = null; }
@@ -181,11 +182,12 @@
     var g = pool[Math.floor(Math.random() * pool.length)];
     return { id: typeof g.id === 'number' ? g.id : null, key: g.client_id, scores: g.scores, darts: g.darts };
   }
-  function startMatch(bo) { nextMatchLeg({ id: uuid(), bestOf: bo, need: (bo + 1) / 2, w: 0, l: 0, used: [] }); }
+  function startMatch(bo) { nextMatchLeg({ id: uuid(), bestOf: bo, need: (bo + 1) / 2, w: 0, l: 0, used: [], gf: !!T.ghostFirst }); }
   function nextMatchLeg(match) {
     var g = pickGhost(match.used); if (!g) return;
     match.used.push(g.key);
-    setLive({ id: uuid(), mode: 'ghost', match: match, scores: [], entry: '', ghost: g, finished: false, lastDarts: 3, pending: null, startedAt: new Date().toISOString() });
+    var gfl = ((match.w + match.l) % 2 === 0) ? !!match.gf : !match.gf;   // право першого кидка чергується між легами
+    setLive({ id: uuid(), mode: 'ghost', match: match, gFirst: gfl, scores: [], entry: '', ghost: g, finished: false, lastDarts: 3, pending: null, startedAt: new Date().toISOString() });
   }
   function start(mode) {
     var g = null;
@@ -211,13 +213,13 @@
     var mSnap = live.match ? JSON.parse(JSON.stringify(live.match)) : null;
     var row = { client_id: live.id, played_at: new Date().toISOString(), mode: live.mode, start_score: 501, scores: live.scores.slice(), darts: darts(), last_darts: d, finished: true,
       ghost_leg_id: live.ghost ? live.ghost.id : null, ghost_result: ghostStatus() };
-    if (live.ghost) { row.ghost_scores = live.ghost.scores; row.ghost_darts = live.ghost.darts; }
+    if (live.ghost) { row.ghost_scores = live.ghost.scores; row.ghost_darts = live.ghost.darts; row.owner_first = !live.gFirst; }
     if (live.match) { row.match_id = live.match.id; row.best_of = live.match.bestOf; if (row.ghost_result === 'win') live.match.w++; else live.match.l++;
-      var gk = Math.min(live.scores.length, live.ghost.scores.length), M = live.match;
+      var gk = Math.min(live.scores.length + (live.gFirst ? 1 : 0), live.ghost.scores.length), M = live.match;
       M.sc = (M.sc || 0) + sum(row.scores); M.dt = (M.dt || 0) + row.darts;
       M.gsc = (M.gsc || 0) + sum(live.ghost.scores.slice(0, gk)); M.gdt = (M.gdt || 0) + (gk >= live.ghost.scores.length ? live.ghost.darts : 3 * gk); }
     saveLeg(row);
-    back = { cid: live.id, mode: live.mode, scores: live.scores.slice(), ghost: live.ghost, match: mSnap, startedAt: live.startedAt }; lset('ms_back', back);
+    back = { cid: live.id, mode: live.mode, scores: live.scores.slice(), ghost: live.ghost, match: mSnap, gFirst: live.gFirst, startedAt: live.startedAt }; lset('ms_back', back);
     if (live.match && live.match.w < live.match.need && live.match.l < live.match.need) {
       var M2 = live.match; MS().toast('Лег ' + (row.ghost_result === 'win' ? 'ваш' : 'тіні') + '. Рахунок ' + M2.w + ':' + M2.l);
       return nextMatchLeg(M2);
@@ -237,7 +239,7 @@
     try { MS().sb().from('legs').delete().eq('client_id', cid).then(function () {}, function () {}); } catch (e) {}
     var sc = b.scores.slice(); sc.pop();
     back = null; lset('ms_back', null); statsOpen = false;
-    setLive({ id: cid, mode: b.mode, match: b.match, scores: sc, entry: '', ghost: b.ghost, finished: false, lastDarts: 3, pending: null, startedAt: b.startedAt });
+    setLive({ id: cid, mode: b.mode, match: b.match, gFirst: b.gFirst, scores: sc, entry: '', ghost: b.ghost, finished: false, lastDarts: 3, pending: null, startedAt: b.startedAt });
   }
   function quit(force) {
     if (!force && live && !live.done && !confirm(live.match ? 'Вийти з матчу? Завершені леги залишаться в статистиці, поточний лег буде втрачено.' : 'Вийти з лега? Прогрес буде втрачено.')) return;
@@ -642,7 +644,7 @@
     } else if (live) {
       var mt = live.match, n = live.scores.length;
       base = { id: mt ? mt.id : live.id, legs: mt ? (matches().filter(function (x) { return x.id === mt.id; })[0] || { legs: [] }).legs.slice() : [], date: new Date().toISOString(), duel: false, bestOf: mt ? mt.bestOf : 0, w: mt ? mt.w : 0, l: mt ? mt.l : 0, live: true };
-      cur = { scores: live.scores, darts: 3 * n, ghost_scores: live.ghost ? live.ghost.scores.slice(0, n) : null, ghost_darts: 3 * n, live: true };
+      cur = { scores: live.scores, darts: 3 * n, ghost_scores: live.ghost ? live.ghost.scores.slice(0, n + (live.gFirst ? 1 : 0)) : null, ghost_darts: 3 * n, live: true };
       nameB = '👻 Тінь';
     } else return '';
     if (cur.scores.length || cur.ghost_scores && cur.ghost_scores.length) base.legs.push(cur);
@@ -672,7 +674,7 @@
     if (!setupMode) h += inboxHtml();
     if (DU.setup) h += duSetupView();
     if (T.ghostPick && allN >= 10) {
-      h += '<div class="ms-card" id="tr-setup" data-flash="1"><b>👻 Гра з тінню · налаштування</b><p class="sub" style="margin:4px 0 10px">Оберіть формат матчу. Best of N: перемагає той, хто першим виграє більшість легів. Для кожного лега тінню стає випадковий із ваших останніх 50 легів.</p><div class="tr-sg" style="grid-template-columns:repeat(3,1fr)">' +
+      h += '<div class="ms-card" id="tr-setup" data-flash="1"><b>👻 Гра з тінню · налаштування</b><p class="sub" style="margin:4px 0 10px">Оберіть формат матчу. Best of N: перемагає той, хто першим виграє більшість легів. Для кожного лега тінню стає випадковий із ваших останніх 50 легів.</p><label class="sub" style="display:block;margin:6px 0 4px">Хто починає перший лег</label><div class="ms-row" style="margin-bottom:10px"><button type="button" class="ms-btn ' + (T.ghostFirst ? 'sec' : '') + '" data-tr="gfirst-set" data-f="0">Ви</button><button type="button" class="ms-btn ' + (T.ghostFirst ? '' : 'sec') + '" data-tr="gfirst-set" data-f="1">👻 Тінь</button></div><p class="sub" style="margin:0 0 8px">Далі право першого кидка чергується між легами. Змінити початок поточного лега можна кнопкою «⇄ Хто починає», поки не введено жодного підходу.</p><div class="tr-sg" style="grid-template-columns:repeat(3,1fr)">' +
         [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21].map(function (n) { return '<button type="button" data-tr="gbo" data-bo="' + n + '">Best of ' + n + '</button>'; }).join('') + '</div><p style="margin:10px 0 0"><button type="button" class="ms-btn sec sm" data-tr="gcancel">Скасувати</button></p></div>';
     }
     if (setupMode) return h;
@@ -770,7 +772,7 @@
     }
     var n = live.scores.length, sc = sum(live.scores), avg = n ? sc / (3 * n) * 3 : 0, M0 = live.match || null;
     var mAvg = (M0 || n) ? ((M0 ? (M0.sc || 0) : 0) + sc) / (((M0 ? (M0.dt || 0) : 0) + 3 * n) || 1) * 3 : 0, gAvg = null;
-    if (live.ghost) { var gv0 = live.ghost.scores.slice(0, n), gdt0 = n >= live.ghost.scores.length ? live.ghost.darts : 3 * n; gAvg = ((M0 ? (M0.gsc || 0) : 0) + sum(gv0)) / (((M0 ? (M0.gdt || 0) : 0) + gdt0) || 1) * 3; }
+    if (live.ghost) { var nn0 = n + (live.gFirst ? 1 : 0), gv0 = live.ghost.scores.slice(0, nn0), gdt0 = nn0 >= live.ghost.scores.length ? live.ghost.darts : 3 * nn0; gAvg = ((M0 ? (M0.gsc || 0) : 0) + sum(gv0)) / (((M0 ? (M0.gdt || 0) : 0) + gdt0) || 1) * 3; }
     var body;
     if (live.pending != null) {
       body = '<p class="sub" style="text-align:center;margin:12px 0 0">Закриття ' + r + '. Яким дротиком закрили?</p>' + dartBtns(r) + '<p style="text-align:center"><button type="button" class="ms-btn sec sm" data-tr="undo">↶ Скасувати введення</button></p>';
@@ -781,10 +783,10 @@
         '<p style="text-align:center;margin:12px 0 0"><button type="button" class="ms-btn sec sm" data-tr="undo"' + (n ? '' : ' disabled') + '>↶ Скасувати візит</button></p><p class="sub kbhint" style="text-align:center;margin:8px 0 0">З клавіатури: цифри · Enter — ввести · Backspace — стерти · Delete — скасувати візит</p>';
     }
     var gClosed = live.ghost && gs2 === 'loss', gst = !live.ghost ? '' : gClosed ? 'закрила за ' + live.ghost.darts + ' дрот.' : 'сер. ' + (n || (M0 && M0.gdt) ? f2(gAvg) : '—') + (live.match ? ' (гра)' : '');
-    var bd = board({ rm: live.rm, rmAct: 'rm', pending: live.pending, nameA: 'Ви', nameB: '👻 Тінь', title: 'Соло · 501', a: live.scores, b: live.ghost ? live.ghost.scores.slice(0, n) : null, active: 0, entry: live.pending != null ? live.pending : live.entry,
+    var bd = board({ rm: live.rm, rmAct: 'rm', pending: live.pending, nameA: 'Ви', nameB: '👻 Тінь', title: 'Соло · 501', starter: live.ghost ? (live.gFirst ? 1 : 0) : undefined, a: live.scores, b: live.ghost ? live.ghost.scores.slice(0, n + (live.gFirst ? 1 : 0)) : null, active: 0, entry: live.pending != null ? live.pending : live.entry,
       wA: live.match ? live.match.w : null, wB: live.match ? live.match.l : null, remA: r, remB: gClosed ? '✓' : (live.ghost ? ghostRem() : ''),
       statA: 'сер. ' + (n || (M0 && M0.dt) ? f2(live.match ? mAvg : avg) : '—') + (live.match ? ' (гра)' : ''), statB: gst });
-    return '<div class="tr-live tr-fs"><div class="tr-top"><span>' + (live.match ? 'Тінь · BO' + live.match.bestOf : live.ghost ? 'Гра з тінню' : 'Соло') + '</span><span style="display:flex;gap:6px;align-items:center">' + (back && back.cid !== live.id ? '<button type="button" class="ms-btn sec sm" data-tr="lback">↩ Попередній лег</button>' : '') + '<span>візит ' + (n + 1) + '</span></span></div>' + bd + body + statsModalHtml() + '</div>';
+    return '<div class="tr-live tr-fs"><div class="tr-top"><span>' + (live.match ? 'Тінь · BO' + live.match.bestOf : live.ghost ? 'Гра з тінню' : 'Соло') + '</span><span style="display:flex;gap:6px;align-items:center">' + (live.ghost && !live.scores.length && live.pending == null ? '<button type="button" class="ms-btn sec sm" data-tr="gfirst">⇄ Хто починає</button>' : '') + (back && back.cid !== live.id ? '<button type="button" class="ms-btn sec sm" data-tr="lback">↩ Попередній лег</button>' : '') + '<span>візит ' + (n + 1) + '</span></span></div>' + bd + body + statsModalHtml() + '</div>';
   }
 
   // ---------- матч із людиною (офлайн, один пристрій) ----------
@@ -960,6 +962,8 @@
     if (a === 'game') { T.game = b.getAttribute('data-g'); MS().render(); }
     else if (a === 'ghost') { T.ghostPick = true; MS().render(); focusSetup(); }
     else if (a === 'gcancel') { T.ghostPick = false; MS().render(); }
+    else if (a === 'gfirst') { if (live && live.ghost && !live.scores.length) { live.gFirst = !live.gFirst; persist(); MS().render(); } }
+    else if (a === 'gfirst-set') { T.ghostFirst = b.getAttribute('data-f') === '1'; MS().render(); }
     else if (a === 'gbo') { T.ghostPick = false; startMatch(Number(b.getAttribute('data-bo'))); }
     else if (a === 'mdetail') { var mid = b.getAttribute('data-mid'); live = null; document.body.classList.remove('ms-live'); wakeOff(); lset('ms_live', null); T.game = '501'; T.detail = mid; window.scrollTo(0, 0); MS().render(); }
     else if (a === 'mback') { T.detail = null; MS().render(); }
