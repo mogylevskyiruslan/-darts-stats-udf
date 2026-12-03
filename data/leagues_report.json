@@ -62,7 +62,7 @@
    "lgid": "lg_Cr7H_8676",
    "title": "Ukrainian Ladies Online Ligue 2026",
    "events": 11,
-   "completed": 10,
+   "completed": 11,
    "ok": true,
    "problems": [],
    "reused": 10
@@ -83,7 +83,7 @@
    "completed": 11,
    "ok": true,
    "problems": [],
-   "reused": 10
+   "reused": 11
   },
   {
    "lgid": "lg_AEga_2797",
@@ -269,8 +269,8 @@
   {
    "lgid": "lg_EPO3_5488",
    "title": "Odessa Sharks League 15.10.26-24.12.26",
-   "events": 6,
-   "completed": 5,
+   "events": 7,
+   "completed": 6,
    "ok": true,
    "problems": [],
    "reused": 5
@@ -789,7 +789,7 @@
     "Калмурзаєва Аня",
     "Калмурзаєва Ганна"
    ],
-   "events": 6,
+   "events": 7,
    "leagues": [
     "lg_EPO3_5488",
     "lg_SexV_5877"
@@ -1087,7 +1087,7 @@
    "raw": [
     "Побережець Євген"
    ],
-   "events": 4,
+   "events": 5,
    "leagues": [
     "lg_EPO3_5488",
     "lg_SexV_5877"
@@ -1356,7 +1356,7 @@
    "raw": [
     "Урсакi Олександр"
    ],
-   "events": 7,
+   "events": 8,
    "leagues": [
     "lg_EPO3_5488",
     "lg_SexV_5877"
