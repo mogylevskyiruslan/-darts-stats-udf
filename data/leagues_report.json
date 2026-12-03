@@ -79,8 +79,8 @@
   {
    "lgid": "lg_ENLC_5144",
    "title": "Open Cup Ukrainian Online 2026",
-   "events": 11,
-   "completed": 10,
+   "events": 12,
+   "completed": 11,
    "ok": true,
    "problems": [],
    "reused": 10
@@ -541,7 +541,7 @@
    "raw": [
     "Гомелюк Олександр"
    ],
-   "events": 61,
+   "events": 62,
    "leagues": [
     "lg_AEga_2797",
     "lg_ENLC_5144",
