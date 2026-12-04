@@ -779,6 +779,7 @@ body{padding-bottom:78px}
 .bt .beta-tag{background:#c0392b;color:#fff;font:700 10px Inter,sans-serif;padding:2px 6px;border-radius:5px;letter-spacing:.06em}
 .bt .sp{flex:1}
 .bt .cta{background:var(--gold);color:#101535;border:0;border-radius:10px;padding:9px 12px;font:700 12px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+@media(max-width:345px){.bt .cta .cx{display:none}}
 .bt .ic{width:36px;height:36px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--cream);font-size:16px;display:grid;place-items:center;cursor:pointer}
 .dnav{display:none;gap:2px;margin-left:10px}
 .dnav .dd{position:relative}
@@ -4196,7 +4197,7 @@ loadData();
   <a class="lg" id="beta-home" href="#" data-i18n-skip><i>ВФД</i><span>Дартс · Статистика</span></a>
   <div class="dnav" id="beta-dnav" data-i18n-skip></div>
   <div class="sp"></div>
-  <button class="cta" id="beta-reg" data-i18n-skip>Реєстрація</button>
+  <button class="cta" id="beta-reg" data-i18n-skip>Реєстрація<span class="cx"> на турніри</span></button>
   <div class="ic" id="beta-me" title="Мій простір" role="button" aria-label="Мій простір">👤</div>
   <div class="ic" id="beta-search" title="Пошук гравця" role="button" aria-label="Пошук гравця">🔍</div>
   <div class="ic" id="beta-gear" title="Меню та налаштування" role="button" aria-label="Меню">☰</div>
