@@ -283,7 +283,7 @@
     var consent = '<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;margin:12px 0"><input type="checkbox" id="ms-consent" style="margin-top:3px"><span>Погоджуюсь на обробку моїх особистих даних (email та записи тренувань і досягнень) для роботи сервісу. Дані бачу лише я. <a href="../privacy.html" target="_blank" rel="noopener" style="color:var(--gold)">Політика конфіденційності</a></span></label>';
     sec.innerHTML = '<h2>Мій простір</h2><p class="sub">Особистий кабінет власників тур-карти ВФД: таблиця закриттів, журнал ігор, щоденник саморозвитку.</p>' +
       '<div class="ms-card">' + consent + '<button type="button" class="ms-btn" id="ms-login" disabled>Увійти через Google</button>' +
-      '<p class="sub" style="margin:10px 0 0">Використовуйте email, який вказано в списку власників тур-карти.</p></div><p class="sub"><a href="instruction.html" target="_blank" rel="noopener" style="color:var(--gold)">ℹ️ Інструкція для тестувальників</a></p>';
+      '<p class="sub" style="margin:10px 0 0">Використовуйте email, який вказано в списку власників тур-карти.</p></div><p class="sub"><a href="instruction.html" target="_blank" rel="noopener" style="color:var(--gold)">ℹ️ Інструкція користувача</a></p>';
     var cb = sec.querySelector('#ms-consent'), bt = sec.querySelector('#ms-login');
     cb.onchange = function () { bt.disabled = !cb.checked; };
     bt.onclick = function () {
