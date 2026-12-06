@@ -109,8 +109,8 @@
   function viewLive() {
     var s = X.s; if (!s) return null;
     var vis = s.v.length, title, body, pts = sum(s.v);
-    if (s.kind === 'dbl') { title = 'Дабл ' + dn(s.t) + ' · підхід ' + (vis + 1) + '/' + s.N; body = '<p class="sub" style="text-align:center;margin:14px 0 0">Скільки з 3 дротиків влучили в ' + dn(s.t) + '?</p><div class="tr-sec four" style="grid-template-columns:1fr 1fr">' + [0, 1, 2, 3].map(function (n) { return '<button type="button" class="' + (n === 0 ? 'no' : n === 3 ? 'yes' : '') + '" data-dx="v" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div>'; }
-    else if (s.kind === 'trp') { title = 'Тріпл ' + s.t + ' · підхід ' + (vis + 1) + '/' + s.N; body = '<p class="sub" style="text-align:center;margin:14px 0 0">Скільки з 3 дротиків влучили в тріпл ' + s.t + '?</p><div class="tr-sec four" style="grid-template-columns:1fr 1fr">' + [0, 1, 2, 3].map(function (n) { return '<button type="button" class="' + (n === 0 ? 'no' : n === 3 ? 'yes' : '') + '" data-dx="v" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div>'; }
+    if (s.kind === 'dbl') { title = 'Дабл ' + dn(s.t) + ' · підхід ' + (vis + 1) + '/' + s.N; body = '<p class="sub" style="text-align:center;margin:14px 0 0">Скільки з 3 дротиків влучили в ' + dn(s.t) + '?</p><div class="tr-sec four" style="grid-template-columns:1fr 1fr">' + [0, 1, 2, 3].map(function (n) { return '<button type="button" class="' + (n === 0 ? 'no' : n === 3 ? 'yes' : '') + '" data-dx="v" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div><p class="sub tr-keyhint" style="text-align:center;margin:10px 0 0">Можна натискати клавіші 0, 1, 2, 3 · Backspace = скасувати</p>'; }
+    else if (s.kind === 'trp') { title = 'Тріпл ' + s.t + ' · підхід ' + (vis + 1) + '/' + s.N; body = '<p class="sub" style="text-align:center;margin:14px 0 0">Скільки з 3 дротиків влучили в тріпл ' + s.t + '?</p><div class="tr-sec four" style="grid-template-columns:1fr 1fr">' + [0, 1, 2, 3].map(function (n) { return '<button type="button" class="' + (n === 0 ? 'no' : n === 3 ? 'yes' : '') + '" data-dx="v" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div><p class="sub tr-keyhint" style="text-align:center;margin:10px 0 0">Можна натискати клавіші 0, 1, 2, 3 · Backspace = скасувати</p>'; }
     else if (s.kind === 'score') {
       var avgS = vis ? pts / vis : 0;
       title = 'Скоринг · підхід ' + (vis + 1) + '/' + s.N;
@@ -194,15 +194,23 @@
     addV(v);
   }
   document.addEventListener('keydown', function (e) {
-    var s = X.s; if (!s || s.kind !== 'score' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var s = X.s; if (!s || e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+    if (s.kind === 'dbl' || s.kind === 'trp') {
+      // дабли/тріпли: клавіші 0–3 (в тому числі цифрова клавіатура) = кількість влучань, Backspace = скасувати
+      if (e.repeat) return;
+      if (/^[0-3]$/.test(e.key)) { e.preventDefault(); addV(Number(e.key)); }
+      else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); if (s.v.length) { s.v.pop(); MS().render(); } }
+      return;
+    }
+    if (s.kind !== 'score') return;
     if (/^[0-9]$/.test(e.key)) { e.preventDefault(); if (s.entry.length < 3) { s.entry += e.key; if (s.entry === '00') s.entry = '0'; } MS().render(); }
     else if (e.key === 'Backspace') { e.preventDefault(); if (s.entry) { s.entry = s.entry.slice(0, -1); MS().render(); } else if (s.v.length) { s.v.pop(); MS().render(); } }
     else if (e.key === 'Enter') { e.preventDefault(); scoreOk(); }
   });
 
   var css = document.createElement('style');
-  css.textContent = '.dx-heat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.dx-heat button{border:1px solid var(--line);border-radius:10px;padding:9px 4px;color:var(--cream);cursor:pointer;font:600 12px Inter,sans-serif}.dx-heat b{display:block;font-size:15px}.dx-heat small{color:var(--muted)}';
+  css.textContent = '.dx-heat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.dx-heat button{border:1px solid var(--line);border-radius:10px;padding:9px 4px;color:var(--cream);cursor:pointer;font:600 12px Inter,sans-serif}.dx-heat b{display:block;font-size:15px}.dx-heat small{color:var(--muted)}@media (hover:none){.tr-keyhint{display:none}}';
   document.head.appendChild(css);
 
   window.__drillsApi = {

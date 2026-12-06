@@ -25,7 +25,10 @@
     '.ms-btn.sec{background:var(--panel-2);color:var(--cream);border:1px solid var(--line)}',
     '.ms-btn.sm{padding:7px 11px;font-size:12px}',
     '.ms-btn[disabled]{opacity:.45;cursor:not-allowed}',
-    '.ms-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;scrollbar-width:none}',
+    '.ms-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding:0 0 9px;scrollbar-width:thin;scrollbar-color:var(--royal-light) var(--panel);cursor:grab;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}',
+    '.ms-tabs::-webkit-scrollbar{height:8px}.ms-tabs::-webkit-scrollbar-track{background:var(--panel);border-radius:999px}.ms-tabs::-webkit-scrollbar-thumb{background:var(--royal-light);border-radius:999px;min-width:48px}.ms-tabs::-webkit-scrollbar-thumb:hover{background:var(--gold)}',
+    '.ms-tabs.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}.ms-tabs.drag button{pointer-events:none}',
+    '@media (hover:none){.ms-tabs{padding-bottom:0;scrollbar-width:none}.ms-tabs::-webkit-scrollbar{display:none}}',
     '.ms-tabs button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 14px;border-radius:999px;font:600 13px Inter,sans-serif;cursor:pointer}',
     '.ms-tabs button.on{background:var(--royal);border-color:var(--royal-light);color:#fff}',
     '.ms-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}',
@@ -226,13 +229,55 @@
     for (var oi = 0; oi < EXT.length; oi++) { if (EXT[oi].override) { var ov = EXT[oi].override(); if (ov) { sec.innerHTML = ov; if (EXT[oi].after) EXT[oi].after(); return; } } }
     var head = viewProfile();
     if (!canWrite()) head += '<div class="ms-warn">Тур-карти на ' + new Date().getFullYear() + ' рік не знайдено. Ваші дані доступні для перегляду; додавати нові записи можна після отримання тур-карти.</div>';
-    var tabs = [['overview', '📊 Статистика']].concat(EXT.filter(function (x) { return x.id; }).map(function (x) { return [x.id, x.label]; })).concat([['checkouts', '🎯 Закриття'], ['events', '🏆 Ігри'], ['skills', '📓 Щоденник']]);
+    var tabs = [['overview', '📊 Статистика']].concat(EXT.filter(function (x) { return x.id && x.id !== 'feedback'; }).map(function (x) { return [x.id, x.label]; })).concat([['checkouts', '🎯 Закриття'], ['events', '🏆 Ігри'], ['skills', '📓 Щоденник']]).concat(EXT.filter(function (x) { return x.id === 'feedback'; }).map(function (x) { return [x.id, x.label]; }));
     head += '<div class="ms-tabs">' + tabs.map(function (t) { return '<button type="button" data-t="' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
     var ext = EXT.filter(function (x) { return x.id === tab; })[0];
     var body = ext ? ext.view() : tab === 'checkouts' ? viewCheckouts() : tab === 'events' ? viewEvents() : tab === 'skills' ? viewSkills() : viewOverview();
-    var foot = '<div class="ms-row" style="margin-top:18px">' + (isStandalone() ? '' : '<button type="button" class="ms-btn sec sm" data-a="install">📲 На головний екран</button>') + '<button type="button" class="ms-btn sec sm" data-a="export">⬇ Експорт в Excel</button><button type="button" class="ms-btn sec sm" data-a="logout">Вийти</button><button type="button" class="ms-btn sec sm" data-a="wipe">🗑 Видалити ВСІ мої дані</button><a class="ms-btn sec sm" href="instruction.html" target="_blank" rel="noopener" style="text-decoration:none">ℹ️ Інструкція</a></div>';
+    var foot = '<div class="ms-row" style="margin-top:18px">' + (isStandalone() ? '' : '<button type="button" class="ms-btn sec sm" data-a="install">📲 На головний екран</button>') + '<button type="button" class="ms-btn sec sm" data-a="export">⬇ Експорт в Excel</button><button type="button" class="ms-btn sec sm" data-t="feedback">💬 Відгук і ідеї</button><button type="button" class="ms-btn sec sm" data-a="logout">Вийти</button><button type="button" class="ms-btn sec sm" data-a="wipe">🗑 Видалити ВСІ мої дані</button><a class="ms-btn sec sm" href="instruction.html" target="_blank" rel="noopener" style="text-decoration:none">ℹ️ Інструкція</a></div>';
+    var prevScroll = []; try { [].forEach.call(sec.querySelectorAll('.ms-tabs'), function (el, i) { prevScroll[i] = el.scrollLeft; }); } catch (e) {}
     sec.innerHTML = head + body + foot;
+    tabsInit(prevScroll);
   }
+  // ---------- рядок вкладок: центрування активної, перетягування мишею, колесо ----------
+  function tabsInit(prev) {
+    try {
+      [].forEach.call(sec.querySelectorAll('.ms-tabs'), function (el, i) {
+        if (prev && prev[i]) el.scrollLeft = prev[i];
+        var on = el.querySelector('button.on'); if (!on) return;
+        var target = Math.max(0, on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2);
+        if (Math.abs(target - el.scrollLeft) < 2) return;
+        if (prev && prev[i] != null && el.scrollTo) { try { el.scrollTo({ left: target, behavior: 'smooth' }); } catch (e) { el.scrollLeft = target; } }
+        else el.scrollLeft = target;
+      });
+    } catch (e) {}
+  }
+  (function () {
+    var d = null, justDragged = false;
+    document.addEventListener('mousedown', function (e) {
+      if (e.button !== 0) return;
+      var el = e.target.closest && e.target.closest('.ms-tabs'); if (!el || !sec.contains(el)) return;
+      d = { el: el, x: e.clientX, left: el.scrollLeft, moved: false };
+    });
+    document.addEventListener('mousemove', function (e) {
+      if (!d) return;
+      var dx = e.clientX - d.x;
+      if (!d.moved && Math.abs(dx) > 5) { d.moved = true; d.el.classList.add('drag'); }
+      if (d.moved) { d.el.scrollLeft = d.left - dx; e.preventDefault(); }
+    });
+    function end() { if (!d) return; if (d.moved) { justDragged = true; setTimeout(function () { justDragged = false; }, 0); } d.el.classList.remove('drag'); d = null; }
+    document.addEventListener('mouseup', end);
+    window.addEventListener('blur', end);
+    // після перетягування не вважати це кліком по вкладці
+    document.addEventListener('click', function (e) { if (justDragged && e.target.closest && e.target.closest('.ms-tabs')) { e.stopPropagation(); e.preventDefault(); } }, true);
+    // коліщатко миші над рядком вкладок гортає його вбік (на краях пропускає прокрутку сторінки)
+    document.addEventListener('wheel', function (e) {
+      var el = e.target.closest && e.target.closest('.ms-tabs'); if (!el || !sec.contains(el) || el.scrollWidth <= el.clientWidth + 1) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.ctrlKey) return;
+      var max = el.scrollWidth - el.clientWidth;
+      if ((e.deltaY < 0 && el.scrollLeft <= 0) || (e.deltaY > 0 && el.scrollLeft >= max - 1)) return;
+      e.preventDefault(); el.scrollLeft += e.deltaY;
+    }, { passive: false });
+  })();
 
   function renderLogin() {
     var consent = '<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;margin:12px 0"><input type="checkbox" id="ms-consent" style="margin-top:3px"><span>Погоджуюсь на обробку моїх особистих даних (email та записи тренувань і досягнень) для роботи сервісу. Дані бачу лише я. <a href="../privacy.html" target="_blank" rel="noopener" style="color:var(--gold)">Політика конфіденційності</a></span></label>';
