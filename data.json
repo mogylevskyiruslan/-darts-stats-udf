@@ -1,6 +1,6 @@
 {
  "meta": {
-  "lastUpdated": "2026-12-06T18:22:53.514722+00:00",
+  "lastUpdated": "2026-12-07T07:38:20.127345+00:00",
   "tournamentsCount": 282,
   "parts": {
    "nakkaMatchStats": {
@@ -28737,7 +28737,7 @@
     },
     {
      "rank": "49",
-     "name": "Чорний Іван",
+     "name": "Чорний Віталій",
      "scores": [
       9.5,
       null,
@@ -30779,7 +30779,7 @@
     },
     {
      "rank": "36",
-     "name": "Чорний Іван",
+     "name": "Чорний Віталій",
      "scores": [
       null,
       25.6,
@@ -33053,7 +33053,7 @@
     },
     {
      "rank": "58",
-     "name": "Чорний Іван",
+     "name": "Чорний Віталій",
      "scores": [
       null,
       13.5,
@@ -94227,7 +94227,7 @@
    "coPct": 9.03
   },
   {
-   "name": "Чорний Іван",
+   "name": "Чорний Віталій",
    "gender": "men",
    "isUDL": false,
    "date": "12.11.2023",
@@ -118899,6 +118899,12 @@
  ],
  "telegramNews": [
   {
+   "text": "🎯 В статистично-цифровому порталі сайту ВФД запрацював персональний кабінет гравця який називається - «Мій простір»!\nЦе ще один крок до створення єдиної екосистеми українського дартсу. Статистика турнірів, тренування, онлайн-гра, особисті цілі та щоденник українських гравців в дартс — усе в одному місці і доступні навіть офлайн!\nВласники тур-карт Всеукраїнської Федерації дартсу, юніори, юнаки та представники ЗСУ вже можуть скористатися функціоналом.\n📖 Інструкція: \n🌐 Сайт: \n📰 Джерело 👉",
+   "date": "2026-12-06",
+   "url": "https://t.me/fullbull/13163",
+   "photo": null
+  },
+  {
    "text": "🎖️Овсієнко Євген виборов титул переможця FullBull Kyiv Masters 2026! У фіналі він переграв Могилевського Руслана 6-2.\n🥇Овсієнко Є.\n🥈Могилевський Р.\n🥉Гончаров Е.\n🥉Аверін С.\n1️⃣8️⃣0️⃣x2️⃣ - Овсієнко Є., Могилевський Р.\nЧекаути 100+:\n1️⃣6️⃣0️⃣ - Могилевський Р.\n👀",
    "date": "2026-12-05",
    "url": "https://t.me/fullbull/13151",
@@ -118927,12 +118933,6 @@
    "date": "2026-12-05",
    "url": "https://t.me/fullbull/13146",
    "photo": "https://cdn4.telesco.pe/file/SN9-T3uiSJ_qA8E983a86dWYYmXEfbaFc8-DCRcF5YsySxIWjHu6IAI6Jvb4G7GSZ-_p9kxr4hYdHwKTq_cGjg0RRnCimoOa8VGkkhiYTmn7xeHyXUNXn7zxwqmFaOlRjq4mR9y_czsPw4GH9ZjYYPSPaQLl1ogTZ4U8HcgPHG1WGtJ_JUQPgzYyxb8FO9PI2nDnQj3Uc1dLMzAkTt5hUVDfPkktuPoqaznwZiDcu8x2d9GzZLdRmG1TP6ROD7ykyQBm77OeSaTcF7BzzE1M8GkgBe5ml87wDSQWgZoE0smkA4Arc3oitmoESWIpFiWlVqYiGcBKpgdH9sMn4eHfRA.jpg"
-  },
-  {
-   "text": "Денна сесія чемпіонату світу WDF починається з 14.00 за київським часом.",
-   "date": "2026-12-05",
-   "url": "https://t.me/fullbull/13145",
-   "photo": "https://cdn4.telesco.pe/file/edZf9xx0VppXAOLKm3qgraO4OHvbgY4-hwg8NSvV-jE3gnZaZENl4AFBB5ctqkLnbPBIFzr_3-Y6_T2aDPkhr7kRmeySstXCfIssh5B19RRatbKRv9Eux-BwtJerEqvofhls8YRD13t972wzbDC1xVt3L4fw9Dt2hfVWclX-wR7ZKGtimMhQccxT8gnUplW-bEe7La0XO3PeMDd7aHQgIU_CfdGxmAS1IJD4atT0iKcBDRT4NV3hpSLPHmSkPuy1YBH6Np_MvskizOEnJCDT0b34BJ9Tt5wL3IQYksHXV9LIyvjCnaLNkYJOAtfAmdt5-d-V6GQbfoK3vbPIViJMEg.jpg"
   }
  ],
  "championsRecords": [
@@ -125219,7 +125219,7 @@
   "Чик Эдуард": "Чік Едуард",
   "Чумак Анна": "Чумак Ганна",
   "Чумак Дмитрий": "Чумак Дмитро",
-  "Чёрный Виталий": "Чорний Іван",
+  "Чёрный Виталий": "Чорний Віталій",
   "Швец Андрей": "Швець Андрій",
   "Шевченко Сергей": "Шевченко Сергій",
   "Шемет Наталя": "Шемет Наталія",
