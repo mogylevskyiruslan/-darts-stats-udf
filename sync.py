@@ -2170,7 +2170,7 @@ MANUAL_NAME_ALIASES = {
     "Чик Эдуард": "Чік Едуард",
     "Чумак Анна": "Чумак Ганна",
     "Чумак Дмитрий": "Чумак Дмитро",
-    "Чёрный Виталий": "Чорний Іван",
+    "Чёрный Виталий": "Чорний Віталій",   # правка 07.12.2026: це Віталій (Жовті Води), а не Іван (Луцьк)
     "Швец Андрей": "Швець Андрій",
     "Шевченко Сергей": "Шевченко Сергій",
     "Шемет Наталя": "Шемет Наталія",
@@ -3507,6 +3507,55 @@ def collect_cricket(t, tdid, data, name_index, canonical_names, known_women, kno
             "date": t["date"], "tournament": t["name"], "format": t.get("format", ""),
             "round": rnd, "city": t["city"],
         })
+
+
+# ---------------------------------------------------------------------------
+# Правка 07.12.2026: два різні гравці - Чорний Іван (Луцьк) і Чорний Віталій (Жовті Води).
+# Їхні записи були змішані; тут розкладаємо за вказівкою власника сайту:
+#  - у рейтингах Кубка України за 2012-2022 роки все належить Віталію;
+#  - Кубок України, 6 етап, Кривий Ріг (12.11.2023) - Віталій;
+#  - ЧУ 2023 (Львів), УДЛ та Open Cup Ukrainian Online June 2025 - Іван.
+# ---------------------------------------------------------------------------
+_CH_IVAN, _CH_VITALII = "Чорний Іван", "Чорний Віталій"
+_CH_ROW_FIXES = {("12.11.2023", "Кубок України"): _CH_VITALII}
+
+
+def apply_chornyi_namesake_fixes(ratings, nakka_player_records, nakka_match_records, nakka_h2h_records):
+    fixed = {"ratings": 0, "nakka": 0}
+    # рейтинги Кубка України: сезони до 2023 року - Віталій
+    for key, season in (ratings or {}).items():
+        try:
+            year = int(str(season.get("year") or key.split("_")[-1]))
+        except (ValueError, TypeError):
+            continue
+        if year > 2022 or season.get("gender") != "men":
+            continue
+        rows = season.get("rows") or []
+        for row in rows:
+            if row.get("name") == _CH_IVAN:
+                if any(r is not row and r.get("name") == _CH_VITALII for r in rows):
+                    print(f"  УВАГА: у рейтингу {key} вже є {_CH_VITALII}: рядок {_CH_IVAN} не перейменовано")
+                    continue
+                row["name"] = _CH_VITALII
+                fixed["ratings"] += 1
+
+    def _fix(rec, keys):
+        target = _CH_ROW_FIXES.get((rec.get("date"), rec.get("tournament")))
+        if not target:
+            return
+        for k in keys:
+            if rec.get(k) == _CH_IVAN:
+                rec[k] = target
+                fixed["nakka"] += 1
+
+    for rec in nakka_player_records or []:
+        _fix(rec, ("name",))
+    for rec in nakka_match_records or []:
+        _fix(rec, ("name", "opponent"))
+    for rec in nakka_h2h_records or []:
+        _fix(rec, ("name1", "name2"))
+    print(f"  Чорний Іван / Чорний Віталій: виправлено рядків рейтингу {fixed['ratings']}, записів Nakka {fixed['nakka']}")
+
 
 
 def enrich_with_nakka(tournaments, name_index, canonical_names=None, known_women=None, known_men=None):
@@ -6513,6 +6562,7 @@ def main():
 
     print("Fetching season ratings (Кубок України, all tabs)...")
     ratings = build_ratings(RATINGS_SOURCES_PATH, name_index, canonical_names)
+    apply_chornyi_namesake_fixes(ratings, [], [], [])
     print(f"Parsed {len(ratings)} rating seasons")
 
     print("Fetching real Nakka tournament stats (this may take a few minutes)...")
@@ -6521,6 +6571,7 @@ def main():
     known_women = (known_women | PLAYER_GENDER_WOMEN) - PLAYER_GENDER_MEN
     known_men = (known_men | PLAYER_GENDER_MEN) - PLAYER_GENDER_WOMEN
     nakka_player_records, nakka_match_records, nakka_h2h_records = enrich_with_nakka(tournaments, name_index, canonical_names, known_women, known_men)
+    apply_chornyi_namesake_fixes(None, nakka_player_records, nakka_match_records, nakka_h2h_records)
     print(f"  УДЛ: призери лише з Nakka ({apply_udl_medals_from_nakka(tournaments)} турнірів)")
     for _t in tournaments:
         if _t.get("isUDL"):
