@@ -687,7 +687,11 @@
     #masters td:nth-child(4)::before{content:'Тренер: ';}
     #masters td:nth-child(5){grid-column:1/-1; color:var(--gold);}
     /* профіль: історія виступів без окремих колонок дати й міста */
-    .pp-history-table th:nth-child(1), .pp-history-table td:nth-child(1), .pp-history-table th:nth-child(3), .pp-history-table td:nth-child(3){display:none;}
+    .pp-history-table:not(.pp-co) th:nth-child(1), .pp-history-table:not(.pp-co) td:nth-child(1), .pp-history-table:not(.pp-co) th:nth-child(3), .pp-history-table:not(.pp-co) td:nth-child(3){display:none;}
+    /* найкращі закриття: число лишається, дата переходить під назву турніру */
+    .pp-co th:nth-child(3), .pp-co td:nth-child(3){display:none;}
+    .pp-co th:nth-child(1), .pp-co td:nth-child(1){width:64px; text-align:left; padding-left:8px;}
+    .pp-co td:nth-child(1){font-size:16px !important;}
     .pp-history-table{table-layout:auto;}
     .pp-history-table th, .pp-history-table td{padding:8px 5px; font-size:12px;}
     .player-modal{overflow-x:hidden;}
@@ -2714,7 +2718,9 @@ function svgLineChart(points, opts){
   let yMin = Math.min(...ys), yMax = Math.max(...ys);
   if(yMin === yMax){ yMin -= 5; yMax += 5; }
   const yPad = (yMax - yMin) * 0.1;
+  const _lo = yMin;
   yMin -= yPad; yMax += yPad;
+  if(invert && _lo >= 1) yMin = Math.max(yMin, 1);   // місце в рейтингу не буває менше 1 (раніше на осі було «-3»)
 
   const xStep = points.length > 1 ? innerW / (points.length - 1) : 0;
   const xAt = i => padL + i * xStep;
@@ -4162,9 +4168,9 @@ function openPlayerProfile(name){
 
       ${checkouts.length ? `
         <div class="pp-section-title">Найкращі закриття (топ ${checkouts.length})</div>
-        <table class="pp-history-table" style="margin-bottom:24px;">
+        <table class="pp-history-table pp-co" style="margin-bottom:24px;">
           <thead><tr><th class="num">Закриття</th><th>Турнір</th><th>Дата</th></tr></thead>
-          <tbody>${checkouts.map(c => `<tr><td class="num mono" style="color:var(--gold); font-weight:700;">${c.value}</td><td>${c.tournament}</td><td class="mono">${c.date}</td></tr>`).join('')}</tbody>
+          <tbody>${checkouts.map(c => `<tr><td class="num mono" style="color:var(--gold); font-weight:700;">${c.value}</td><td>${c.tournament}<span class="pp-mob">${c.date}</span></td><td class="mono">${c.date}</td></tr>`).join('')}</tbody>
         </table>
       ` : ''}
 
