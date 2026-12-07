@@ -81,6 +81,7 @@
     m.addEventListener('click', function (e) { if (e.target === m || e.target.getAttribute('data-close')) m.remove(); });
     document.body.appendChild(m);
   }
+  var lastTabTracked = null;
   var sb = null, session = null, member = null, tab = 'overview', year = new Date().getFullYear();
   var D = { checkouts: [], events: [], skills: [] };
   var checkMode = 'add', checkDate = today();
@@ -226,10 +227,12 @@
     if (!session) return renderLogin();
     if (needConsent) return renderConsent();
     if (!member) return renderNoMember();
+    if (window.__track && lastTabTracked !== tab) { lastTabTracked = tab; window.__track('ms:' + tab); }
     for (var oi = 0; oi < EXT.length; oi++) { if (EXT[oi].override) { var ov = EXT[oi].override(); if (ov) { sec.innerHTML = ov; if (EXT[oi].after) EXT[oi].after(); return; } } }
     var head = viewProfile();
     if (!canWrite()) head += '<div class="ms-warn">Тур-карти на ' + new Date().getFullYear() + ' рік не знайдено. Ваші дані доступні для перегляду; додавати нові записи можна після отримання тур-карти.</div>';
-    var tabs = [['overview', '📊 Статистика']].concat(EXT.filter(function (x) { return x.id && x.id !== 'feedback'; }).map(function (x) { return [x.id, x.label]; })).concat([['checkouts', '🎯 Закриття'], ['events', '🏆 Ігри'], ['skills', '📓 Щоденник']]).concat(EXT.filter(function (x) { return x.id === 'feedback'; }).map(function (x) { return [x.id, x.label]; }));
+    var _last = { feedback: 1, usage: 1 }, _vis = function (x) { return x.id && !(x.hidden && x.hidden()); };
+    var tabs = [['overview', '📊 Статистика']].concat(EXT.filter(function (x) { return _vis(x) && !_last[x.id]; }).map(function (x) { return [x.id, x.label]; })).concat([['checkouts', '🎯 Закриття'], ['events', '🏆 Ігри'], ['skills', '📓 Щоденник']]).concat(EXT.filter(function (x) { return _vis(x) && _last[x.id]; }).map(function (x) { return [x.id, x.label]; }));
     head += '<div class="ms-tabs">' + tabs.map(function (t) { return '<button type="button" data-t="' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
     var ext = EXT.filter(function (x) { return x.id === tab; })[0];
     var body = ext ? ext.view() : tab === 'checkouts' ? viewCheckouts() : tab === 'events' ? viewEvents() : tab === 'skills' ? viewSkills() : viewOverview();
