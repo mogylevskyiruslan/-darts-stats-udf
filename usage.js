@@ -5,8 +5,8 @@
   var URL = 'https://zlqggxwjqqiyhqfujaza.supabase.co', KEY = 'sb_publishable_5oQwriCZ0BkXnuQC4MsqaA_yWwjXkeb';
   var PAGES = ['calendar-2026', 'tournaments', 'registration', 'current-rating', 'ratings', 'champions', 'leaderboard', 'champions-race', 'masters', 'records', 'growth', 'participants-chart', 'my-space', 'history'];
   var PAGE_NAMES = { home: 'Головна', 'calendar-2026': 'Календар 2026', tournaments: 'Усі турніри', registration: 'Реєстрація на турніри', 'current-rating': 'Поточний рейтинг', ratings: 'Рейтинги сезонів', champions: 'Чемпіони ЧУ', leaderboard: 'Призери КУ', 'champions-race': 'Гонка лідерів ЧУ', masters: 'Майстри спорту', records: 'Рекорди', growth: 'Динаміка участі', 'participants-chart': 'Учасники та ТОП-10', 'my-space': 'Мій простір (вхід у кабінет)', history: 'Історія' };
-  var MS_NAMES = { overview: 'Статистика', training: 'Тренування', drills2: 'Вправи', growth: 'Розвиток', online: 'Онлайн', checkouts: 'Закриття', events: 'Ігри', skills: 'Щоденник', feedback: 'Відгук', usage: 'Аналітика' };
-  var ACT_NAMES = { profile: 'Відкрито профіль гравця', search: 'Пошук гравця' };
+  var MS_NAMES = { overview: 'Статистика', training: 'Тренування', drills2: 'Вправи', growth: 'Розвиток', online: 'Онлайн', checkouts: 'Закриття', events: 'Ігри', skills: 'Щоденник', feedback: 'Відгук', pillars: 'Стовпи фінішу', usage: 'Аналітика' };
+  var ACT_NAMES = { profile: 'Відкрито профіль гравця', search: 'Пошук гравця', pillars_ans: 'Відповідь у тренажері стовпів' };
 
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
   var dev = null;
