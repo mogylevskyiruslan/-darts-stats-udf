@@ -82,7 +82,7 @@
     document.body.appendChild(m);
   }
   var lastTabTracked = null;
-  var sb = null, session = null, member = null, tab = 'overview', year = new Date().getFullYear();
+  var sb = null, session = null, member = null, tab = 'overview', year = 'all';   // за замовчуванням показуємо весь період; рік гравець обирає сам
   var D = { checkouts: [], events: [], skills: [] };
   var checkMode = 'add', checkDate = today();
   var toastT = null;

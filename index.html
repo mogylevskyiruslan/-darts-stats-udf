@@ -94,7 +94,7 @@
 
   /* PLAYER SEARCH (global, hero) */
   .player-search-section{
-    padding:0 24px 56px;
+    padding:32px 24px 56px;
   }
   .player-search-wrap{
     max-width:640px; margin:0 auto; display:flex; align-items:center; gap:16px;
@@ -713,7 +713,7 @@
     .gender-toggle .gender-btn{flex:1;}
 
     /* Секція "Знайти гравця" */
-    .player-search-section{padding:0 16px 32px;}
+    .player-search-section{padding:24px 16px 32px;}
     .player-search-wrap{padding:14px 16px; gap:10px;}
     .player-search-icon{font-size:22px;}
     #global-player-search{font-size:15px;}
@@ -2038,7 +2038,7 @@ function renderShowMore(key, wrapId, total, rerenderFn){
 }
 
 // --- Період для середнього / відсотка закриття: останні N матчів (10..100), одне налаштування на весь сайт ---
-let statWindow = 20;
+let statWindow = 0;   // за замовчуванням — весь період; гравець може обрати останні N матчів
 try { const v = parseInt(localStorage.getItem('udfStatWindow'), 10); if((v >= 10 && v <= 100 && v % 10 === 0) || v === 0) statWindow = v; } catch(e) {}
 
 function statWindowSelectHtml(){
