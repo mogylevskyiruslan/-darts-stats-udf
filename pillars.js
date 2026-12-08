@@ -1,10 +1,9 @@
 /* ВФД · «Мій простір» · «Стовпи фінішу»: інтерактивний розділ з 7 стовпових чисел (61, 81, 91, 101, 121, 131, 161).
    Три режими: огляд, уроки (картка + інтерактивна мішень), тренажер.
    За ідеями Jim Chatterton, «Darts Finishing Mastery: The 7 Pillars of Darts» (2022). Усі тексти й схеми написані заново.
-   Поки PUBLIC = false, вкладка видна лише адміністратору (перевірка через rpc is_feedback_admin). */
+   Підключається до розділу «Навчання» (learn.js) як один з матеріалів. */
 (function () {
   'use strict';
-  var PUBLIC = false;
   var ST_KEY = 'vfd_pillars_stats';
   var P = { admin: false, mode: 'overview', pi: 0, R: null, hit: null, q: null, ans: null, st: { right: 0, total: 0, streak: 0, best: 0 }, touch: null };
   var E;
@@ -129,14 +128,18 @@
     return '<div class="ms-tabs pl-seg">' + m.map(function (x) { return '<button type="button" data-pl="mode" data-m="' + x[0] + '" class="' + (P.mode === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
   }
   function viewOverview() {
-    var h = '<div class="ms-card"><b>🏛 Стовпи фінішу</b><p class="sub" style="margin:6px 0 8px">Сім чисел-меж: <b>61, 81, 91, 101, 121, 131, 161</b>. Коли в руці лишився один дротик, а рахунок на 20–24 очки вище стовпа, мета не «набрати максимум», а <b>лишитись нижче стовпа</b>.</p>' +
-      '<ul class="pl-ul"><li>Сингл 20 лишає число над стовпом: наступного разу треба спершу влучити в тріпл.</li><li>Кидок у бул навіть з промахом у зовнішній бул (25) опускає рахунок під стовп.</li><li>Нижче стовпа в наступному підході буде кидок у дабл навіть без влучання в тріпл.</li><li>Це відсотки, а не догма: є винятки (124 і 184).</li></ul></div>';
-    h += '<div class="ms-card"><b>Три кроки перед кожним кидком</b><ol class="pl-ul"><li>Знай свій рахунок, ще до того, як кидатимеш.</li><li>Чи суперник на завершенні? Так чи ні.</li><li>З відповідей обери закриття або підготовку.</li></ol>' +
-      '<p class="sub" style="margin:6px 0 0">Правило булу: бул не для підходу, де лишається більше одного дротика. Його місце: останній дротик підготовки або останній дротик, коли суперник уже на завершенні.</p></div>';
+    var h = '<div class="ms-card"><b style="font-size:17px">Що таке стовпові числа</b>' +
+      '<p style="margin:8px 0 0;font-size:14px;line-height:1.55">Закрити лег найважче через дабл. Але до нього ще треба «підвести» рахунок. Стовпові числа це сім зручних порогів: <b>61, 81, 91, 101, 121, 131 і 161</b>.</p>' +
+      '<p style="margin:10px 0 0;font-size:14px;line-height:1.55">Ідея проста. Коли в тебе лишився останній дротик підходу, не гонись за максимумом очок. Краще залишити собі рахунок <b>нижче найближчого порогу</b>. Тоді на наступному підході закрити буде набагато легше.</p></div>';
+    h += '<div class="ms-card"><b>Приклад</b>' +
+      '<p style="margin:8px 0 0;font-size:14px;line-height:1.55">Лишилось 104, один дротик. Звична думка: кинути в 20. Але якщо влучиш у сингл, лишиться 84. Це знову вище 81, і наступного разу спершу доведеться влучати в тріпл.</p>' +
+      '<p style="margin:10px 0 0;font-size:14px;line-height:1.55">Кинь у бул. Навіть якщо влучиш лише в зовнішній (25), лишиться 79. Це вже нижче 81, і закрити його значно простіше.</p></div>';
+    h += '<div class="ms-card"><b>Навіщо це потрібно</b><ul class="pl-ul"><li>Менше тріплів на шляху до дабла, а отже більше шансів закрити лег.</li><li>Особливо допомагає, коли суперник уже на завершенні і права на «як вийде» немає.</li><li>Не треба нічого вчити з нуля: це лише інший вибір цілі для останнього дротика.</li></ul>' +
+      '<p class="sub" style="margin:8px 0 0">Працює, коли лишився один дротик, а до порогу не більше 24 очок. Це не залізне правило, є винятки (124 і 184), їх розбираємо в уроках. Бул не кидаємо, коли в підході ще кілька дротиків.</p></div>';
     h += '<div class="ms-card"><b>Шпаргалка</b><p class="sub" style="margin:4px 0 6px">Торкніться рядка, щоб відкрити урок.</p>' +
-      '<div class="pl-row pl-hd"><span>Стовп</span><span>Лишилось (1 дротик)</span><span>Після O/B</span></div>' +
+      '<div class="pl-row pl-hd"><span>Поріг</span><span>Лишилось (1 дротик)</span><span>Після O/B</span></div>' +
       PIL.map(function (x, i) { return '<button type="button" class="pl-row pl-link" data-pl="open" data-i="' + i + '"><b>' + x.p + '</b><span>' + x.lo + '–' + x.hi + '</span><span>' + (x.lo - 25) + '–' + (x.hi - 25) + '</span></button>'; }).join('') + '</div>';
-    h += '<div class="ms-card"><b>Яке закриття нижче стовпа?</b><p class="sub" style="margin:4px 0 0">Щоб відчути, відкрийте будь-який урок: там порівняння «сингл 20 проти була» і мішень, у яку можна торкатись.</p>' + btn('learn', '📖 До уроків') + ' ' + btn('train', '🎯 До тренажера', true) + '</div>';
+    h += '<div class="ms-row">' + btn('learn', '📖 До уроків') + btn('train', '🎯 До тренажера', true) + '</div>';
     return h + credit();
   }
   function btn(m, t, sec) { return '<button type="button" class="ms-btn sm' + (sec ? ' sec' : '') + '" style="margin-top:10px" data-pl="mode" data-m="' + m + '">' + t + '</button>'; }
@@ -228,8 +231,7 @@
   // ---------- головний вигляд ----------
   function body() { return P.mode === 'learn' ? viewLearn() : P.mode === 'train' ? viewTrain() : viewOverview(); }
   function view() {
-    if (!PUBLIC && !P.admin) return '<div class="ms-warn">Розділ поки доступний лише адміністратору.</div>';
-    return '<div class="ms-card" style="padding:10px 12px">' + seg() + '<div class="sub" style="margin:0;font-size:12px">Новий розділ у тестовому режимі: бачите лише ви.</div></div><div id="pl-root">' + body() + '</div>';
+    return '<div class="ms-card" style="padding:10px 12px 2px">' + seg() + '</div><div id="pl-root">' + body() + '</div>';
   }
   function redraw() {
     var root = document.getElementById('pl-root'), s = document.querySelector('#my-space .pl-seg');
@@ -294,13 +296,10 @@
   ].join('\n');
   document.head.appendChild(st);
 
-  // ---------- реєстрація у «Моєму просторі» ----------
-  function load() {
-    var sb = MS().sb(); if (!sb) return Promise.resolve();
-    return sb.rpc('is_feedback_admin').then(function (a) { P.admin = !!(a && !a.error && a.data); }, function () {});
-  }
+  // ---------- реєстрація в розділі «Навчання» ----------
   window.__pillars = { solve: finish, pillars: PIL, verdict: verdict };
-  window.__msExt = window.__msExt || [];
-  E = { id: 'pillars', label: '🏛 Стовпи фінішу', view: view, load: load, hidden: function () { return !PUBLIC && !P.admin; }, reset: function () { P.admin = false; } };
-  window.__msExt.push(E);
+  (window.__learn ? Promise.resolve() : Promise.resolve()).then(function () {
+    if (!window.__learn) return;
+    window.__learn.register({ id: 'pillars', icon: '🏛', title: 'Стовпові числа', desc: 'Як залишати зручний рахунок для закриття: 7 порогів, уроки з мішенню й тренажер.', meta: '7 уроків · тренажер', view: view, onOpen: function () { P.mode = 'overview'; } });
+  });
 })();
