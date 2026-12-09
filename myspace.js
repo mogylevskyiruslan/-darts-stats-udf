@@ -35,6 +35,8 @@
     '.ms-in{background:var(--bg);border:1px solid var(--line);color:var(--cream);border-radius:9px;padding:9px 10px;font:16px Inter,sans-serif;width:100%;min-width:0;max-width:100%;box-sizing:border-box}',
     'input[type=date].ms-in{-webkit-appearance:none;appearance:none;min-height:44px;display:block;text-align:left}',
     '.ms-btn.ok{background:#2e8b57;color:#fff}',
+    '.ms-danger{margin-top:56px;padding:14px;border:1px dashed rgba(255,110,110,.45);border-radius:14px;background:rgba(255,90,90,.05)}.ms-danger-t{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ff8a8a;margin-bottom:10px}',
+    '.ms-btn.dgr-out{background:transparent;color:#ffb4b4;border:1px solid rgba(255,110,110,.6)}.ms-btn.dgr{background:#c0392b;color:#fff;border:1px solid #c0392b}.ms-btn.dgr:hover{background:#a82f22}.ms-btn.dgr[disabled]{opacity:.4}',
     '.ms-src{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:14px;margin-bottom:14px}.ms-src.site{--c:#4a64e8}.ms-src.local{--c:#fcc202}.ms-src.train{--c:#2ecc71}',
     '.ms-srch{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.ms-srch b{font-size:16px}',
     '.ms-badge{font:700 10px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#101535;background:var(--c);border-radius:999px;padding:4px 9px}',
@@ -71,6 +73,19 @@
   var deferredInstall = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; });
   function isStandalone() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+  function confirmModal(o) {
+    var m = document.createElement('div'); m.className = 'ms-modal'; m.setAttribute('data-i18n-skip', '');
+    m.innerHTML = '<div><b style="font-size:18px">' + o.title + '</b><p class="sub" style="margin:8px 0 12px">' + o.text + '</p>' +
+      (o.check ? '<label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:0 0 12px;line-height:1.4"><input type="checkbox" id="ms-cm-chk" style="margin-top:2px"><span>' + o.check + '</span></label>' : '') +
+      '<div class="ms-row" style="justify-content:flex-end"><button type="button" class="ms-btn sec sm" data-close="1">Скасувати</button><button type="button" class="ms-btn ' + (o.danger ? 'dgr' : '') + ' sm" id="ms-cm-ok"' + (o.check ? ' disabled' : '') + '>' + o.ok + '</button></div></div>';
+    m.addEventListener('click', function (e) { if (e.target === m || e.target.getAttribute('data-close')) m.remove(); });
+    document.body.appendChild(m);
+    var chk = m.querySelector('#ms-cm-chk'), ok = m.querySelector('#ms-cm-ok');
+    if (chk) chk.addEventListener('change', function () { ok.disabled = !chk.checked; });
+    ok.addEventListener('click', function () { if (ok.disabled) return; m.remove(); o.onOk(); });
+    (o.check ? m.querySelector('[data-close]') : ok).focus();
+    m.addEventListener('keydown', function (e) { if (e.key === 'Escape') m.remove(); });
+  }
   function installHelp() {
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     var m = document.createElement('div'); m.className = 'ms-modal'; m.setAttribute('data-i18n-skip', '');
@@ -236,7 +251,8 @@
     head += '<div class="ms-tabs">' + tabs.map(function (t) { return '<button type="button" data-t="' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
     var ext = EXT.filter(function (x) { return x.id === tab; })[0];
     var body = ext ? ext.view() : tab === 'checkouts' ? viewCheckouts() : tab === 'events' ? viewEvents() : tab === 'skills' ? viewSkills() : viewOverview();
-    var foot = '<div class="ms-row" style="margin-top:18px">' + (isStandalone() ? '' : '<button type="button" class="ms-btn sec sm" data-a="install">📲 На головний екран</button>') + '<button type="button" class="ms-btn sec sm" data-a="export">⬇ Експорт в Excel</button><button type="button" class="ms-btn sec sm" data-t="feedback">💬 Відгук і ідеї</button><button type="button" class="ms-btn sec sm" data-a="logout">Вийти</button><button type="button" class="ms-btn sec sm" data-a="wipe">🗑 Видалити ВСІ мої дані</button><a class="ms-btn sec sm" href="instruction.html" target="_blank" rel="noopener" style="text-decoration:none">ℹ️ Інструкція</a></div>';
+    var foot = '<div class="ms-row" style="margin-top:18px">' + (isStandalone() ? '' : '<button type="button" class="ms-btn sec sm" data-a="install">📲 На головний екран</button>') + '<button type="button" class="ms-btn sec sm" data-a="export">⬇ Експорт в Excel</button><button type="button" class="ms-btn sec sm" data-t="feedback">💬 Відгук і ідеї</button><a class="ms-btn sec sm" href="instruction.html" target="_blank" rel="noopener" style="text-decoration:none">ℹ️ Інструкція</a></div>' +
+      '<div class="ms-danger"><div class="ms-danger-t">Акаунт і дані</div><div class="ms-row"><button type="button" class="ms-btn dgr-out sm" data-a="logout">⎋ Вийти з акаунта</button><button type="button" class="ms-btn dgr sm" data-a="wipe">🗑 Видалити всі мої дані</button></div></div>';
     var prevScroll = []; try { [].forEach.call(sec.querySelectorAll('.ms-tabs'), function (el, i) { prevScroll[i] = el.scrollLeft; }); } catch (e) {}
     sec.innerHTML = head + body + foot;
     tabsInit(prevScroll);
@@ -787,9 +803,11 @@
     } catch (e) { fail(e); }
   }
   function wipe() {
-    if (!confirm('Видалити ВСІ ваші дані з «Мого простору» (закриття, ігри, щоденник, згоду)? Це незворотно.')) return;
-    sb.rpc('delete_my_data').then(function (r) { if (r.error) return fail(r.error); D = { checkouts: [], events: [], skills: [] }; PROF = null; window.__ms.reset(); needConsent = true; render(); toast('Дані видалено'); });
+    confirmModal({ title: 'Видалити всі дані?', text: 'З «Мого простору» буде видалено закриття, ігри, щоденник, відгуки та згоду. Цю дію неможливо скасувати.', check: 'Я розумію, що дані зникнуть назавжди', ok: 'Видалити все', danger: true, onOk: function () {
+      sb.rpc('delete_my_data').then(function (r) { if (r.error) return fail(r.error); D = { checkouts: [], events: [], skills: [] }; PROF = null; window.__ms.reset(); needConsent = true; render(); toast('Дані видалено'); });
+    } });
   }
+  function logout() { confirmModal({ title: 'Вийти з акаунта?', text: 'Щоб повернутись у «Мій простір», доведеться увійти знову за поштою.', ok: 'Вийти', onOk: function () { sb.auth.signOut(); } }); }
 
   sec.addEventListener('click', function (e) {
     var t = e.target;
@@ -811,7 +829,7 @@
     else if (b.hasAttribute('data-skdone')) doneModal(Number(b.getAttribute('data-skdone')));
     else if (b.hasAttribute('data-skopen')) skillUpdate(Number(b.getAttribute('data-skopen')), { status: 'open', done_at: null, result: null });
     else if (b.hasAttribute('data-skdel')) { if (confirm('Видалити?')) { var sid = Number(b.getAttribute('data-skdel')); sb.from('skills').delete().eq('id', sid).then(function (r) { if (r.error) return fail(r.error); D.skills = D.skills.filter(function (x) { return x.id !== sid; }); render(); }); } }
-    else { var a = b.getAttribute('data-a'); if (a === 'install') { if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; } else installHelp(); } else if (a === 'logout') sb.auth.signOut(); else if (a === 'export') exportData(); else if (a === 'wipe') wipe(); }
+    else { var a = b.getAttribute('data-a'); if (a === 'install') { if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; } else installHelp(); } else if (a === 'logout') logout(); else if (a === 'export') exportData(); else if (a === 'wipe') wipe(); }
   });
   sec.addEventListener('change', function (e) { if (e.target.id === 'ms-year') { year = e.target.value === 'all' ? 'all' : Number(e.target.value); render(); } if (e.target.id === 'ms-cdate' && e.target.value) { checkDate = e.target.value; render(); } });
   sec.addEventListener('submit', function (e) {
