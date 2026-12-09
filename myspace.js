@@ -35,6 +35,8 @@
     '.ms-in{background:var(--bg);border:1px solid var(--line);color:var(--cream);border-radius:9px;padding:9px 10px;font:16px Inter,sans-serif;width:100%;min-width:0;max-width:100%;box-sizing:border-box}',
     'input[type=date].ms-in{-webkit-appearance:none;appearance:none;min-height:44px;display:block;text-align:left}',
     '.ms-btn.ok{background:#2e8b57;color:#fff}',
+    '.ms-or{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--muted);font-size:12px}.ms-or:before,.ms-or:after{content:"";flex:1;height:1px;background:var(--line)}',
+    '.ms-lmsg{margin-top:10px;font-size:13px;line-height:1.45}.ms-lmsg.err{color:#ff8a8a}.ms-lmsg.ok{color:#6fdc9a}.ms-code{letter-spacing:.35em;font-size:22px;text-align:center;font-weight:700}',
     '.ms-danger{margin-top:56px;padding:14px;border:1px dashed rgba(255,110,110,.45);border-radius:14px;background:rgba(255,90,90,.05)}.ms-danger-t{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ff8a8a;margin-bottom:10px}',
     '.ms-btn.dgr-out{background:transparent;color:#ffb4b4;border:1px solid rgba(255,110,110,.6)}.ms-btn.dgr{background:#c0392b;color:#fff;border:1px solid #c0392b}.ms-btn.dgr:hover{background:#a82f22}.ms-btn.dgr[disabled]{opacity:.4}',
     '.ms-src{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:14px;margin-bottom:14px}.ms-src.site{--c:#4a64e8}.ms-src.local{--c:#fcc202}.ms-src.train{--c:#2ecc71}',
@@ -302,15 +304,58 @@
     var consent = '<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;margin:12px 0"><input type="checkbox" id="ms-consent" style="margin-top:3px"><span>Погоджуюсь на обробку моїх особистих даних (email та записи тренувань і досягнень) для роботи сервісу. Дані бачу лише я. <a href="../privacy.html" target="_blank" rel="noopener" style="color:var(--gold)">Політика конфіденційності</a></span></label>';
     sec.innerHTML = '<h2>Мій простір</h2><p class="sub">Особистий кабінет власників тур-карти ВФД: таблиця закриттів, журнал ігор, щоденник саморозвитку.</p>' +
       '<div class="ms-card">' + consent + '<button type="button" class="ms-btn" id="ms-login" disabled>Увійти через Google</button>' +
+      '<div class="ms-or"><span>або без Google, кодом з листа</span></div>' +
+      '<div id="ms-em"><input type="email" class="ms-in" id="ms-email" placeholder="Ваш email зі списку власників тур-карти" autocomplete="email" inputmode="email" autocapitalize="off"><div style="margin-top:8px"><button type="button" class="ms-btn sec" id="ms-send" disabled>Отримати код на пошту</button></div></div>' +
+      '<div id="ms-cd" hidden><p class="sub" style="margin:0 0 8px">Ми надіслали код на <b id="ms-cd-em"></b>. Введіть його нижче. Лист може потрапити у «Спам».</p><input class="ms-in ms-code" id="ms-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="······"><div class="ms-row" style="margin-top:8px"><button type="button" class="ms-btn" id="ms-verify" disabled>Підтвердити</button><button type="button" class="ms-btn sec sm" id="ms-resend" disabled>Надіслати ще раз</button><button type="button" class="ms-btn sec sm" id="ms-chg">Інша пошта</button></div></div>' +
+      '<div class="ms-lmsg" id="ms-lmsg" role="status"></div>' +
       '<p class="sub" style="margin:10px 0 0">Використовуйте email, який вказано в списку власників тур-карти.</p></div><p class="sub"><a href="instruction.html" target="_blank" rel="noopener" style="color:var(--gold)">ℹ️ Інструкція користувача</a></p>';
     var cb = sec.querySelector('#ms-consent'), bt = sec.querySelector('#ms-login');
-    cb.onchange = function () { bt.disabled = !cb.checked; };
+    var em = sec.querySelector('#ms-email'), sendB = sec.querySelector('#ms-send'), cdBox = sec.querySelector('#ms-cd'), emBox = sec.querySelector('#ms-em'),
+        codeI = sec.querySelector('#ms-code'), verB = sec.querySelector('#ms-verify'), resB = sec.querySelector('#ms-resend'), chgB = sec.querySelector('#ms-chg'), msg = sec.querySelector('#ms-lmsg');
+    var sentTo = '', cool = 0, coolT = null, busy = false;
+    function say(t, k) { msg.className = 'ms-lmsg' + (k ? ' ' + k : ''); msg.textContent = t || ''; }
+    function emOk() { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim()); }
+    function codeOk() { return /^\d{6,8}$/.test(codeI.value.replace(/\s/g, '')); }
+    function sync() { bt.disabled = !cb.checked; sendB.disabled = !(cb.checked && emOk()) || busy; verB.disabled = !(cb.checked && codeOk()) || busy; resB.disabled = cool > 0 || busy; resB.textContent = cool > 0 ? 'Ще раз через ' + cool + ' с' : 'Надіслати ще раз'; }
+    function tick() { clearInterval(coolT); coolT = setInterval(function () { cool--; if (cool <= 0 || !document.body.contains(sendB)) { cool = 0; clearInterval(coolT); } sync(); }, 1000); }
+    cb.onchange = sync; em.oninput = sync; codeI.oninput = sync;
     bt.onclick = function () {
       if (!cb.checked || !sb) return;
       localStorage.setItem('ms_consent', new Date().toISOString());
       sessionStorage.setItem('ms_go', '1');
       sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }).then(function (r) { if (r.error) fail(r.error); });
     };
+    function send() {
+      if (!cb.checked || !sb || busy) return;
+      var addr = (sentTo && cdBox.hidden === false ? sentTo : em.value.trim()).toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr)) { say('Перевірте адресу пошти.', 'err'); return; }
+      busy = true; say('Надсилаємо код…'); sync();
+      localStorage.setItem('ms_consent', new Date().toISOString());
+      sb.auth.signInWithOtp({ email: addr, options: { shouldCreateUser: true } }).then(function (r) {
+        busy = false;
+        if (r.error) {
+          var rl = r.error.status === 429 || /rate|too many|seconds/i.test(r.error.message || '');
+          say(rl ? 'Забагато спроб. Зачекайте хвилину-дві й спробуйте ще раз.' : 'Не вдалося надіслати код: ' + (r.error.message || 'невідома помилка'), 'err'); sync(); return;
+        }
+        sentTo = addr; sec.querySelector('#ms-cd-em').textContent = addr; emBox.hidden = true; cdBox.hidden = false;
+        say('Код надіслано.', 'ok'); cool = 60; tick(); sync(); codeI.value = ''; codeI.focus();
+      }, function (e) { busy = false; say('Не вдалося надіслати код: ' + (e && e.message || e), 'err'); sync(); });
+    }
+    sendB.onclick = send; resB.onclick = send;
+    em.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); send(); } };
+    chgB.onclick = function () { cdBox.hidden = true; emBox.hidden = false; sentTo = ''; say(''); em.focus(); sync(); };
+    function verify() {
+      if (!cb.checked || !sb || busy || !codeOk()) return;
+      busy = true; say('Перевіряємо…'); sync();
+      sessionStorage.setItem('ms_go', '1');
+      sb.auth.verifyOtp({ email: sentTo, token: codeI.value.replace(/\s/g, ''), type: 'email' }).then(function (r) {
+        busy = false;
+        if (r.error) { sessionStorage.removeItem('ms_go'); say(/expired|invalid/i.test(r.error.message || '') || r.error.status === 403 || r.error.status === 400 ? 'Код невірний або застарів. Перевірте цифри або запросіть новий.' : 'Помилка: ' + (r.error.message || 'невідома'), 'err'); sync(); }
+        else say('Входимо…', 'ok');
+      }, function (e) { busy = false; sessionStorage.removeItem('ms_go'); say('Помилка: ' + (e && e.message || e), 'err'); sync(); });
+    }
+    verB.onclick = verify;
+    codeI.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); verify(); } };
   }
   function renderConsent() {
     sec.innerHTML = '<h2>Мій простір</h2><div class="ms-card"><label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5"><input type="checkbox" id="ms-consent2" style="margin-top:3px"><span>Погоджуюсь на обробку моїх особистих даних. <a href="../privacy.html" target="_blank" rel="noopener" style="color:var(--gold)">Політика конфіденційності</a></span></label><p></p><button type="button" class="ms-btn" id="ms-c2" disabled>Продовжити</button> <button type="button" class="ms-btn sec" data-a="logout">Вийти</button></div>';
