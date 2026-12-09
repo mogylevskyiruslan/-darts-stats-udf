@@ -6794,6 +6794,27 @@ def read_league_ids(path=LEAGUES_FILE):
     return ids
 
 
+TDID_RE = re.compile(r"(?<![A-Za-z0-9_])t_[A-Za-z0-9_]+")
+STANDALONE_LGID = "lg_standalone"   # службова «ліга» для окремих турнірів (без ліги)
+
+
+def read_tournament_ids(path=LEAGUES_FILE):
+    """Окремі турніри Nakka (посилання comp.php?id=t_... або голий tdid) з того ж leagues.txt."""
+    ids, seen = [], set()
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.split("#", 1)[0]
+                line = LEAGUE_RE.sub(" ", line)   # lg_... не чіпаємо
+                for m in TDID_RE.findall(line):
+                    if m not in seen:
+                        seen.add(m)
+                        ids.append(m)
+    except OSError:
+        pass
+    return ids
+
+
 def _api(path, quiet=False):
     """GET до Nakka API з однією повторною спробою; повертає dict або None."""
     for attempt in (0, 1):
@@ -6966,10 +6987,13 @@ def _lg_postprocess(leagues_out, known):
 def build_leagues_file(name_index, canonical_names):
     import difflib
     ids = read_league_ids()
-    if not ids:
+    tids = read_tournament_ids()
+    if not ids and not tids:
         print("  Ліги: leagues.txt порожній або відсутній — пропускаємо")
         return
-    print(f"  Ліги: {len(ids)} у leagues.txt")
+    print(f"  Ліги: {len(ids)} у leagues.txt; окремих турнірів: {len(tids)}")
+    if tids:
+        ids = ids + [STANDALONE_LGID]
     known = set(CURATED_PLAYER_NAMES)
     cache, match_cache = {}, {}
     prev_events = {}
@@ -6987,29 +7011,44 @@ def build_leagues_file(name_index, canonical_names):
     for lgid in ids:
         rep = {"lgid": lgid, "title": "", "events": 0, "completed": 0, "ok": False, "problems": []}
         try:
-            g = _api(f"league/get?lgid={lgid}")
-            title = ""
-            if g and g.get("result") == 0:
-                lg = g.get("league") or g.get("data") or g
-                title = (lg.get("title") if isinstance(lg, dict) else "") or ""
-            lst = []
-            skip = 0
-            while True:
-                r = _api(f"league/tournament/list?lgid={lgid}&count=100&skip={skip}")
-                if not r or r.get("result") != 0:
-                    rep["problems"].append("не вдалося отримати список етапів")
-                    break
-                batch = r.get("list", [])
-                lst.extend(batch)
-                if len(batch) < 100:
-                    break
-                skip += 100
-            lentries = {}
-            er = _api(f"league/entry/list?lgid={lgid}")
-            if er and er.get("result") == 0:
-                for e in er.get("list", []) or er.get("entry_list", []) or []:
-                    if e.get("lpid") and e.get("name"):
-                        lentries[e["lpid"]] = e["name"]
+            if lgid == STANDALONE_LGID:
+                title = ""
+                lst, lentries = [], {}
+                have = {e["tdid"] for L0 in leagues_out for e in L0["events"]}
+                for tid in tids:
+                    if tid in have:
+                        continue      # цей турнір уже є в одній із ліг
+                    tr = _api(f"tournament/get?tdid={tid}&entry=0")
+                    t = (tr.get("tournament") if tr and tr.get("result") == 0 else None) or {}
+                    if not t:
+                        rep["problems"].append(f"{tid}: турнір не знайдено на Nakka")
+                        continue
+                    lst.append({"tdid": tid, "title": t.get("title") or tid, "t_date": t.get("t_date") or t.get("tdate") or 0,
+                                "status": t.get("status"), "createTime": t.get("createTime"), "updateTime": t.get("updateTime")})
+            else:
+                g = _api(f"league/get?lgid={lgid}")
+                title = ""
+                if g and g.get("result") == 0:
+                    lg = g.get("league") or g.get("data") or g
+                    title = (lg.get("title") if isinstance(lg, dict) else "") or ""
+                lst = []
+                skip = 0
+                while True:
+                    r = _api(f"league/tournament/list?lgid={lgid}&count=100&skip={skip}")
+                    if not r or r.get("result") != 0:
+                        rep["problems"].append("не вдалося отримати список етапів")
+                        break
+                    batch = r.get("list", [])
+                    lst.extend(batch)
+                    if len(batch) < 100:
+                        break
+                    skip += 100
+                lentries = {}
+                er = _api(f"league/entry/list?lgid={lgid}")
+                if er and er.get("result") == 0:
+                    for e in er.get("list", []) or er.get("entry_list", []) or []:
+                        if e.get("lpid") and e.get("name"):
+                            lentries[e["lpid"]] = e["name"]
             events = []
             for ev in sorted(lst, key=lambda x: x.get("t_date") or 0):
                 tdid = ev.get("tdid")
@@ -7101,6 +7140,9 @@ def build_leagues_file(name_index, canonical_names):
                         "rd": (m.get("title") or "").strip(), "ts": m.get("startTime"),
                     })
                 _league_set_places(players, matches)
+                if status is None:       # окремий турнір без поля status: завершений, якщо є підсумкові місця
+                    completed = any(p.get("place") for p in players)
+                    status = 40 if completed else 0
                 ets = ev.get("t_date") or 0
                 if not ets:
                     mts = [m["ts"] for m in matches if m.get("ts")]
@@ -7112,11 +7154,11 @@ def build_leagues_file(name_index, canonical_names):
                 })
                 rep["events"] += 1
                 rep["completed"] += 1 if completed else 0
-            leagues_out.append({"lgid": lgid, "title": title or (events[0]["title"].split(".")[0] if events else lgid),
+            leagues_out.append({"lgid": lgid, "title": "" if lgid == STANDALONE_LGID else (title or (events[0]["title"].split(".")[0] if events else lgid)),
                                 "events": events})
             rep["title"] = title
             rep["ok"] = bool(events)
-            if not lst:
+            if not lst and lgid != STANDALONE_LGID:
                 rep["problems"].append("ліга без етапів (порожня або недоступна)")
         except Exception as e:
             rep["problems"].append(f"виняток: {e}")
