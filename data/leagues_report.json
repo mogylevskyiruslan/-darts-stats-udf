@@ -292,6 +292,14 @@
    "ok": true,
    "problems": [],
    "reused": 5
+  },
+  {
+   "lgid": "lg_standalone",
+   "title": "",
+   "events": 1,
+   "completed": 1,
+   "ok": true,
+   "problems": []
   }
  ],
  "merged": {
