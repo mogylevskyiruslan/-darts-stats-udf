@@ -6,6 +6,7 @@
 
   // ---------------------------------------------------------------- налаштування
   var REG_API_URL = 'https://script.google.com/macros/s/AKfycbyAn1ESRAZPRSmJJ74JdyW4awfczqGs5yR_yhC475MWhOWeh24t6JYp1qxSkdqKJnpkAg/exec';          // <-- сюди вставте адресу веб-застосунку Apps Script (закінчується на /exec)
+  var REG_CLOSED = true;         // true - реєстрацію завершено: форма й відправка заблоковані, лишається перегляд списків
   var REG_PUBLIC = true;         // true - секція видима всім; false - лише після таємного входу
   // Подія: 11-13 грудня 2026, Вижниця. Посилання на документи вставте пізніше ('' = "незабаром")
   var REG_EVENT = {
@@ -125,7 +126,7 @@
       .then(function (r) { return r.json(); });
   }
   function apiPost(payload) {
-    if (!REG_API_URL) return Promise.reject(new Error('no-api'));
+    if (REG_CLOSED || !REG_API_URL) return Promise.reject(new Error(REG_CLOSED ? 'closed' : 'no-api'));
     // text/plain - щоб браузер не робив preflight (Apps Script його не обробляє)
     return fetch(REG_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json(); });
@@ -137,7 +138,7 @@
     '.reg-card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,var(--royal-dark),#10173f);padding:20px 22px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}' +
     '.reg-card h3{margin:0 0 4px;font-size:20px}.reg-meta{color:var(--muted);font-size:14px}' +
     '.reg-btn{background:linear-gradient(90deg,var(--gold-2),var(--gold));color:#141c56;border:0;border-radius:10px;padding:12px 22px;font:600 15px Inter,sans-serif;cursor:pointer}' +
-    '.reg-btn[disabled]{opacity:.55;cursor:default}.reg-btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}' +
+    '.reg-btn[disabled]{background:#4a5170;color:#d7dbf0;box-shadow:none;opacity:1;cursor:default}.reg-btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}' +
     '.reg-badge{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--gold);color:var(--gold);border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}' +
     '.reg-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}' +
     '.reg-table{width:100%;border-collapse:collapse;font-size:14px}.reg-table th,.reg-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}' +
@@ -173,6 +174,7 @@
     '.reg-guide{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:8px 16px;font:600 14px Inter,sans-serif;text-decoration:none;transition:.15s}.reg-guide:hover{background:var(--gold);color:#141c56}' +
     '.reg-live{display:inline-flex;align-items:center;gap:7px;background:#e5173f;color:#fff;border-radius:999px;padding:5px 13px;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}' +
     '.reg-live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:regpulse 1.4s infinite}' +
+    '.reg-live.closed{background:#4a5170}.reg-live.closed i{animation:none;background:#aab1d1}' +
     '@keyframes regpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}' +
     '.reg-banner{position:relative;overflow:hidden;border:2px solid var(--gold);border-radius:20px;margin-bottom:24px;background:#0b1236;box-shadow:0 0 0 4px rgba(252,194,2,.14),0 18px 50px rgba(252,194,2,.16),0 10px 40px rgba(0,0,0,.45)}' +
     '.reg-banner svg.bg,.reg-banner .photo{position:absolute;inset:0;width:100%;height:100%}.reg-banner .photo{background-size:cover;background-position:center}' +
@@ -260,7 +262,7 @@
     REG_TOURNAMENTS.forEach(function (t) { (days[t.day] = days[t.day] || []).push(t); });
     var daysHtml = Object.keys(days).map(function (d) {
       return '<div class="reg-day"><div class="d">📅 ' + esc(d) + '</div>' + days[d].map(function (t) {
-        return '<button type="button" data-go="' + esc(t.id) + '"><span>🎯 ' + esc(t.title) + '<small>' + esc(DISCIPLINE) + '</small></span><span class="go">Реєстрація →</span></button>';
+        return '<button type="button" data-go="' + esc(t.id) + '"><span>🎯 ' + esc(t.title) + '<small>' + esc(DISCIPLINE) + '</small></span><span class="go">' + (REG_CLOSED ? 'Список →' : 'Реєстрація →') + '</span></button>';
       }).join('') + '</div>';
     }).join('');
     function doc(label, url) {
@@ -276,7 +278,7 @@
       '<p class="lead">В Вижниці, в серці Карпат на березі Черемошу</p>' +
       '<div class="reg-docs">' + doc('Регламент', REG_EVENT.docs.regulations) + doc('Список суддів', REG_EVENT.docs.judges) + '</div>' +
       '</div><div>' + daysHtml + '</div></div>' + dartboardSvg() +
-      '<div class="reg-cta"><div class="t">Реєстрація відкрита!</div><button type="button" class="reg-btn" data-go="' + esc(REG_TOURNAMENTS[0].id) + '">Зареєструватись ↓</button></div></div>';
+      '<div class="reg-cta"><div class="t">' + (REG_CLOSED ? 'Реєстрація завершена' : 'Реєстрація відкрита!') + '</div><button type="button" class="reg-btn" data-go="' + esc(REG_TOURNAMENTS[0].id) + '">' + (REG_CLOSED ? 'Переглянути списки ↓' : 'Зареєструватись ↓') + '</button></div></div>';
   }
 
   function buildSection() {
@@ -285,12 +287,12 @@
     var sec = el('section', { id: 'registration', 'data-i18n-skip': '' });
     sec.innerHTML =
       '<h2><span class="idx">★</span> Реєстрація на турніри </h2>' +
-      '<div class="reg-head"><span class="reg-live"><i></i>Реєстрація відкрита</span><span class="reg-meta">Чемпіонат України і фінал Кубку України · 11–13 грудня 2026</span><a class="reg-guide" href="registration-guide.html" target="_blank" rel="noopener">📘 Як зареєструватись</a></div>' +
+      '<div class="reg-head"><span class="reg-live' + (REG_CLOSED ? ' closed' : '') + '"><i></i>' + (REG_CLOSED ? 'Реєстрація завершена' : 'Реєстрація відкрита') + '</span><span class="reg-meta">Чемпіонат України і фінал Кубку України · 11–13 грудня 2026</span><a class="reg-guide" href="registration-guide.html" target="_blank" rel="noopener">📘 Як зареєструватись</a></div>' +
       buildBanner() +
-      '<p class="section-sub">Оберіть турнір, потім себе зі списку, вкажіть регіон, населений пункт і телефон. Список упорядковано за поточним рейтингом. Телефон бачить лише організатор.</p>' +
+      '<p class="section-sub">' + (REG_CLOSED ? 'Реєстрацію завершено. Нижче списки зареєстрованих учасників, упорядковані за поточним рейтингом.' : 'Оберіть турнір, потім себе зі списку, вкажіть регіон, населений пункт і телефон. Список упорядковано за поточним рейтингом. Телефон бачить лише організатор.') + '</p>' +
       '<div class="reg-tabs" id="reg-tabs"></div>' +
       '<div class="reg-card"><div><h3 id="reg-title"></h3><div class="reg-meta" id="reg-meta"></div></div>' +
-      '<button type="button" class="reg-btn" id="reg-open">Зареєструватись</button></div>' +
+      '<button type="button" class="reg-btn" id="reg-open">' + (REG_CLOSED ? 'Реєстрація завершена' : 'Зареєструватись') + '</button></div>' +
       '<div class="reg-table-wrap"><table class="reg-table"><thead><tr><th>№</th><th>Гравець</th><th>Рейтинг</th><th>Регіон</th><th>Населений пункт</th><th>Тур-карта</th></tr></thead><tbody id="reg-body"></tbody></table></div>' +
       '<div class="reg-note" id="reg-note"></div>';
     var anchor = $('#history');
@@ -316,7 +318,7 @@
     }).join('');
     $('#reg-title').textContent = cur.title;
     $('#reg-meta').textContent = '📅 ' + cur.day + '   ·   📍 ' + REG_EVENT.place + ', ' + REG_EVENT.region + '   ·   🎯 ' + DISCIPLINE;
-    $('#reg-open').disabled = !cur.open;
+    $('#reg-open').disabled = REG_CLOSED || !cur.open;
     renderTable(); loadTable();
   }
 
@@ -367,6 +369,7 @@
   // ---------------------------------------------------------------- форма
   var overlay = null;
   function openForm() {
+    if (REG_CLOSED) return;
     if (!overlay) buildForm();
     resetForm();
     $('#form-title', overlay).textContent = 'Реєстрація: ' + cur.title;
