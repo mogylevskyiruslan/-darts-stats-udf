@@ -7055,7 +7055,7 @@ def build_leagues_file(name_index, canonical_names):
                 status = ev.get("status")
                 completed = status == 40
                 prev = prev_events.get(tdid)
-                if prev and prev.get("completed") and completed and prev.get("v") == 5:
+                if prev and prev.get("completed") and completed and prev.get("v") == 6:
                     # завершений етап не змінюється: беремо з попереднього запуску (швидко),
                     # лише перераховуємо імена — аліаси могли змінитись
                     for p in prev["players"]:
@@ -7128,8 +7128,10 @@ def build_leagues_file(name_index, canonical_names):
                     na = resolve_name(a.get("name") or "", name_index, canonical_names)
                     nb = resolve_name(b.get("name") or "", name_index, canonical_names)
                     sa, sb = ((a.get("winSets") or 0), (b.get("winSets") or 0))
-                    if not (sa or sb):
-                        sa, sb = (a.get("winLegs") or 0), (b.get("winLegs") or 0)
+                    la, lb = (a.get("winLegs") or 0), (b.get("winLegs") or 0)
+                    # матч в один сет (до N легів): winSets це завжди 1:0, а справжній рахунок у легах
+                    if (sa + sb) <= 1 and (la or lb):
+                        sa, sb = la, lb
                     if na in EXCLUDED_FROM_STATS_NAMES or nb in EXCLUDED_FROM_STATS_NAMES:
                         continue
                     matches.append({
@@ -7148,7 +7150,7 @@ def build_leagues_file(name_index, canonical_names):
                     mts = [m["ts"] for m in matches if m.get("ts")]
                     ets = min(mts) if mts else int((ev.get("createTime") or ev.get("updateTime") or 0) / (1000 if (ev.get("createTime") or ev.get("updateTime") or 0) > 10**11 else 1))
                 events.append({
-                    "v": 5, "tdid": tdid, "title": ev.get("title") or tdid, "ts": ets,
+                    "v": 6, "tdid": tdid, "title": ev.get("title") or tdid, "ts": ets,
                     "date": _ts_to_date(ets), "status": status, "completed": completed,
                     "n": len(players), "players": players, "matches": matches,
                 })
