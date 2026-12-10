@@ -149,6 +149,7 @@
     '.reg-table tr.reg-marked td{background:rgba(252,194,2,.16)}.reg-table tr.reg-marked td.nm{color:var(--gold);font-weight:600}' +
     '.reg-table td.rt{font-family:"JetBrains Mono",monospace;color:var(--gold)}.reg-pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;border:1px solid var(--line)}' +
     '.reg-pill.y{border-color:#3fbf7f;color:#7be0ae}.reg-pill.w{border-color:var(--gold);color:var(--gold)}.reg-pill.n{color:var(--muted)}' +
+    '.reg-sep{height:0;border-top:2px dashed var(--gold);opacity:.55;margin:30px 0 4px}' +
     '.reg-draw h4{margin:22px 0 10px;font-size:17px;color:var(--gold)}.reg-draw h4:first-child{margin-top:0}' +
     '.reg-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}' +
     '.reg-grp{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.02)}' +
@@ -297,7 +298,7 @@
     var sec = el('section', { id: 'registration', 'data-i18n-skip': '' });
     sec.innerHTML =
       '<h2><span class="idx">★</span> ' + (REG_CLOSED ? 'Жеребкування турнірів' : 'Реєстрація на турніри') + ' </h2>' +
-      '<div class="reg-head"><span class="reg-live' + (REG_CLOSED ? ' closed' : '') + '"><i></i>' + (REG_CLOSED ? 'Реєстрація завершена' : 'Реєстрація відкрита') + '</span><span class="reg-meta">Чемпіонат України і фінал Кубку України · 11–13 грудня 2026</span><a class="reg-guide" href="registration-guide.html" target="_blank" rel="noopener">📘 Як зареєструватись</a></div>' +
+      '<div class="reg-head"><span class="reg-live' + (REG_CLOSED ? ' closed' : '') + '"><i></i>' + (REG_CLOSED ? 'Реєстрація завершена' : 'Реєстрація відкрита') + '</span><span class="reg-meta">Чемпіонат України і фінал Кубку України · 11–13 грудня 2026</span>' + (REG_CLOSED ? '' : '<a class="reg-guide" href="registration-guide.html" target="_blank" rel="noopener">📘 Як зареєструватись</a>') + '</div>' +
       buildBanner() +
       '<p class="section-sub">' + (REG_CLOSED ? 'Реєстрацію завершено. Нижче жеребкування: групи кожного турніру з регіоном і рейтингом гравців.' : 'Оберіть турнір, потім себе зі списку, вкажіть регіон, населений пункт і телефон. Список упорядковано за поточним рейтингом. Телефон бачить лише організатор.') + '</p>' +
       '<div class="reg-tabs" id="reg-tabs"></div>' +
@@ -319,7 +320,7 @@
     });
     select(cur.id);
     var nav = $('nav');
-    if (nav && !$('#reg-nav')) { var a = el('a', { href: '#registration', id: 'reg-nav', 'data-i18n-skip': '' }, (REG_CLOSED ? 'Жеребкування' : 'Реєстрація')); nav.insertBefore(a, nav.firstChild); }
+    if (nav && !$('#reg-nav')) { var a = el('a', { href: '#registration', id: 'reg-nav', 'data-i18n-skip': '' }, (REG_CLOSED ? 'Draw' : 'Реєстрація')); nav.insertBefore(a, nav.firstChild); }
   }
 
   function select(id) {
@@ -338,16 +339,16 @@
   function hasDraw() { return REG_CLOSED && REG_DRAW[cur.id]; }
   function renderDraw() {
     var parts = REG_DRAW[cur.id], total = 0, ng = 0;
-    $('#reg-draw').innerHTML = parts.map(function (p) {
+    $('#reg-draw').innerHTML = parts.map(function (p, pi) {
       ng += p.g.length;
-      return (p.t ? '<h4>' + esc(p.t) + '</h4>' : '') + '<div class="reg-groups">' + p.g.map(function (g, i) {
+      return (pi ? '<div class="reg-sep"></div>' : '') + (p.t ? '<h4>' + esc(p.t) + '</h4>' : '') + '<div class="reg-groups">' + p.g.map(function (g, i) {
         total += g.length;
         return '<div class="reg-grp"><div class="gh">Група ' + String.fromCharCode(65 + i) + ' (' + (i + 1) + ')<span>' + g.length + ' гравців</span></div>' + g.map(function (x) {
           return '<div class="p"><span class="nm' + (x[3] ? ' lk" data-pl="' + esc(x[0]) : '') + '">' + esc(x[0]) + '<span class="rg">' + esc(x[1]) + '</span></span><span class="rt">' + fmtRating(x[2]) + '</span></div>';
         }).join('') + '</div>';
       }).join('') + '</div>';
     }).join('');
-    $('#reg-note').textContent = 'Учасників: ' + total + ' · груп: ' + ng + '. Праворуч від імені — рейтинг, під ім\u2019ям — регіон. Групи складено так, щоб гравці одного регіону потрапляли разом якомога рідше.';
+    $('#reg-note').textContent = '';
   }
   function renderTable() {
     var body = $('#reg-body'); if (!body) return;
