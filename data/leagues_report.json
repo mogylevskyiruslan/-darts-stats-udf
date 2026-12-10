@@ -299,7 +299,8 @@
    "events": 1,
    "completed": 1,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 1
   }
  ],
  "merged": {
