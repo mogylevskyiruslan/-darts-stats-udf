@@ -4,13 +4,10 @@
   "a_b",
   "acnt",
   "best",
-  "cDarts",
-  "cLeg",
   "cM6",
   "cM7",
   "cM8",
   "cM9",
-  "cMarks",
   "ca",
   "cacnt",
   "co",
@@ -25,7 +22,6 @@
   "match",
   "r_g",
   "rank",
-  "rank_d",
   "rank_s2",
   "rnd",
   "rnd_s2",
@@ -50,7 +46,8 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_omGX_8432",
@@ -58,7 +55,8 @@
    "events": 15,
    "completed": 15,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 15
   },
   {
    "lgid": "lg_Cr7H_8676",
@@ -66,7 +64,8 @@
    "events": 12,
    "completed": 11,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 11
   },
   {
    "lgid": "lg_Qdwt_2169",
@@ -74,7 +73,8 @@
    "events": 6,
    "completed": 1,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 1
   },
   {
    "lgid": "lg_ENLC_5144",
@@ -82,7 +82,8 @@
    "events": 12,
    "completed": 11,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 11
   },
   {
    "lgid": "lg_AEga_2797",
@@ -90,7 +91,8 @@
    "events": 12,
    "completed": 12,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 12
   },
   {
    "lgid": "lg_R3CQ_9959",
@@ -98,7 +100,8 @@
    "events": 12,
    "completed": 12,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 12
   },
   {
    "lgid": "lg_57lb_2501",
@@ -106,7 +109,8 @@
    "events": 12,
    "completed": 12,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 12
   },
   {
    "lgid": "lg_xYEv_1986",
@@ -114,7 +118,8 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_lYgO_3348",
@@ -122,7 +127,8 @@
    "events": 16,
    "completed": 16,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 16
   },
   {
    "lgid": "lg_iadv_5085",
@@ -130,7 +136,8 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_K9SP_6547",
@@ -138,7 +145,8 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_cFcs_3077",
@@ -146,7 +154,8 @@
    "events": 8,
    "completed": 8,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 8
   },
   {
    "lgid": "lg_cEO9_3660",
@@ -154,7 +163,8 @@
    "events": 11,
    "completed": 11,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 11
   },
   {
    "lgid": "lg_XNPO_4224",
@@ -162,7 +172,8 @@
    "events": 13,
    "completed": 13,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 13
   },
   {
    "lgid": "lg_Du7T_6608",
@@ -170,7 +181,8 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_HuBv_3876",
@@ -178,7 +190,8 @@
    "events": 9,
    "completed": 9,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 9
   },
   {
    "lgid": "lg_lR4N_2090",
@@ -186,7 +199,8 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_qWjF_8540",
@@ -204,7 +218,8 @@
    "events": 43,
    "completed": 43,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 43
   },
   {
    "lgid": "lg_XCQA_8744",
@@ -212,7 +227,8 @@
    "events": 25,
    "completed": 25,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 25
   },
   {
    "lgid": "lg_1CEe_0818",
@@ -220,7 +236,8 @@
    "events": 25,
    "completed": 25,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 25
   },
   {
    "lgid": "lg_buJf_9832",
@@ -228,7 +245,8 @@
    "events": 28,
    "completed": 28,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 28
   },
   {
    "lgid": "lg_DiTo_2952",
@@ -236,7 +254,8 @@
    "events": 21,
    "completed": 21,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 21
   },
   {
    "lgid": "lg_SexV_5877",
@@ -244,15 +263,17 @@
    "events": 10,
    "completed": 10,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 10
   },
   {
    "lgid": "lg_EPO3_5488",
    "title": "Odessa Sharks League 15.10.26-24.12.26",
-   "events": 7,
-   "completed": 6,
+   "events": 8,
+   "completed": 7,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 6
   },
   {
    "lgid": "lg_0aG9_0231",
@@ -260,7 +281,8 @@
    "events": 24,
    "completed": 24,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 24
   },
   {
    "lgid": "lg_EYOC_8223",
@@ -268,7 +290,8 @@
    "events": 6,
    "completed": 5,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 5
   },
   {
    "lgid": "lg_standalone",
@@ -276,7 +299,8 @@
    "events": 1,
    "completed": 1,
    "ok": true,
-   "problems": []
+   "problems": [],
+   "reused": 1
   }
  ],
  "merged": {
@@ -1013,7 +1037,7 @@
     "Парамонова Лидия",
     "Парамонова Лідія"
    ],
-   "events": 7,
+   "events": 8,
    "leagues": [
     "lg_EPO3_5488",
     "lg_SexV_5877"
@@ -1191,6 +1215,19 @@
    ],
    "similarTo": [
     "Смик Володимир"
+   ]
+  },
+  {
+   "name": "Стецюра Альона",
+   "raw": [
+    "Стецюра Альона"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_EPO3_5488"
+   ],
+   "similarTo": [
+    "Стецюра Олена"
    ]
   },
   {

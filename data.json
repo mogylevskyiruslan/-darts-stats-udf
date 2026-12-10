@@ -1,19 +1,61 @@
 {
  "meta": {
-  "lastUpdated": "2026-12-10T10:19:04.765927+00:00",
-  "tournamentsCount": 282,
+  "lastUpdated": "2026-12-10T20:46:43.513366+00:00",
+  "tournamentsCount": 283,
   "parts": {
    "nakkaMatchStats": {
     "file": "data/nakka_matches.json",
-    "count": 13304
+    "count": 13318
    },
    "nakkaH2HStats": {
     "file": "data/nakka_h2h.json",
-    "count": 6652
+    "count": 6659
    }
   }
  },
  "tournaments": [
+  {
+   "total": 8,
+   "men": 8,
+   "menAvg": 66.9,
+   "women": null,
+   "womenAvg": null,
+   "name": "UDL GOLD GRAND FINAL",
+   "org": "УДЛ/ЗУДЛ",
+   "format": "501DO / Фінал",
+   "date": "10.12.2026",
+   "city": "Вижниця",
+   "isUDL": true,
+   "chuCategory": "",
+   "links": {
+    "men": null,
+    "menAvg": {
+     "url": "https://n01darts.com/n01/league/season.php?id=t_vDBh_8271",
+     "type": "nakka"
+    },
+    "women": null,
+    "womenAvg": null,
+    "tournament": null
+   },
+   "medals": {
+    "gold": "Овсієнко Євген",
+    "silver": "Мелашенко Владислав",
+    "bronze": [
+     "Гакман Степан",
+     "Сташевський Валентин"
+    ]
+   },
+   "medalsWomen": null,
+   "nakkaMedals": {
+    "gold": "Овсієнко Євген",
+    "silver": "Мелашенко Владислав",
+    "bronze": [
+     "Гакман Степан",
+     "Сташевський Валентин"
+    ]
+   },
+   "nakkaMedalsWomen": null
+  },
   {
    "total": 57,
    "men": 39,
@@ -47804,6 +47846,150 @@
   }
  },
  "nakkaPlayerStats": [
+  {
+   "name": "Сташевський Валентин",
+   "gender": "men",
+   "isUDL": true,
+   "date": "10.12.2026",
+   "tournament": "UDL GOLD GRAND FINAL",
+   "city": "Вижниця",
+   "avg": 73.33,
+   "ton80": 0,
+   "highOutCount": 1,
+   "highOut": 120,
+   "bestLeg": 18,
+   "rank": 3,
+   "match": 2,
+   "winMatch": 1,
+   "winLeg": 16,
+   "coPct": 36.38
+  },
+  {
+   "name": "Павленко Сергій",
+   "gender": "men",
+   "isUDL": true,
+   "date": "10.12.2026",
+   "tournament": "UDL GOLD GRAND FINAL",
+   "city": "Вижниця",
+   "avg": 55.51,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 0,
+   "bestLeg": 0,
+   "rank": 5,
+   "match": 1,
+   "winMatch": 0,
+   "winLeg": 0,
+   "coPct": 0.0
+  },
+  {
+   "name": "Почкай Андрій",
+   "gender": "men",
+   "isUDL": true,
+   "date": "10.12.2026",
+   "tournament": "UDL GOLD GRAND FINAL",
+   "city": "Вижниця",
+   "avg": 67.32,
+   "ton80": 1,
+   "highOutCount": 0,
+   "highOut": 32,
+   "bestLeg": 16,
+   "rank": 5,
+   "match": 1,
+   "winMatch": 0,
+   "winLeg": 2,
+   "coPct": 21.43
+  },
+  {
+   "name": "Мелашенко Владислав",
+   "gender": "men",
+   "isUDL": true,
+   "date": "10.12.2026",
+   "tournament": "UDL GOLD GRAND FINAL",
+   "city": "Вижниця",
+   "avg": 67.83,
+   "ton80": 2,
+   "highOutCount": 2,
+   "highOut": 136,
+   "bestLeg": 14,
+   "rank": 2,
+   "match": 3,
+   "winMatch": 2,
+   "winLeg": 23,
+   "coPct": 23.27
+  },
+  {
+   "name": "Омельченко Владислав",
+   "gender": "men",
+   "isUDL": true,
+   "date": "10.12.2026",
+   "tournament": "UDL GOLD GRAND FINAL",
+   "city": "Вижниця",
+   "avg": 71.04,
+   "ton80": 1,
+   "highOutCount": 0,
+   "highOut": 60,
+   "bestLeg": 16,
+   "rank": 5,
+   "match": 1,
+   "winMatch": 0,
+   "winLeg": 2,
+   "coPct": 6.45
+  },
+  {
+   "name": "Овсієнко Євген",
+   "gender": "men",
+   "isUDL": true,
+   "date": "10.12.2026",
+   "tournament": "UDL GOLD GRAND FINAL",
+   "city": "Вижниця",
+   "avg": 74.02,
+   "ton80": 1,
+   "highOutCount": 0,
+   "highOut": 67,
+   "bestLeg": 14,
+   "rank": 1,
+   "match": 3,
+   "winMatch": 3,
+   "winLeg": 27,
+   "coPct": 29.82
+  },
+  {
+   "name": "Гакман Степан",
+   "gender": "men",
+   "isUDL": true,
+   "date": "10.12.2026",
+   "tournament": "UDL GOLD GRAND FINAL",
+   "city": "Вижниця",
+   "avg": 59.66,
+   "ton80": 1,
+   "highOutCount": 0,
+   "highOut": 74,
+   "bestLeg": 18,
+   "rank": 3,
+   "match": 2,
+   "winMatch": 1,
+   "winLeg": 14,
+   "coPct": 20.26
+  },
+  {
+   "name": "Гринів Олександр",
+   "gender": "men",
+   "isUDL": true,
+   "date": "10.12.2026",
+   "tournament": "UDL GOLD GRAND FINAL",
+   "city": "Вижниця",
+   "avg": 53.45,
+   "ton80": 0,
+   "highOutCount": 1,
+   "highOut": 102,
+   "bestLeg": 24,
+   "rank": 5,
+   "match": 1,
+   "winMatch": 0,
+   "winLeg": 4,
+   "coPct": 15.66
+  },
   {
    "name": "Плакса Андрій",
    "gender": "men",
@@ -118879,6 +119065,12 @@
  },
  "youtubeVideos": [
   {
+   "id": "YYQJcruVZd0",
+   "title": "Харченко – Гончаренко #shorts",
+   "published": "2026-12-10",
+   "thumbnail": "https://i2.ytimg.com/vi/YYQJcruVZd0/hqdefault.jpg"
+  },
+  {
    "id": "rFG1NysDkjI",
    "title": "Харченко – Гончаренко #shorts",
    "published": "2026-12-08",
@@ -118889,15 +119081,21 @@
    "title": "Поляков-Лагода – Цілуйко #shorts",
    "published": "2026-12-07",
    "thumbnail": "https://i4.ytimg.com/vi/cfPZEl1wDvg/hqdefault.jpg"
-  },
-  {
-   "id": "J1-zIHrNyPA",
-   "title": "Поляков-Лагода – Цілуйко #shorts",
-   "published": "2026-12-06",
-   "thumbnail": "https://i3.ytimg.com/vi/J1-zIHrNyPA/hqdefault.jpg"
   }
  ],
  "telegramNews": [
+  {
+   "text": "🏆 SILVER GRAND FINAL 2026: ФІНАЛ УКРАЇНСЬКОЇ ДАРТС ЛІГИ!\n📅 11 грудня, у м. Вижниця — фінальні турніри сезону 2026 УДЛ:\n🎯 Чоловіки — 24 найкращі гравці\n🎯 Жінки — 8 найкращих гравчинь\n💰 Призовий фонд — 88 000 грн (68 000 грн чоловіки / 20 000 грн жінки)\n📊 Турнірні сітки та результати:\n🔹 Чоловіки\n🔹 Жінки\n📺 Прямі трансляції на YouTube-каналі УДЛ \n⏰з 12.00, 11 грудня.",
+   "date": "2026-12-10",
+   "url": "https://t.me/fullbull/13181",
+   "photo": "https://cdn4.telesco.pe/file/LvtSxLlJnspt9IyhXDPn4zFcCiiDLqiqUwTm-GL_4c4RHdNB3IqK4RMrH-CDFQOl25YFlnePkG5sjVKYJ-bGkuoGGnW9JPVXsJXjEOojok-VpKjHoyD3FXPRj4y_nUYFnaHLifDsNulAdddcVFd05aTj640wE-jFuBAphkRYMekDFI8Yckqivs-arG3YJiEN7XX6w33yI0El3TGTc8J3a6qrD-0Gaz3PZdKjBiMIu_mSaaRzWwvLGFJrflnnJ5t9GdfrQnDA0w4FvnmzVREiKu69nS9Y8VqAGGXZrMN6Wd72RHKnlR1l_TyAZdybslegf0qFeFiKSBMJWlgf5l90NA.jpg"
+  },
+  {
+   "text": "🏆 ЄВГЕН ОВСІЄНКО — ПЕРЕМОЖЕЦЬ GRAND FINAL «ЗОЛОТИЙ ДРОТИК 2026»!\n10 грудня, у м.Вижниця відбувся фінальний турнір серії «Золотий дротик» Української Дартс Ліги, за підсумками якого володарем головного трофея став Євген Овсієнко, у фіналі він переміг Владислава Мелашенка з рахунком 10:6.\n🥇 Разом із чемпіонським титулом переможець отримує 💰 20 000 грн призових та суперприз від генерального партнера darts.in.ua на вибір: комплект гравця (мішень, захист та освітлення) або брендований спортивний кост",
+   "date": "2026-12-10",
+   "url": "https://t.me/fullbull/13178",
+   "photo": "https://cdn4.telesco.pe/file/iFtjS2X3BcDor-1Ho4KjjPvLvgDNQTNdP0x8XK9Sw18DXU0-IPdZZKrw7fCSUQRxIN_5o4ucENi5SJvBL9eDxPAAj5LKtGlaDklSNSqt8z1rvPl-8h0RjrLZ16-m9NFD_2mwQjU0kia5KnbEecXqXD8KcSvljMj0bi5i7UZeD8SS1A3xda4ElFla1U7Vm5BOcipB9nxSqY6aRlJDSPJY2rWwuV1skWyhFUv5qWc5A_EA_fbt2aQSoJWCGHfW-QC8Bpqf8JyDdG7a8n6Z8FzLO34mrEQYL_2A39JbjZSU4Y24n5OMtlXpyrlNTkCHN8AMUP1d2V3GCf63pzP5_z-mPA.jpg"
+  },
   {
    "text": "🏆10 грудня, Українська дартс ліга (УДЛ) проводить Гранд-Фінал для восьми найсильніших гравців своєї серії «Золотий дротик».\n💰 Призовий фонд Гранд-Фіналу - 50 000 грн. Переможець також отримає призи від свого генерального спонсора darts.in.ua.\n⏰Початок ігор 12.00 \n🔴 Пряма трансляція на офіційному YouTube-каналі Української Дартс Ліги:\n📺",
    "date": "2026-12-10",
@@ -118909,12 +119107,6 @@
    "date": "2026-12-06",
    "url": "https://t.me/fullbull/13163",
    "photo": null
-  },
-  {
-   "text": "🎖️Овсієнко Євген виборов титул переможця FullBull Kyiv Masters 2026! У фіналі він переграв Могилевського Руслана 6-2.\n🥇Овсієнко Є.\n🥈Могилевський Р.\n🥉Гончаров Е.\n🥉Аверін С.\n1️⃣8️⃣0️⃣x2️⃣ - Овсієнко Є., Могилевський Р.\nЧекаути 100+:\n1️⃣6️⃣0️⃣ - Могилевський Р.\n👀",
-   "date": "2026-12-05",
-   "url": "https://t.me/fullbull/13151",
-   "photo": "https://cdn4.telesco.pe/file/JELzYeoqs4IcarZCozS6nqH6qaVibQaGvar6bK9qpjsKBXXEpNbT2gvo_ZUUVrWC7vwP2xrywAK0fT0nBjQoijnBmC-If6PNmoqoyBaM9xynbzSrVbdGCBndfa_MAEA3aD14mhz1gZHjZ4paJGo88pkvtYessikKv4VKJdEeXgpf1V8wbx2VKGzs6KAreU0YyqbdDwVoaruZQlzpzimsVZKbx4R7VC7df2gNs3Wa_C2JtTDDp6PliJplKlhgpH9HI8-FtWuyhZl11JjP2yNSTaWHDWW8PhH57j-EkQ32Stk6XO2efdK6HnCbJKGMD1jhJwq9PDzBC-WqmqacctosEA.jpg"
   }
  ],
  "championsRecords": [
