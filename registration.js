@@ -216,6 +216,7 @@
     '.reg-links .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(max-width:640px){.reg-links .grid{grid-template-columns:1fr}}' +
     '.reg-lk{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--gold);border-radius:12px;background:rgba(252,194,2,.07);color:var(--cream);text-decoration:none;transition:.15s}' +
     '.reg-lk:hover,.reg-lk:active{background:rgba(252,194,2,.18)}.reg-lk .a{font-size:12.5px;color:var(--muted);display:block}.reg-lk b{font-size:15.5px;display:block;line-height:1.3}.reg-lk .go{flex:none;color:var(--gold);font-size:22px;font-weight:700}' +
+    '.reg-lk.main{background:var(--gold);color:#14183a;box-shadow:0 4px 16px rgba(252,194,2,.3)}.reg-lk.main:hover,.reg-lk.main:active{background:#ffd23d}.reg-lk.main .a{color:#3a3f66}.reg-lk.main .go{color:#14183a}' +
     '.reg-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}' +
     '.reg-tab{text-align:left;background:var(--royal-dark);border:1px solid var(--line);color:var(--cream);border-radius:12px;padding:11px 13px;cursor:pointer;font:14px Inter,sans-serif}' +
     '.reg-tab .t{font-weight:600}.reg-tab .m{color:var(--muted);font-size:12px;margin-top:3px}.reg-tab.on{border-color:var(--gold);background:rgba(252,194,2,.1)}' +
@@ -306,8 +307,8 @@
       '<div class="reg-head"><span class="reg-live' + (REG_CLOSED ? ' closed' : '') + '"><i></i>' + (REG_CLOSED ? 'Реєстрація завершена' : 'Реєстрація відкрита') + '</span><span class="reg-meta">Чемпіонат України і фінал Кубку України · 11–13 грудня 2026</span>' + (REG_CLOSED ? '' : '<a class="reg-guide" href="registration-guide.html" target="_blank" rel="noopener">📘 Як зареєструватись</a>') + '</div>' +
       buildBanner() +
       '<p class="section-sub">' + (REG_CLOSED ? 'Реєстрацію завершено. Нижче жеребкування: групи кожного турніру з регіоном і рейтингом гравців.' : 'Оберіть турнір, потім себе зі списку, вкажіть регіон, населений пункт і телефон. Список упорядковано за поточним рейтингом. Телефон бачить лише організатор.') + '</p>' +
-      '<div class="reg-links"><h3>Турніри в n01 (Nakka)</h3><div class="sub">Тисни на турнір, щоб відкрити його в n01 — таблиці, ігри й результати наживо.</div><div class="grid">' + NAKKA_LINKS.map(function (x) {
-        return '<a class="reg-lk" href="' + esc(x[2]) + '" target="_blank" rel="noopener"><span><b>' + esc(x[0]) + ' · ' + esc(x[1]) + '</b><span class="a">2026 · Вижниця</span></span><span class="go">↗</span></a>';
+      '<div class="reg-links"><h3>Турніри в n01 (Nakka)</h3><div class="sub">Тисни на турнір, щоб відкрити його в n01 — таблиці, ігри й результати наживо.</div><div class="grid">' + NAKKA_LINKS.map(function (x, i) {
+        return '<a class="reg-lk' + (i < 2 ? ' main' : '') + '" href="' + esc(x[2]) + '" target="_blank" rel="noopener"><span><b>' + esc(x[0]) + ' · ' + esc(x[1]) + '</b><span class="a">2026 · Вижниця</span></span><span class="go">↗</span></a>';
       }).join('') + '</div></div>' +
       '<div class="reg-tabs" id="reg-tabs"></div>' +
       '<div class="reg-card"><div><h3 id="reg-title"></h3><div class="reg-meta" id="reg-meta"></div></div>' +
