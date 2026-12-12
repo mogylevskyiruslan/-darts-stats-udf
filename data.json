@@ -1,19 +1,74 @@
 {
  "meta": {
-  "lastUpdated": "2026-12-11T21:53:28.170651+00:00",
-  "tournamentsCount": 284,
+  "lastUpdated": "2026-12-12T20:36:40.934339+00:00",
+  "tournamentsCount": 285,
   "parts": {
    "nakkaMatchStats": {
     "file": "data/nakka_matches.json",
-    "count": 13378
+    "count": 13828
    },
    "nakkaH2HStats": {
     "file": "data/nakka_h2h.json",
-    "count": 6689
+    "count": 6914
    }
   }
  },
  "tournaments": [
+  {
+   "total": 91,
+   "men": 60,
+   "menAvg": 51.14,
+   "women": 31,
+   "womenAvg": 39.63,
+   "name": "ЧУ 2026",
+   "org": "ВФД",
+   "format": "501DO",
+   "date": "12.12.2026",
+   "city": "Вижниця",
+   "isUDL": false,
+   "chuCategory": "ЧУ 501DO",
+   "links": {
+    "men": null,
+    "menAvg": {
+     "url": "https://n01darts.com/n01/league/season.php?id=t_Hk3N_4319",
+     "type": "nakka"
+    },
+    "women": null,
+    "womenAvg": {
+     "url": "https://n01darts.com/n01/league/season.php?id=t_SgZ8_4633",
+     "type": "nakka"
+    },
+    "tournament": null
+   },
+   "medals": {
+    "gold": "Овсієнко Євген",
+    "silver": "Омельченко Владислав",
+    "bronze": [
+     "Могилевський Руслан"
+    ]
+   },
+   "medalsWomen": {
+    "gold": "Харченко Тетяна",
+    "silver": "Молдован Вероніка",
+    "bronze": [
+     "Ільясова Альбіна"
+    ]
+   },
+   "nakkaMedals": {
+    "gold": "Овсієнко Євген",
+    "silver": "Омельченко Владислав",
+    "bronze": [
+     "Могилевський Руслан"
+    ]
+   },
+   "nakkaMedalsWomen": {
+    "gold": "Харченко Тетяна",
+    "silver": "Молдован Вероніка",
+    "bronze": [
+     "Ільясова Альбіна"
+    ]
+   }
+  },
   {
    "total": 32,
    "men": 24,
@@ -314,8 +369,20 @@
     },
     "tournament": null
    },
-   "medals": null,
-   "medalsWomen": null,
+   "medals": {
+    "gold": "Овсієнко Євген",
+    "silver": "Омельченко Владислав",
+    "bronze": [
+     "Могилевський Руслан"
+    ]
+   },
+   "medalsWomen": {
+    "gold": "Харченко Тетяна",
+    "silver": "Молдован Вероніка",
+    "bronze": [
+     "Ільясова Альбіна"
+    ]
+   },
    "nakkaMedals": {
     "gold": "Овсієнко Євген",
     "silver": "Гончаров Едуард",
@@ -412,8 +479,20 @@
     },
     "tournament": null
    },
-   "medals": null,
-   "medalsWomen": null,
+   "medals": {
+    "gold": "Овсієнко Євген",
+    "silver": "Омельченко Владислав",
+    "bronze": [
+     "Могилевський Руслан"
+    ]
+   },
+   "medalsWomen": {
+    "gold": "Харченко Тетяна",
+    "silver": "Молдован Вероніка",
+    "bronze": [
+     "Ільясова Альбіна"
+    ]
+   },
    "nakkaMedals": {
     "gold": "Сташевський Валентин / Фатех Дін",
     "silver": "Овсієнко Євген / Абчугський Олександр",
@@ -673,8 +752,20 @@
     },
     "tournament": null
    },
-   "medals": null,
-   "medalsWomen": null,
+   "medals": {
+    "gold": "Овсієнко Євген",
+    "silver": "Омельченко Владислав",
+    "bronze": [
+     "Могилевський Руслан"
+    ]
+   },
+   "medalsWomen": {
+    "gold": "Харченко Тетяна",
+    "silver": "Молдован Вероніка",
+    "bronze": [
+     "Ільясова Альбіна"
+    ]
+   },
    "nakkaMedals": {
     "gold": "Ванда Євген",
     "silver": "Цілуйко Владислав",
@@ -1387,8 +1478,20 @@
      "type": "nakka"
     }
    },
-   "medals": null,
-   "medalsWomen": null,
+   "medals": {
+    "gold": "Овсієнко Євген",
+    "silver": "Омельченко Владислав",
+    "bronze": [
+     "Могилевський Руслан"
+    ]
+   },
+   "medalsWomen": {
+    "gold": "Харченко Тетяна",
+    "silver": "Молдован Вероніка",
+    "bronze": [
+     "Ільясова Альбіна"
+    ]
+   },
    "nakkaMedals": {
     "gold": "Могилевський Руслан/Лановенко Ксенія",
     "silver": "Абчугський Олександр/Ледєньова Наталія",
@@ -13565,10 +13668,10 @@
   {
    "name": "Омельченко Владислав",
    "gold": 21,
-   "silver": 18,
+   "silver": 19,
    "bronze": 11,
    "champUA": 3,
-   "total": 50,
+   "total": 51,
    "rank": 1
   },
   {
@@ -13653,22 +13756,31 @@
    "rank": 10
   },
   {
+   "name": "Овсієнко Євген",
+   "gold": 3,
+   "silver": 0,
+   "bronze": 0,
+   "champUA": 1,
+   "total": 3,
+   "rank": 11
+  },
+  {
    "name": "Мелашенко Владислав",
    "gold": 2,
    "silver": 5,
    "bronze": 7,
    "champUA": 1,
    "total": 14,
-   "rank": 11
+   "rank": 12
   },
   {
    "name": "Могилевський Руслан",
    "gold": 2,
    "silver": 3,
-   "bronze": 4,
+   "bronze": 5,
    "champUA": 1,
-   "total": 9,
-   "rank": 12
+   "total": 10,
+   "rank": 13
   },
   {
    "name": "Васюра Андрій",
@@ -13677,7 +13789,7 @@
    "bronze": 4,
    "champUA": 0,
    "total": 8,
-   "rank": 13
+   "rank": 14
   },
   {
    "name": "Григоренко Денис",
@@ -13686,7 +13798,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 5,
-   "rank": 14
+   "rank": 15
   },
   {
    "name": "Ковальов Дмитро",
@@ -13695,7 +13807,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 4,
-   "rank": 15
+   "rank": 16
   },
   {
    "name": "Береш Карол",
@@ -13704,7 +13816,7 @@
    "bronze": 0,
    "champUA": 0,
    "total": 3,
-   "rank": 16
+   "rank": 17
   },
   {
    "name": "Фатех Дін",
@@ -13713,19 +13825,10 @@
    "bronze": 1,
    "champUA": 0,
    "total": 3,
-   "rank": 17
-  },
-  {
-   "name": "Вацлавскі Лукаш",
-   "gold": 2,
-   "silver": 0,
-   "bronze": 0,
-   "champUA": 0,
-   "total": 2,
    "rank": 18
   },
   {
-   "name": "Овсієнко Євген",
+   "name": "Вацлавскі Лукаш",
    "gold": 2,
    "silver": 0,
    "bronze": 0,
@@ -14457,11 +14560,11 @@
   },
   {
    "name": "Харченко Тетяна",
-   "gold": 17,
+   "gold": 18,
    "silver": 2,
    "bronze": 7,
-   "champUA": 1,
-   "total": 26,
+   "champUA": 2,
+   "total": 27,
    "rank": 2
   },
   {
@@ -14639,9 +14742,9 @@
    "name": "Ільясова Альбіна",
    "gold": 1,
    "silver": 0,
-   "bronze": 1,
+   "bronze": 2,
    "champUA": 0,
-   "total": 2,
+   "total": 3,
    "rank": 22
   },
   {
@@ -14798,7 +14901,7 @@
    "rank": 39
   },
   {
-   "name": "Молнар Неллі",
+   "name": "Молдован Вероніка",
    "gold": 0,
    "silver": 1,
    "bronze": 0,
@@ -14807,13 +14910,22 @@
    "rank": 40
   },
   {
+   "name": "Молнар Неллі",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "champUA": 0,
+   "total": 1,
+   "rank": 41
+  },
+  {
    "name": "Соловьова Юлія",
    "gold": 0,
    "silver": 0,
    "bronze": 3,
    "champUA": 0,
    "total": 3,
-   "rank": 41
+   "rank": 42
   },
   {
    "name": "Богданова Діна",
@@ -14822,7 +14934,7 @@
    "bronze": 2,
    "champUA": 0,
    "total": 2,
-   "rank": 42
+   "rank": 43
   },
   {
    "name": "Борисова Марина",
@@ -14831,7 +14943,7 @@
    "bronze": 2,
    "champUA": 0,
    "total": 2,
-   "rank": 43
+   "rank": 44
   },
   {
    "name": "Гордієнко Христина",
@@ -14840,7 +14952,7 @@
    "bronze": 2,
    "champUA": 0,
    "total": 2,
-   "rank": 44
+   "rank": 45
   },
   {
    "name": "Солтис Ганна",
@@ -14849,7 +14961,7 @@
    "bronze": 2,
    "champUA": 0,
    "total": 2,
-   "rank": 45
+   "rank": 46
   },
   {
    "name": "Ткачук Вікторія",
@@ -14858,7 +14970,7 @@
    "bronze": 2,
    "champUA": 0,
    "total": 2,
-   "rank": 46
+   "rank": 47
   },
   {
    "name": "Ігнатюк Наталія",
@@ -14867,7 +14979,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 47
+   "rank": 48
   },
   {
    "name": "Бородуліна Ганна",
@@ -14876,7 +14988,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 48
+   "rank": 49
   },
   {
    "name": "Букетова Ірина",
@@ -14885,7 +14997,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 49
+   "rank": 50
   },
   {
    "name": "Білецька Олена",
@@ -14894,7 +15006,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 50
+   "rank": 51
   },
   {
    "name": "Карнаух Валентина",
@@ -14903,7 +15015,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 51
+   "rank": 52
   },
   {
    "name": "Лях Світлана",
@@ -14912,7 +15024,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 52
+   "rank": 53
   },
   {
    "name": "Молдован Емілія",
@@ -14921,7 +15033,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 53
+   "rank": 54
   },
   {
    "name": "Некрістова Наталія",
@@ -14930,7 +15042,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 54
+   "rank": 55
   },
   {
    "name": "Паламар Оксана",
@@ -14939,7 +15051,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 55
+   "rank": 56
   },
   {
    "name": "Полтавець Світлана",
@@ -14948,7 +15060,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 56
+   "rank": 57
   },
   {
    "name": "Сидельникова Ганна",
@@ -14957,7 +15069,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 57
+   "rank": 58
   },
   {
    "name": "Стребиж Тетяна",
@@ -14966,7 +15078,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 58
+   "rank": 59
   },
   {
    "name": "Федоришина Алла",
@@ -14975,7 +15087,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 59
+   "rank": 60
   },
   {
    "name": "Федотова Ірина",
@@ -14984,7 +15096,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 60
+   "rank": 61
   },
   {
    "name": "Шамаєва Олена",
@@ -14993,7 +15105,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 61
+   "rank": 62
   },
   {
    "name": "Шкода Тетяна",
@@ -15002,7 +15114,7 @@
    "bronze": 1,
    "champUA": 0,
    "total": 1,
-   "rank": 62
+   "rank": 63
   }
  ],
  "ratings": {
@@ -47905,6 +48017,1644 @@
   }
  },
  "nakkaPlayerStats": [
+  {
+   "name": "Братченко Вадим",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 48.8,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 72,
+   "bestLeg": 24,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 3,
+   "winLeg": 12,
+   "coPct": 17.13
+  },
+  {
+   "name": "Мокан Павло",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 42.95,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 51,
+   "bestLeg": 29,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 5,
+   "coPct": 13.41
+  },
+  {
+   "name": "Могилевський Руслан",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 65.32,
+   "ton80": 3,
+   "highOutCount": 0,
+   "highOut": 80,
+   "bestLeg": 15,
+   "rank": 3,
+   "match": 9,
+   "winMatch": 8,
+   "winLeg": 29,
+   "coPct": 25.18
+  },
+  {
+   "name": "Костащук Ілля",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 42.63,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 7,
+   "bestLeg": 33,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 1,
+   "coPct": 3.14
+  },
+  {
+   "name": "Льохарт Олег",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 51.03,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 40,
+   "bestLeg": 22,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 2,
+   "winLeg": 8,
+   "coPct": 9.01
+  },
+  {
+   "name": "Акользін Дмитро",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 48.24,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 74,
+   "bestLeg": 16,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 2,
+   "winLeg": 6,
+   "coPct": 10.77
+  },
+  {
+   "name": "Галичанський Тімур",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 44.61,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 62,
+   "bestLeg": 21,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 2,
+   "winLeg": 7,
+   "coPct": 13.57
+  },
+  {
+   "name": "Абчугський Олександр",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 55.99,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 97,
+   "bestLeg": 18,
+   "rank": 5,
+   "match": 7,
+   "winMatch": 5,
+   "winLeg": 21,
+   "coPct": 14.07
+  },
+  {
+   "name": "Кумовицький Павло",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 41.97,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 0,
+   "bestLeg": 0,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 0,
+   "coPct": 0.0
+  },
+  {
+   "name": "Воронюк Михайло",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 60.12,
+   "ton80": 2,
+   "highOutCount": 0,
+   "highOut": 80,
+   "bestLeg": 15,
+   "rank": 9,
+   "match": 6,
+   "winMatch": 4,
+   "winLeg": 15,
+   "coPct": 16.0
+  },
+  {
+   "name": "Павленко Сергій",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 52.92,
+   "ton80": 0,
+   "highOutCount": 1,
+   "highOut": 170,
+   "bestLeg": 18,
+   "rank": 9,
+   "match": 6,
+   "winMatch": 4,
+   "winLeg": 14,
+   "coPct": 16.59
+  },
+  {
+   "name": "Гоменюк Дмитро",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 34.51,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 35,
+   "bestLeg": 39,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 1,
+   "coPct": 4.62
+  },
+  {
+   "name": "Білоус Артем",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 43.29,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 36,
+   "bestLeg": 22,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 3,
+   "coPct": 7.76
+  },
+  {
+   "name": "Овсієнко Євген",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 70.58,
+   "ton80": 6,
+   "highOutCount": 1,
+   "highOut": 130,
+   "bestLeg": 15,
+   "rank": 1,
+   "match": 9,
+   "winMatch": 9,
+   "winLeg": 33,
+   "coPct": 29.85
+  },
+  {
+   "name": "Цілуйко Владислав",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 55.74,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 75,
+   "bestLeg": 19,
+   "rank": 9,
+   "match": 6,
+   "winMatch": 3,
+   "winLeg": 11,
+   "coPct": 25.97
+  },
+  {
+   "name": "Максимюк Максим",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 50.73,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 50,
+   "bestLeg": 23,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 5,
+   "coPct": 12.95
+  },
+  {
+   "name": "Микитин Ярослав",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 53.13,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 48,
+   "bestLeg": 23,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 3,
+   "winLeg": 11,
+   "coPct": 27.82
+  },
+  {
+   "name": "Омельченко Владислав",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 71.3,
+   "ton80": 4,
+   "highOutCount": 1,
+   "highOut": 100,
+   "bestLeg": 14,
+   "rank": 2,
+   "match": 9,
+   "winMatch": 8,
+   "winLeg": 29,
+   "coPct": 26.75
+  },
+  {
+   "name": "Кобець Тарас",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 43.93,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 20,
+   "bestLeg": 28,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 5,
+   "coPct": 10.12
+  },
+  {
+   "name": "Почкай Андрій",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 49.36,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 76,
+   "bestLeg": 21,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 6,
+   "coPct": 7.48
+  },
+  {
+   "name": "Аверін Сергій",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 61.42,
+   "ton80": 1,
+   "highOutCount": 0,
+   "highOut": 82,
+   "bestLeg": 17,
+   "rank": 9,
+   "match": 6,
+   "winMatch": 4,
+   "winLeg": 16,
+   "coPct": 19.28
+  },
+  {
+   "name": "Гоменюк Максим",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 38.53,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 32,
+   "bestLeg": 40,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 1,
+   "coPct": 4.83
+  },
+  {
+   "name": "Томюк Матвій",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 36.99,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 36,
+   "bestLeg": 35,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 3,
+   "coPct": 4.28
+  },
+  {
+   "name": "Гакман Степан",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 66.44,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 81,
+   "bestLeg": 15,
+   "rank": 9,
+   "match": 6,
+   "winMatch": 5,
+   "winLeg": 17,
+   "coPct": 24.83
+  },
+  {
+   "name": "Чепак Василь",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 44.79,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 67,
+   "bestLeg": 24,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 2,
+   "winLeg": 8,
+   "coPct": 12.27
+  },
+  {
+   "name": "Івасюк Тимофій",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 48.07,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 81,
+   "bestLeg": 24,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 7,
+   "coPct": 10.34
+  },
+  {
+   "name": "Лагутін Андрій",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 50.01,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 72,
+   "bestLeg": 19,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 2,
+   "winLeg": 9,
+   "coPct": 18.66
+  },
+  {
+   "name": "Арійчук Олександр",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 41.79,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 0,
+   "bestLeg": 0,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 0,
+   "coPct": 0.0
+  },
+  {
+   "name": "Гончаров Едуард",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 62.09,
+   "ton80": 0,
+   "highOutCount": 1,
+   "highOut": 127,
+   "bestLeg": 17,
+   "rank": 9,
+   "match": 6,
+   "winMatch": 5,
+   "winLeg": 19,
+   "coPct": 21.63
+  },
+  {
+   "name": "Кіфор Ярослав",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 57.18,
+   "ton80": 0,
+   "highOutCount": 1,
+   "highOut": 100,
+   "bestLeg": 20,
+   "rank": 5,
+   "match": 7,
+   "winMatch": 5,
+   "winLeg": 17,
+   "coPct": 16.76
+  },
+  {
+   "name": "Мокан Микола",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 43.45,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 30,
+   "bestLeg": 31,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 3,
+   "coPct": 4.95
+  },
+  {
+   "name": "Сташевський Валентин",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 62.49,
+   "ton80": 1,
+   "highOutCount": 0,
+   "highOut": 79,
+   "bestLeg": 19,
+   "rank": 5,
+   "match": 7,
+   "winMatch": 5,
+   "winLeg": 20,
+   "coPct": 19.76
+  },
+  {
+   "name": "Агневщиков Юрій",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 45.94,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 48,
+   "bestLeg": 19,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 6,
+   "coPct": 10.46
+  },
+  {
+   "name": "Шикирюк Євген",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 45.88,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 48,
+   "bestLeg": 26,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 2,
+   "winLeg": 6,
+   "coPct": 12.57
+  },
+  {
+   "name": "Яненко Сергій",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 64.94,
+   "ton80": 2,
+   "highOutCount": 3,
+   "highOut": 124,
+   "bestLeg": 15,
+   "rank": 4,
+   "match": 9,
+   "winMatch": 7,
+   "winLeg": 27,
+   "coPct": 23.2
+  },
+  {
+   "name": "Лабик Ілля",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 46.29,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 54,
+   "bestLeg": 22,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 3,
+   "winLeg": 11,
+   "coPct": 13.95
+  },
+  {
+   "name": "Онуфраш Іван",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 41.22,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 67,
+   "bestLeg": 26,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 4,
+   "coPct": 9.35
+  },
+  {
+   "name": "Логоша Євген",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 44.95,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 40,
+   "bestLeg": 22,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 2,
+   "winLeg": 8,
+   "coPct": 7.86
+  },
+  {
+   "name": "Гринів Олександр",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 53.51,
+   "ton80": 1,
+   "highOutCount": 0,
+   "highOut": 56,
+   "bestLeg": 22,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 3,
+   "winLeg": 11,
+   "coPct": 19.32
+  },
+  {
+   "name": "Цебратенко Андрій",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 44.66,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 40,
+   "bestLeg": 24,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 7,
+   "coPct": 7.71
+  },
+  {
+   "name": "Мелашенко Владислав",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 54.25,
+   "ton80": 0,
+   "highOutCount": 1,
+   "highOut": 100,
+   "bestLeg": 20,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 4,
+   "winLeg": 15,
+   "coPct": 15.4
+  },
+  {
+   "name": "Найдиш Іван",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 41.94,
+   "ton80": 0,
+   "highOutCount": 1,
+   "highOut": 132,
+   "bestLeg": 31,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 4,
+   "coPct": 6.79
+  },
+  {
+   "name": "Стецишин Віталій",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 47.76,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 71,
+   "bestLeg": 24,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 2,
+   "winLeg": 9,
+   "coPct": 19.32
+  },
+  {
+   "name": "Григоренко Віктор",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 58.04,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 57,
+   "bestLeg": 16,
+   "rank": 9,
+   "match": 6,
+   "winMatch": 4,
+   "winLeg": 14,
+   "coPct": 16.71
+  },
+  {
+   "name": "Фісяк Павло",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 34.99,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 40,
+   "bestLeg": 33,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 3,
+   "coPct": 6.46
+  },
+  {
+   "name": "Побігушко Вадим",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 49.2,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 70,
+   "bestLeg": 19,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 3,
+   "winLeg": 10,
+   "coPct": 13.25
+  },
+  {
+   "name": "Гоян Дмитро",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 53.28,
+   "ton80": 0,
+   "highOutCount": 1,
+   "highOut": 101,
+   "bestLeg": 15,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 3,
+   "winLeg": 11,
+   "coPct": 15.15
+  },
+  {
+   "name": "Пивошенко Максим",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 47.5,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 67,
+   "bestLeg": 20,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 4,
+   "coPct": 13.77
+  },
+  {
+   "name": "Макарець Денис",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 35.5,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 0,
+   "bestLeg": 0,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 0,
+   "coPct": 0.0
+  },
+  {
+   "name": "Залевський Володимир",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 57.24,
+   "ton80": 1,
+   "highOutCount": 0,
+   "highOut": 58,
+   "bestLeg": 16,
+   "rank": 5,
+   "match": 7,
+   "winMatch": 5,
+   "winLeg": 20,
+   "coPct": 16.04
+  },
+  {
+   "name": "Козловський Богдан",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 50.46,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 60,
+   "bestLeg": 21,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 3,
+   "winLeg": 11,
+   "coPct": 16.74
+  },
+  {
+   "name": "Боштога Артур",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 31.8,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 12,
+   "bestLeg": 48,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 2,
+   "coPct": 2.64
+  },
+  {
+   "name": "Кременецький Іван",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 34.52,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 28,
+   "bestLeg": 30,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 2,
+   "winLeg": 6,
+   "coPct": 7.35
+  },
+  {
+   "name": "Чепурний Едуард",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 54.47,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 74,
+   "bestLeg": 19,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 4,
+   "winLeg": 14,
+   "coPct": 18.25
+  },
+  {
+   "name": "Ковальов Андрій",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 36.96,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 16,
+   "bestLeg": 29,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 4,
+   "coPct": 6.02
+  },
+  {
+   "name": "Мельник Артем",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 40.07,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 47,
+   "bestLeg": 28,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 4,
+   "coPct": 11.8
+  },
+  {
+   "name": "Ванда Євген",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 59.01,
+   "ton80": 1,
+   "highOutCount": 0,
+   "highOut": 64,
+   "bestLeg": 20,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 4,
+   "winLeg": 13,
+   "coPct": 18.03
+  },
+  {
+   "name": "Бабанін Дмитро",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 62.24,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 74,
+   "bestLeg": 19,
+   "rank": 17,
+   "match": 5,
+   "winMatch": 2,
+   "winLeg": 12,
+   "coPct": 30.31
+  },
+  {
+   "name": "Головень Юрій",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 54.68,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 82,
+   "bestLeg": 21,
+   "rank": 9,
+   "match": 6,
+   "winMatch": 4,
+   "winLeg": 15,
+   "coPct": 16.11
+  },
+  {
+   "name": "Арійчук Святослав",
+   "gender": "men",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 45.89,
+   "ton80": 0,
+   "highOutCount": 1,
+   "highOut": 107,
+   "bestLeg": 27,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 5,
+   "coPct": 13.66
+  },
+  {
+   "name": "Гайсан Ангеліна",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 32.15,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 0,
+   "bestLeg": 0,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 0,
+   "coPct": 0.0
+  },
+  {
+   "name": "Карнаух Валентина",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 43.09,
+   "ton80": 1,
+   "highOutCount": 1,
+   "highOut": 102,
+   "bestLeg": 20,
+   "rank": 9,
+   "match": 5,
+   "winMatch": 3,
+   "winLeg": 12,
+   "coPct": 13.33
+  },
+  {
+   "name": "Ганечко Арина",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 33.29,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 29,
+   "bestLeg": 33,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 3,
+   "coPct": 5.25
+  },
+  {
+   "name": "Харченко Тетяна",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 50.67,
+   "ton80": 2,
+   "highOutCount": 0,
+   "highOut": 80,
+   "bestLeg": 20,
+   "rank": 1,
+   "match": 8,
+   "winMatch": 8,
+   "winLeg": 29,
+   "coPct": 14.14
+  },
+  {
+   "name": "Молдован Емілія",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 37.73,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 58,
+   "bestLeg": 31,
+   "rank": 5,
+   "match": 6,
+   "winMatch": 3,
+   "winLeg": 13,
+   "coPct": 11.97
+  },
+  {
+   "name": "Ігнатюк Наталія",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 45.48,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 70,
+   "bestLeg": 21,
+   "rank": 9,
+   "match": 5,
+   "winMatch": 2,
+   "winLeg": 10,
+   "coPct": 17.22
+  },
+  {
+   "name": "Костащук Анастасія",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 32.43,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 20,
+   "bestLeg": 40,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 1,
+   "coPct": 3.65
+  },
+  {
+   "name": "Гончаренко Інна",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 46.42,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 70,
+   "bestLeg": 24,
+   "rank": 5,
+   "match": 6,
+   "winMatch": 5,
+   "winLeg": 17,
+   "coPct": 13.32
+  },
+  {
+   "name": "Костів Оксана",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 45.25,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 67,
+   "bestLeg": 24,
+   "rank": 5,
+   "match": 6,
+   "winMatch": 4,
+   "winLeg": 16,
+   "coPct": 14.92
+  },
+  {
+   "name": "Ганечко Марина",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 38.54,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 61,
+   "bestLeg": 32,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 5,
+   "coPct": 13.63
+  },
+  {
+   "name": "Костів Валерія",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 40.71,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 58,
+   "bestLeg": 26,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 2,
+   "winLeg": 6,
+   "coPct": 12.32
+  },
+  {
+   "name": "Молдован Вероніка",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 49.75,
+   "ton80": 1,
+   "highOutCount": 0,
+   "highOut": 63,
+   "bestLeg": 20,
+   "rank": 2,
+   "match": 8,
+   "winMatch": 7,
+   "winLeg": 26,
+   "coPct": 16.84
+  },
+  {
+   "name": "Касапчук Анастасія",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 36.27,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 30,
+   "bestLeg": 33,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 4,
+   "coPct": 7.18
+  },
+  {
+   "name": "Терещенко Любов",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 42.7,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 70,
+   "bestLeg": 27,
+   "rank": 9,
+   "match": 5,
+   "winMatch": 3,
+   "winLeg": 13,
+   "coPct": 13.36
+  },
+  {
+   "name": "Ларіна Тетяна",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 35.38,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 43,
+   "bestLeg": 35,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 2,
+   "coPct": 3.74
+  },
+  {
+   "name": "Лановенко Ксенія",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 39.48,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 40,
+   "bestLeg": 30,
+   "rank": 9,
+   "match": 5,
+   "winMatch": 3,
+   "winLeg": 13,
+   "coPct": 10.5
+  },
+  {
+   "name": "Мегера Олександра",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 31.56,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 24,
+   "bestLeg": 40,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 2,
+   "winLeg": 7,
+   "coPct": 7.27
+  },
+  {
+   "name": "Гунда Марія",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 33.0,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 30,
+   "bestLeg": 40,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 1,
+   "coPct": 1.05
+  },
+  {
+   "name": "Шклярук Наталія",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 39.24,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 44,
+   "bestLeg": 29,
+   "rank": 9,
+   "match": 5,
+   "winMatch": 4,
+   "winLeg": 14,
+   "coPct": 11.53
+  },
+  {
+   "name": "Полтавець Світлана",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 35.92,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 64,
+   "bestLeg": 27,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 8,
+   "coPct": 7.16
+  },
+  {
+   "name": "Коваль Анастасія",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 31.74,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 20,
+   "bestLeg": 31,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 4,
+   "coPct": 3.89
+  },
+  {
+   "name": "Зайцева Інна",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 37.57,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 62,
+   "bestLeg": 30,
+   "rank": 9,
+   "match": 5,
+   "winMatch": 2,
+   "winLeg": 10,
+   "coPct": 6.34
+  },
+  {
+   "name": "Гайсан Марʼяна",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 34.57,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 99,
+   "bestLeg": 28,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 1,
+   "winLeg": 5,
+   "coPct": 3.97
+  },
+  {
+   "name": "Чабанова Анна",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 36.49,
+   "ton80": 1,
+   "highOutCount": 0,
+   "highOut": 71,
+   "bestLeg": 27,
+   "rank": 9,
+   "match": 5,
+   "winMatch": 3,
+   "winLeg": 10,
+   "coPct": 5.89
+  },
+  {
+   "name": "Білоус Жанна",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 42.68,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 73,
+   "bestLeg": 26,
+   "rank": 5,
+   "match": 6,
+   "winMatch": 4,
+   "winLeg": 15,
+   "coPct": 10.55
+  },
+  {
+   "name": "Пивошенко Олена",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 45.95,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 78,
+   "bestLeg": 21,
+   "rank": 4,
+   "match": 9,
+   "winMatch": 7,
+   "winLeg": 28,
+   "coPct": 15.43
+  },
+  {
+   "name": "Павлюк Анастасія",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 32.84,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 53,
+   "bestLeg": 31,
+   "rank": 0,
+   "match": 5,
+   "winMatch": 2,
+   "winLeg": 6,
+   "coPct": 9.12
+  },
+  {
+   "name": "Ільясова Альбіна",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 49.01,
+   "ton80": 0,
+   "highOutCount": 1,
+   "highOut": 113,
+   "bestLeg": 20,
+   "rank": 3,
+   "match": 9,
+   "winMatch": 7,
+   "winLeg": 26,
+   "coPct": 15.35
+  },
+  {
+   "name": "Гончарь Вероніка",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 28.21,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 4,
+   "bestLeg": 73,
+   "rank": 0,
+   "match": 5,
+   "winMatch": 1,
+   "winLeg": 3,
+   "coPct": 3.06
+  },
+  {
+   "name": "Гаврилиця Вікторія",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 29.43,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 35,
+   "bestLeg": 41,
+   "rank": 0,
+   "match": 5,
+   "winMatch": 0,
+   "winLeg": 4,
+   "coPct": 2.55
+  },
+  {
+   "name": "Бреус Неля",
+   "gender": "women",
+   "isUDL": false,
+   "date": "12.12.2026",
+   "tournament": "ЧУ 2026",
+   "city": "Вижниця",
+   "avg": 38.85,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 66,
+   "bestLeg": 33,
+   "rank": 9,
+   "match": 6,
+   "winMatch": 3,
+   "winLeg": 9,
+   "coPct": 8.24
+  },
   {
    "name": "Воронюк Михайло",
    "gender": "men",
@@ -117463,12 +119213,12 @@
  "currentRatingMen": {
   "columns": [
    "Фінал КУ",
-   "ЧУ",
    "І етап КУ",
    "ІІ етап КУ",
    "ІІІ етап КУ",
    "IV етап КУ",
-   "V етап КУ"
+   "V етап КУ",
+   "ЧУ"
   ],
   "rows": [
    {
@@ -117476,252 +119226,252 @@
     "name": "Могилевський Руслан",
     "scores": [
      100.0,
-     150.0,
      91.0,
      92.0,
      82.0,
      34.5,
-     91.0
+     91.0,
+     126.0
     ],
-    "total": 640.5
+    "total": 616.5
    },
    {
     "rank": "2",
+    "name": "Овсієнко Євген",
+    "scores": [
+     63.5,
+     59.0,
+     63.5,
+     null,
+     100.0,
+     100.0,
+     150.0
+    ],
+    "total": 536.0
+   },
+   {
+    "rank": "3",
+    "name": "Омельченко Владислав",
+    "scores": [
+     null,
+     100.0,
+     100.0,
+     100.0,
+     59.0,
+     null,
+     138.0
+    ],
+    "total": 497.0
+   },
+   {
+    "rank": "4",
     "name": "Абчугський Олександр",
     "scores": [
      78.0,
-     138.0,
      34.5,
      78.0,
      5.5,
      74.0,
-     59.0
-    ],
-    "total": 467.0
-   },
-   {
-    "rank": "3",
-    "name": "Овсієнко Євген",
-    "scores": [
-     63.5,
-     38.3,
      59.0,
-     63.5,
-     null,
-     100.0,
-     100.0
+     95.25
     ],
-    "total": 424.3
-   },
-   {
-    "rank": "4",
-    "name": "Омельченко Владислав",
-    "scores": [
-     null,
-     64.9,
-     100.0,
-     100.0,
-     100.0,
-     59.0,
-     null
-    ],
-    "total": 423.9
+    "total": 424.25
    },
    {
     "rank": "5",
-    "name": "Гакман Степан",
-    "scores": [
-     43.25,
-     117.0,
-     17.0,
-     null,
-     59.0,
-     59.0,
-     82.0
-    ],
-    "total": 377.25
-   },
-   {
-    "rank": "6",
     "name": "Гончаров Едуард",
     "scores": [
      63.5,
-     64.9,
      74.0,
      43.25,
      null,
      59.0,
-     59.0
+     59.0,
+     64.9
     ],
     "total": 363.65
    },
    {
-    "rank": "7",
-    "name": "Агневщиков Юрій",
-    "scores": [
-     25.6,
-     95.25,
-     34.5,
-     25.6,
-     17.0,
-     1.0,
-     74.0
-    ],
-    "total": 272.95
-   },
-   {
-    "rank": "8",
-    "name": "Гринів Олександр",
-    "scores": [
-     63.5,
-     126.0,
-     82.0,
-     null,
-     null,
-     null,
-     null
-    ],
-    "total": 271.5
-   },
-   {
-    "rank": "9",
-    "name": "Мелашенко Владислав",
-    "scores": [
-     92.0,
-     95.25,
-     null,
-     null,
-     null,
-     82.0,
-     null
-    ],
-    "total": 269.25
-   },
-   {
-    "rank": "10",
-    "name": "Залевський Володимир",
-    "scores": [
-     63.5,
-     95.25,
-     34.5,
-     null,
-     74.0,
-     null,
-     null
-    ],
-    "total": 267.25
-   },
-   {
-    "rank": "11",
-    "name": "Чепурний Едуард",
-    "scores": [
-     25.6,
-     64.9,
-     34.5,
-     63.5,
-     null,
-     34.5,
-     34.5
-    ],
-    "total": 257.5
-   },
-   {
-    "rank": "12",
-    "name": "Бабанін Дмитро",
+    "rank": "6",
+    "name": "Гакман Степан",
     "scores": [
      43.25,
-     64.9,
-     1.0,
-     43.25,
-     34.5,
-     34.5,
-     34.5
-    ],
-    "total": 255.9
-   },
-   {
-    "rank": "13",
-    "name": "Акользін Дмитро",
-    "scores": [
-     25.6,
-     64.9,
      17.0,
-     43.25,
-     17.0,
-     34.5,
-     17.0
-    ],
-    "total": 219.25
-   },
-   {
-    "rank": "14",
-    "name": "Аверін Сергій",
-    "scores": [
-     null,
      null,
      59.0,
-     25.6,
-     34.5,
-     34.5,
-     34.5
+     59.0,
+     82.0,
+     64.9
     ],
-    "total": 188.1
+    "total": 325.15
    },
    {
-    "rank": "15",
-    "name": "Козловський Богдан",
-    "scores": [
-     84.0,
-     95.25,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "total": 179.25
-   },
-   {
-    "rank": "16",
+    "rank": "7",
     "name": "Сташевський Валентин",
     "scores": [
-     null,
      null,
      null,
      84.0,
      null,
      91.0,
-     null
+     null,
+     95.25
     ],
-    "total": 175.0
+    "total": 270.25
+   },
+   {
+    "rank": "8",
+    "name": "Залевський Володимир",
+    "scores": [
+     63.5,
+     34.5,
+     null,
+     74.0,
+     null,
+     null,
+     95.25
+    ],
+    "total": 267.25
+   },
+   {
+    "rank": "9",
+    "name": "Аверін Сергій",
+    "scores": [
+     null,
+     59.0,
+     25.6,
+     34.5,
+     34.5,
+     34.5,
+     64.9
+    ],
+    "total": 253.0
+   },
+   {
+    "rank": "10",
+    "name": "Чепурний Едуард",
+    "scores": [
+     25.6,
+     34.5,
+     63.5,
+     null,
+     34.5,
+     34.5,
+     38.3
+    ],
+    "total": 230.9
+   },
+   {
+    "rank": "11",
+    "name": "Бабанін Дмитро",
+    "scores": [
+     43.25,
+     1.0,
+     43.25,
+     34.5,
+     34.5,
+     34.5,
+     38.3
+    ],
+    "total": 229.3
+   },
+   {
+    "rank": "12",
+    "name": "Мелашенко Владислав",
+    "scores": [
+     92.0,
+     null,
+     null,
+     null,
+     82.0,
+     null,
+     38.3
+    ],
+    "total": 212.3
+   },
+   {
+    "rank": "13",
+    "name": "Агневщиков Юрій",
+    "scores": [
+     25.6,
+     34.5,
+     25.6,
+     17.0,
+     1.0,
+     74.0,
+     11.25
+    ],
+    "total": 188.95
+   },
+   {
+    "rank": "14",
+    "name": "Гринів Олександр",
+    "scores": [
+     63.5,
+     82.0,
+     null,
+     null,
+     null,
+     null,
+     38.3
+    ],
+    "total": 183.8
+   },
+   {
+    "rank": "15",
+    "name": "Ванда Євген",
+    "scores": [
+     null,
+     null,
+     25.6,
+     17.0,
+     59.0,
+     34.5,
+     38.3
+    ],
+    "total": 174.4
+   },
+   {
+    "rank": "16",
+    "name": "Акользін Дмитро",
+    "scores": [
+     25.6,
+     17.0,
+     43.25,
+     17.0,
+     34.5,
+     17.0,
+     11.25
+    ],
+    "total": 165.6
    },
    {
     "rank": "17",
     "name": "Лагутін Андрій",
     "scores": [
      25.6,
-     38.3,
      null,
      7.5,
      17.0,
      5.5,
-     59.0
+     59.0,
+     38.3
     ],
     "total": 152.9
    },
    {
     "rank": "18",
-    "name": "Ванда Євген",
+    "name": "Яненко Сергій",
     "scores": [
-     null,
-     null,
-     null,
      25.6,
-     17.0,
-     59.0,
-     34.5
+     null,
+     null,
+     null,
+     null,
+     null,
+     117.0
     ],
-    "total": 136.1
+    "total": 142.6
    },
    {
     "rank": "19",
@@ -117729,9 +119479,9 @@
     "scores": [
      null,
      null,
-     null,
      43.25,
      91.0,
+     null,
      null,
      null
     ],
@@ -117743,11 +119493,11 @@
     "scores": [
      null,
      null,
-     null,
      63.5,
      34.5,
      null,
-     34.5
+     34.5,
+     null
     ],
     "total": 132.5
    },
@@ -117756,56 +119506,56 @@
     "name": "Пивошенко Максим",
     "scores": [
      25.6,
-     11.25,
      17.0,
      25.6,
      1.0,
      34.5,
-     17.0
+     17.0,
+     11.25
     ],
     "total": 131.95
    },
    {
     "rank": "22",
-    "name": "Окуліцький Євген",
+    "name": "Кіфор Ярослав",
     "scores": [
-     43.25,
-     23.25,
+     null,
+     34.5,
      null,
      null,
-     59.0,
      null,
-     null
+     null,
+     95.25
     ],
-    "total": 125.5
+    "total": 129.75
    },
    {
     "rank": "23",
     "name": "Павленко Сергій",
     "scores": [
      43.25,
-     64.9,
      null,
      null,
      null,
      17.0,
-     null
+     null,
+     64.9
     ],
     "total": 125.15
    },
    {
     "rank": "24",
-    "name": "Дідов Василь",
+    "name": "Козловський Богдан",
     "scores": [
-     25.6,
-     38.3,
-     null,
-     43.25,
+     84.0,
      null,
      null,
-     17.0
+     null,
+     null,
+     null,
+     38.3
     ],
-    "total": 124.15
+    "total": 122.3
    },
    {
     "rank": "25",
@@ -117813,139 +119563,139 @@
     "scores": [
      null,
      null,
-     null,
      25.6,
      null,
      34.5,
-     59.0
+     59.0,
+     null
     ],
     "total": 119.1
    },
    {
     "rank": "26",
-    "name": "Медведєв Максим",
-    "scores": [
-     25.6,
-     38.3,
-     17.0,
-     15.5,
-     5.5,
-     null,
-     17.0
-    ],
-    "total": 118.9
-   },
-   {
-    "rank": "27",
     "name": "Братченко Вадим",
     "scores": [
      43.25,
-     38.3,
      null,
      null,
      1.0,
      1.0,
-     34.5
+     34.5,
+     38.3
     ],
     "total": 118.05
    },
    {
-    "rank": "28",
-    "name": "Білоус Іван",
-    "scores": [
-     43.25,
-     38.3,
-     34.5,
-     null,
-     null,
-     1.0,
-     null
-    ],
-    "total": 117.05
-   },
-   {
-    "rank": "29",
+    "rank": "27",
     "name": "Микитин Ярослав",
     "scores": [
      25.6,
-     38.3,
      34.5,
      null,
      null,
      17.0,
-     null
+     null,
+     38.3
     ],
     "total": 115.4
    },
    {
+    "rank": "28",
+    "name": "Цілуйко Владислав",
+    "scores": [
+     43.25,
+     null,
+     null,
+     1.0,
+     null,
+     null,
+     64.9
+    ],
+    "total": 109.15
+   },
+   {
+    "rank": "29",
+    "name": "Воронюк Михайло",
+    "scores": [
+     43.25,
+     null,
+     null,
+     null,
+     null,
+     null,
+     64.9
+    ],
+    "total": 108.15
+   },
+   {
     "rank": "30",
-    "name": "Стецишин Віталій",
-    "scores": [
-     25.6,
-     64.9,
-     17.0,
-     null,
-     null,
-     5.5,
-     null
-    ],
-    "total": 113.0
-   },
-   {
-    "rank": "31",
-    "name": "Логоша Євген",
-    "scores": [
-     15.5,
-     38.3,
-     5.5,
-     25.6,
-     17.0,
-     5.5,
-     5.5
-    ],
-    "total": 112.9
-   },
-   {
-    "rank": "32",
     "name": "Назаренко Олександр",
     "scores": [
      null,
      null,
-     null,
      43.25,
      59.0,
+     null,
      null,
      null
     ],
     "total": 102.25
    },
    {
-    "rank": "33",
+    "rank": "31",
+    "name": "Окуліцький Євген",
+    "scores": [
+     43.25,
+     null,
+     null,
+     59.0,
+     null,
+     null,
+     null
+    ],
+    "total": 102.25
+   },
+   {
+    "rank": "32",
     "name": "Рашоянц Ігор",
     "scores": [
-     null,
      null,
      59.0,
      25.6,
      null,
      null,
-     17.0
+     17.0,
+     null
     ],
     "total": 101.6
    },
    {
-    "rank": "34",
+    "rank": "33",
     "name": "Рогов Віталій",
     "scores": [
-     null,
      null,
      null,
      63.5,
      null,
      null,
-     34.5
+     34.5,
+     null
     ],
     "total": 98.0
+   },
+   {
+    "rank": "34",
+    "name": "Логоша Євген",
+    "scores": [
+     15.5,
+     5.5,
+     25.6,
+     17.0,
+     5.5,
+     5.5,
+     23.25
+    ],
+    "total": 97.85
    },
    {
     "rank": "35",
@@ -117953,265 +119703,265 @@
     "scores": [
      null,
      null,
-     null,
      43.25,
      34.5,
      17.0,
+     null,
      null
     ],
     "total": 94.75
    },
    {
     "rank": "36",
-    "name": "Яненко Сергій",
+    "name": "Стецишин Віталій",
     "scores": [
      25.6,
-     64.9,
+     17.0,
      null,
      null,
+     5.5,
      null,
-     null,
-     null
+     38.3
     ],
-    "total": 90.5
+    "total": 86.4
    },
    {
     "rank": "37",
-    "name": "Кулік Віталій",
+    "name": "Дідов Василь",
     "scores": [
-     15.5,
-     11.25,
-     null,
      25.6,
      null,
-     1.0,
-     34.5
+     43.25,
+     null,
+     null,
+     17.0,
+     null
     ],
-    "total": 87.85
+    "total": 85.85
    },
    {
     "rank": "38",
-    "name": "Цілуйко Владислав",
+    "name": "Почкай Андрій",
     "scores": [
-     43.25,
-     38.3,
+     null,
+     59.0,
      null,
      null,
-     1.0,
      null,
-     null
+     null,
+     23.25
     ],
-    "total": 82.55
+    "total": 82.25
    },
    {
     "rank": "39",
-    "name": "Воронюк Михайло",
-    "scores": [
-     43.25,
-     38.3,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "total": 81.55
-   },
-   {
-    "rank": "40",
     "name": "Цебратенко Андрій",
     "scores": [
      25.6,
-     11.25,
      1.0,
      25.6,
      null,
      1.0,
-     17.0
+     17.0,
+     11.25
     ],
     "total": 81.45
    },
    {
+    "rank": "40",
+    "name": "Медведєв Максим",
+    "scores": [
+     25.6,
+     17.0,
+     15.5,
+     5.5,
+     null,
+     17.0,
+     null
+    ],
+    "total": 80.6
+   },
+   {
     "rank": "41",
-    "name": "Шильцин Юрій",
+    "name": "Білоус Іван",
+    "scores": [
+     43.25,
+     34.5,
+     null,
+     null,
+     1.0,
+     null,
+     null
+    ],
+    "total": 78.75
+   },
+   {
+    "rank": "42",
+    "name": "Кулік Віталій",
+    "scores": [
+     15.5,
+     null,
+     25.6,
+     null,
+     1.0,
+     34.5,
+     null
+    ],
+    "total": 76.6
+   },
+   {
+    "rank": "43",
+    "name": "Чепак Василь",
     "scores": [
      null,
+     null,
+     15.5,
+     5.5,
+     17.0,
+     null,
+     38.3
+    ],
+    "total": 76.3
+   },
+   {
+    "rank": "44",
+    "name": "Шильцин Юрій",
+    "scores": [
      null,
      null,
      15.5,
      34.5,
      null,
-     17.0
+     17.0,
+     null
     ],
     "total": 67.0
    },
    {
-    "rank": "42",
-    "name": "Кордівський Арсен",
+    "rank": "45",
+    "name": "Головень Юрій",
     "scores": [
-     25.6,
-     38.3,
      null,
      null,
      null,
      null,
-     null
+     null,
+     null,
+     64.9
     ],
-    "total": 63.9
+    "total": 64.9
    },
    {
-    "rank": "43",
+    "rank": "46",
+    "name": "Григоренко Віктор",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     64.9
+    ],
+    "total": 64.9
+   },
+   {
+    "rank": "47",
     "name": "Льохарт Олег",
     "scores": [
      25.6,
-     38.3,
      null,
      null,
      null,
      null,
-     null
+     null,
+     38.3
     ],
     "total": 63.9
    },
    {
-    "rank": "44",
+    "rank": "48",
     "name": "Троценко Артем",
     "scores": [
      null,
      null,
-     null,
      43.25,
      17.0,
+     null,
      null,
      null
     ],
     "total": 60.25
    },
    {
-    "rank": "45",
+    "rank": "49",
     "name": "Поляков-Лагода Артур",
     "scores": [
      null,
      null,
-     null,
      25.6,
      34.5,
+     null,
      null,
      null
     ],
     "total": 60.1
    },
    {
-    "rank": "46",
+    "rank": "50",
     "name": "Солтис Микита",
     "scores": [
-     null,
      null,
      17.0,
      25.6,
      null,
      17.0,
+     null,
      null
     ],
     "total": 59.6
    },
    {
-    "rank": "47",
+    "rank": "51",
     "name": "Гавриленко Роман",
     "scores": [
      null,
      null,
      null,
-     null,
      59.0,
-     null,
-     null
-    ],
-    "total": 59.0
-   },
-   {
-    "rank": "48",
-    "name": "Почкай Андрій",
-    "scores": [
-     null,
-     null,
-     59.0,
-     null,
      null,
      null,
      null
     ],
     "total": 59.0
-   },
-   {
-    "rank": "49",
-    "name": "Мильо Тарас",
-    "scores": [
-     7.5,
-     11.25,
-     17.0,
-     null,
-     null,
-     17.0,
-     null
-    ],
-    "total": 52.75
-   },
-   {
-    "rank": "50",
-    "name": "Бублик В'ячеслав",
-    "scores": [
-     7.5,
-     11.25,
-     null,
-     25.6,
-     null,
-     null,
-     5.5
-    ],
-    "total": 49.85
-   },
-   {
-    "rank": "51",
-    "name": "Чепак Василь",
-    "scores": [
-     null,
-     11.25,
-     null,
-     15.5,
-     5.5,
-     17.0,
-     null
-    ],
-    "total": 49.25
    },
    {
     "rank": "52",
-    "name": "Фісяк Павло",
-    "scores": [
-     7.5,
-     38.3,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "total": 45.8
-   },
-   {
-    "rank": "53",
     "name": "Ковальов Андрій",
     "scores": [
-     null,
      null,
      5.5,
      7.5,
      17.0,
      5.5,
-     5.5
+     5.5,
+     11.25
     ],
-    "total": 41.0
+    "total": 52.25
+   },
+   {
+    "rank": "53",
+    "name": "Мильо Тарас",
+    "scores": [
+     7.5,
+     17.0,
+     null,
+     null,
+     17.0,
+     null,
+     null
+    ],
+    "total": 41.5
    },
    {
     "rank": "54",
@@ -118220,10 +119970,10 @@
      null,
      null,
      null,
-     null,
      34.5,
      null,
-     5.5
+     5.5,
+     null
     ],
     "total": 40.0
    },
@@ -118232,108 +119982,108 @@
     "name": "Хоменко Владислав",
     "scores": [
      25.6,
-     null,
      5.5,
      1.0,
      1.0,
      1.0,
-     5.5
+     5.5,
+     null
     ],
     "total": 39.6
    },
    {
     "rank": "56",
-    "name": "Бульбах Вадим",
+    "name": "Бублик В'ячеслав",
     "scores": [
-     1.0,
-     38.3,
+     7.5,
+     null,
+     25.6,
      null,
      null,
-     null,
-     null,
+     5.5,
      null
     ],
-    "total": 39.3
+    "total": 38.6
    },
    {
     "rank": "57",
-    "name": "Гоян Дмитро",
+    "name": "Галичанський Тімур",
     "scores": [
      null,
-     38.3,
      null,
      null,
      null,
      null,
-     null
+     null,
+     38.3
     ],
     "total": 38.3
    },
    {
     "rank": "58",
-    "name": "Корчак Сергій",
+    "name": "Гоян Дмитро",
     "scores": [
      null,
-     38.3,
      null,
      null,
      null,
      null,
-     null
+     null,
+     38.3
     ],
     "total": 38.3
    },
    {
     "rank": "59",
+    "name": "Лабик Ілля",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     38.3
+    ],
+    "total": 38.3
+   },
+   {
+    "rank": "60",
+    "name": "Побігушко Вадим",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     38.3
+    ],
+    "total": 38.3
+   },
+   {
+    "rank": "61",
     "name": "Арійчук Святослав",
     "scores": [
      25.6,
-     11.25,
      null,
      null,
      null,
      null,
-     null
+     null,
+     11.25
     ],
     "total": 36.85
    },
    {
-    "rank": "60",
+    "rank": "62",
     "name": "Іванов Сергій",
     "scores": [
      null,
      null,
      null,
      null,
-     null,
      34.5,
-     null
-    ],
-    "total": 34.5
-   },
-   {
-    "rank": "61",
-    "name": "Кіфор Ярослав",
-    "scores": [
-     null,
-     null,
-     34.5,
-     null,
-     null,
-     null,
-     null
-    ],
-    "total": 34.5
-   },
-   {
-    "rank": "62",
-    "name": "Плакса Андрій",
-    "scores": [
-     null,
-     null,
-     34.5,
-     null,
-     null,
      null,
      null
     ],
@@ -118341,13 +120091,13 @@
    },
    {
     "rank": "63",
-    "name": "Чайковський Руслан",
+    "name": "Плакса Андрій",
     "scores": [
      null,
-     null,
-     null,
-     null,
      34.5,
+     null,
+     null,
+     null,
      null,
      null
     ],
@@ -118355,68 +120105,68 @@
    },
    {
     "rank": "64",
-    "name": "Кузьменко Роман",
+    "name": "Чайковський Руслан",
     "scores": [
-     15.5,
-     11.25,
      null,
-     7.5,
+     null,
+     null,
+     34.5,
      null,
      null,
      null
     ],
-    "total": 34.25
+    "total": 34.5
    },
    {
     "rank": "65",
-    "name": "Кумовицький Павло",
-    "scores": [
-     7.5,
-     11.25,
-     null,
-     7.5,
-     null,
-     null,
-     5.5
-    ],
-    "total": 31.75
-   },
-   {
-    "rank": "66",
-    "name": "Арійчук Олександр",
-    "scores": [
-     7.5,
-     23.25,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "total": 30.75
-   },
-   {
-    "rank": "67",
     "name": "Десинський Максим",
     "scores": [
-     null,
      null,
      null,
      7.5,
      5.5,
      null,
-     17.0
+     17.0,
+     null
     ],
     "total": 30.0
    },
    {
-    "rank": "68",
+    "rank": "66",
     "name": "Баширов Ярослав",
     "scores": [
      null,
      null,
+     25.6,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 25.6
+   },
+   {
+    "rank": "67",
+    "name": "Кива Дмитро",
+    "scores": [
+     null,
      null,
      25.6,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 25.6
+   },
+   {
+    "rank": "68",
+    "name": "Кордівський Арсен",
+    "scores": [
+     25.6,
+     null,
+     null,
+     null,
      null,
      null,
      null
@@ -118425,20 +120175,6 @@
    },
    {
     "rank": "69",
-    "name": "Кива Дмитро",
-    "scores": [
-     null,
-     null,
-     null,
-     25.6,
-     null,
-     null,
-     null
-    ],
-    "total": 25.6
-   },
-   {
-    "rank": "70",
     "name": "Молдован Сергій",
     "scores": [
      25.6,
@@ -118452,13 +120188,27 @@
     "total": 25.6
    },
    {
-    "rank": "71",
+    "rank": "70",
     "name": "Пішта Іван",
     "scores": [
      null,
      null,
+     25.6,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 25.6
+   },
+   {
+    "rank": "71",
+    "name": "Телятник Максим",
+    "scores": [
+     null,
      null,
      25.6,
+     null,
      null,
      null,
      null
@@ -118467,111 +120217,111 @@
    },
    {
     "rank": "72",
-    "name": "Телятник Максим",
+    "name": "Кременецький Іван",
     "scores": [
      null,
      null,
      null,
-     25.6,
      null,
      null,
-     null
+     null,
+     23.25
     ],
-    "total": 25.6
+    "total": 23.25
    },
    {
     "rank": "73",
-    "name": "Усик Сергій",
-    "scores": [
-     7.5,
-     11.25,
-     5.5,
-     null,
-     null,
-     null,
-     null
-    ],
-    "total": 24.25
-   },
-   {
-    "rank": "74",
-    "name": "Онуфраш Іван",
-    "scores": [
-     null,
-     23.25,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "total": 23.25
-   },
-   {
-    "rank": "75",
     "name": "Шикирюк Євген",
     "scores": [
      null,
-     23.25,
      null,
+     null,
+     null,
+     null,
+     null,
+     23.25
+    ],
+    "total": 23.25
+   },
+   {
+    "rank": "74",
+    "name": "Кузьменко Роман",
+    "scores": [
+     15.5,
+     null,
+     7.5,
      null,
      null,
      null,
      null
     ],
-    "total": 23.25
+    "total": 23.0
+   },
+   {
+    "rank": "75",
+    "name": "Кумовицький Павло",
+    "scores": [
+     7.5,
+     null,
+     7.5,
+     null,
+     null,
+     5.5,
+     1.5
+    ],
+    "total": 22.0
    },
    {
     "rank": "76",
+    "name": "Фісяк Павло",
+    "scores": [
+     7.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     11.25
+    ],
+    "total": 18.75
+   },
+   {
+    "rank": "77",
     "name": "Шпак Максим",
     "scores": [
      null,
      null,
      null,
-     null,
      17.0,
      null,
-     1.0
+     1.0,
+     null
     ],
     "total": 18.0
    },
    {
-    "rank": "77",
+    "rank": "78",
     "name": "Кисельов Дмитро",
     "scores": [
      null,
      null,
      null,
      null,
-     null,
      17.0,
-     null
-    ],
-    "total": 17.0
-   },
-   {
-    "rank": "78",
-    "name": "Кондарюк Микола",
-    "scores": [
      null,
-     null,
-     null,
-     null,
-     null,
-     17.0,
      null
     ],
     "total": 17.0
    },
    {
     "rank": "79",
-    "name": "Овчаренко Сергій",
+    "name": "Кондарюк Микола",
     "scores": [
-     15.5,
-     1.5,
      null,
      null,
      null,
+     null,
+     17.0,
      null,
      null
     ],
@@ -118582,8 +120332,8 @@
     "name": "Пенчук Василь",
     "scores": [
      null,
-     null,
      17.0,
+     null,
      null,
      null,
      null,
@@ -118593,26 +120343,26 @@
    },
    {
     "rank": "81",
-    "name": "Медведєв Єгор",
-    "scores": [
-     null,
-     11.25,
-     null,
-     null,
-     null,
-     null,
-     5.5
-    ],
-    "total": 16.75
-   },
-   {
-    "rank": "82",
     "name": "Мороз Артем",
     "scores": [
      null,
      null,
-     null,
      15.5,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 15.5
+   },
+   {
+    "rank": "82",
+    "name": "Овчаренко Сергій",
+    "scores": [
+     15.5,
+     null,
+     null,
+     null,
      null,
      null,
      null
@@ -118625,36 +120375,120 @@
     "scores": [
      null,
      null,
-     null,
      7.5,
      null,
      5.5,
+     null,
      null
     ],
     "total": 13.0
    },
    {
     "rank": "84",
-    "name": "Розловський Андрій",
+    "name": "Усик Сергій",
     "scores": [
      7.5,
-     1.5,
+     5.5,
      null,
      null,
      null,
      null,
      null
+    ],
+    "total": 13.0
+   },
+   {
+    "rank": "85",
+    "name": "Білоус Артем",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     11.25
+    ],
+    "total": 11.25
+   },
+   {
+    "rank": "86",
+    "name": "Івасюк Тимофій",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     11.25
+    ],
+    "total": 11.25
+   },
+   {
+    "rank": "87",
+    "name": "Максимюк Максим",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     11.25
+    ],
+    "total": 11.25
+   },
+   {
+    "rank": "88",
+    "name": "Мокан Павло",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     11.25
+    ],
+    "total": 11.25
+   },
+   {
+    "rank": "89",
+    "name": "Томюк Матвій",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     11.25
+    ],
+    "total": 11.25
+   },
+   {
+    "rank": "90",
+    "name": "Арійчук Олександр",
+    "scores": [
+     7.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
     ],
     "total": 9.0
    },
    {
-    "rank": "85",
+    "rank": "91",
     "name": "Калініченко Едуард",
     "scores": [
      null,
      null,
-     null,
      7.5,
+     null,
      null,
      null,
      null
@@ -118662,13 +120496,13 @@
     "total": 7.5
    },
    {
-    "rank": "86",
+    "rank": "92",
     "name": "Калініченко Сергій",
     "scores": [
      null,
      null,
-     null,
      7.5,
+     null,
      null,
      null,
      null
@@ -118676,13 +120510,13 @@
     "total": 7.5
    },
    {
-    "rank": "87",
+    "rank": "93",
     "name": "Луков Олександр",
     "scores": [
      null,
      null,
-     null,
      7.5,
+     null,
      null,
      null,
      null
@@ -118690,13 +120524,13 @@
     "total": 7.5
    },
    {
-    "rank": "88",
+    "rank": "94",
     "name": "Малюхович Євген",
     "scores": [
      null,
      null,
-     null,
      7.5,
+     null,
      null,
      null,
      null
@@ -118704,13 +120538,13 @@
     "total": 7.5
    },
    {
-    "rank": "89",
+    "rank": "95",
     "name": "Почапський Василь",
     "scores": [
      null,
      null,
-     null,
      7.5,
+     null,
      null,
      null,
      null
@@ -118718,13 +120552,27 @@
     "total": 7.5
    },
    {
-    "rank": "90",
+    "rank": "96",
+    "name": "Розловський Андрій",
+    "scores": [
+     7.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 7.5
+   },
+   {
+    "rank": "97",
     "name": "Хімчак Сергій",
     "scores": [
      null,
      null,
-     null,
      7.5,
+     null,
      null,
      null,
      null
@@ -118732,12 +120580,26 @@
     "total": 7.5
    },
    {
-    "rank": "91",
+    "rank": "98",
     "name": "Зубаль Василь",
     "scores": [
      null,
+     5.5,
+     null,
+     null,
+     1.0,
+     null,
+     null
+    ],
+    "total": 6.5
+   },
+   {
+    "rank": "99",
+    "name": "Топчу Владислав",
+    "scores": [
      null,
      5.5,
+     null,
      null,
      null,
      1.0,
@@ -118746,126 +120608,14 @@
     "total": 6.5
    },
    {
-    "rank": "92",
-    "name": "Топчу Владислав",
-    "scores": [
-     null,
-     null,
-     5.5,
-     null,
-     null,
-     null,
-     1.0
-    ],
-    "total": 6.5
-   },
-   {
-    "rank": "93",
+    "rank": "100",
     "name": "Гринів Юрій",
     "scores": [
      null,
-     null,
      5.5,
      null,
      null,
      null,
-     null
-    ],
-    "total": 5.5
-   },
-   {
-    "rank": "94",
-    "name": "Жигура Віталій",
-    "scores": [
-     null,
-     null,
-     null,
-     null,
-     5.5,
-     null,
-     null
-    ],
-    "total": 5.5
-   },
-   {
-    "rank": "95",
-    "name": "Капран Олександр",
-    "scores": [
-     null,
-     null,
-     null,
-     null,
-     5.5,
-     null,
-     null
-    ],
-    "total": 5.5
-   },
-   {
-    "rank": "96",
-    "name": "Матійцов Ростислав",
-    "scores": [
-     null,
-     null,
-     null,
-     null,
-     5.5,
-     null,
-     null
-    ],
-    "total": 5.5
-   },
-   {
-    "rank": "97",
-    "name": "Плакса Володимир",
-    "scores": [
-     null,
-     null,
-     5.5,
-     null,
-     null,
-     null,
-     null
-    ],
-    "total": 5.5
-   },
-   {
-    "rank": "98",
-    "name": "Ромашко Віталій",
-    "scores": [
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     5.5
-    ],
-    "total": 5.5
-   },
-   {
-    "rank": "99",
-    "name": "Рукавишников Микола",
-    "scores": [
-     null,
-     null,
-     null,
-     null,
-     null,
-     5.5,
-     null
-    ],
-    "total": 5.5
-   },
-   {
-    "rank": "100",
-    "name": "Тарасюк Юрій",
-    "scores": [
-     null,
-     null,
-     null,
-     null,
-     5.5,
      null,
      null
     ],
@@ -118873,21 +120623,49 @@
    },
    {
     "rank": "101",
-    "name": "Усик Артем",
+    "name": "Жигура Віталій",
     "scores": [
      null,
      null,
      null,
-     null,
-     null,
      5.5,
+     null,
+     null,
      null
     ],
     "total": 5.5
    },
    {
     "rank": "102",
-    "name": "Царолунга Дмитро",
+    "name": "Капран Олександр",
+    "scores": [
+     null,
+     null,
+     null,
+     5.5,
+     null,
+     null,
+     null
+    ],
+    "total": 5.5
+   },
+   {
+    "rank": "103",
+    "name": "Матійцов Ростислав",
+    "scores": [
+     null,
+     null,
+     null,
+     5.5,
+     null,
+     null,
+     null
+    ],
+    "total": 5.5
+   },
+   {
+    "rank": "104",
+    "name": "Медведєв Єгор",
     "scores": [
      null,
      null,
@@ -118900,91 +120678,91 @@
     "total": 5.5
    },
    {
-    "rank": "103",
-    "name": "Морозов Сергій",
-    "scores": [
-     null,
-     1.5,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "total": 1.5
-   },
-   {
-    "rank": "104",
-    "name": "Ананенко Сергій",
-    "scores": [
-     null,
-     null,
-     null,
-     null,
-     null,
-     1.0,
-     null
-    ],
-    "total": 1.0
-   },
-   {
     "rank": "105",
-    "name": "Антіпов Іван",
+    "name": "Плакса Володимир",
     "scores": [
      null,
+     5.5,
      null,
-     1.0,
      null,
      null,
      null,
      null
     ],
-    "total": 1.0
+    "total": 5.5
    },
    {
     "rank": "106",
-    "name": "Васильков Владислав",
+    "name": "Ромашко Віталій",
     "scores": [
      null,
      null,
      null,
      null,
      null,
-     null,
-     1.0
+     5.5,
+     null
     ],
-    "total": 1.0
+    "total": 5.5
    },
    {
     "rank": "107",
-    "name": "Владика Юрій",
+    "name": "Рукавишников Микола",
     "scores": [
      null,
      null,
-     1.0,
      null,
      null,
+     5.5,
      null,
      null
     ],
-    "total": 1.0
+    "total": 5.5
    },
    {
     "rank": "108",
-    "name": "Кучмій Андрій",
+    "name": "Тарасюк Юрій",
     "scores": [
      null,
      null,
-     1.0,
      null,
+     5.5,
      null,
      null,
      null
     ],
-    "total": 1.0
+    "total": 5.5
    },
    {
     "rank": "109",
+    "name": "Усик Артем",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     5.5,
+     null,
+     null
+    ],
+    "total": 5.5
+   },
+   {
+    "rank": "110",
+    "name": "Царолунга Дмитро",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     5.5,
+     null,
+     null
+    ],
+    "total": 5.5
+   },
+   {
+    "rank": "111",
     "name": "Макарець Денис",
     "scores": [
      null,
@@ -118992,97 +120770,307 @@
      null,
      null,
      null,
-     null,
-     1.0
-    ],
-    "total": 1.0
-   },
-   {
-    "rank": "110",
-    "name": "Матвіїшин Михайло",
-    "scores": [
-     null,
-     null,
      1.0,
-     null,
-     null,
-     null,
-     null
+     1.5
     ],
-    "total": 1.0
-   },
-   {
-    "rank": "111",
-    "name": "Мустафаєв Ільмій",
-    "scores": [
-     null,
-     null,
-     1.0,
-     null,
-     null,
-     null,
-     null
-    ],
-    "total": 1.0
+    "total": 2.5
    },
    {
     "rank": "112",
+    "name": "Боштога Артур",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
+    ],
+    "total": 1.5
+   },
+   {
+    "rank": "113",
+    "name": "Гоменюк Дмитро",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
+    ],
+    "total": 1.5
+   },
+   {
+    "rank": "114",
+    "name": "Гоменюк Максим",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
+    ],
+    "total": 1.5
+   },
+   {
+    "rank": "115",
+    "name": "Кобець Тарас",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
+    ],
+    "total": 1.5
+   },
+   {
+    "rank": "116",
+    "name": "Костащук Ілля",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
+    ],
+    "total": 1.5
+   },
+   {
+    "rank": "117",
+    "name": "Мельник Артем",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
+    ],
+    "total": 1.5
+   },
+   {
+    "rank": "118",
+    "name": "Мокан Микола",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
+    ],
+    "total": 1.5
+   },
+   {
+    "rank": "119",
+    "name": "Найдиш Іван",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
+    ],
+    "total": 1.5
+   },
+   {
+    "rank": "120",
+    "name": "Онуфраш Іван",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
+    ],
+    "total": 1.5
+   },
+   {
+    "rank": "121",
+    "name": "Ананенко Сергій",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     1.0,
+     null,
+     null
+    ],
+    "total": 1.0
+   },
+   {
+    "rank": "122",
+    "name": "Антіпов Іван",
+    "scores": [
+     null,
+     1.0,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 1.0
+   },
+   {
+    "rank": "123",
+    "name": "Бульбах Вадим",
+    "scores": [
+     1.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 1.0
+   },
+   {
+    "rank": "124",
+    "name": "Васильков Владислав",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.0,
+     null
+    ],
+    "total": 1.0
+   },
+   {
+    "rank": "125",
+    "name": "Владика Юрій",
+    "scores": [
+     null,
+     1.0,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 1.0
+   },
+   {
+    "rank": "126",
+    "name": "Кучмій Андрій",
+    "scores": [
+     null,
+     1.0,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 1.0
+   },
+   {
+    "rank": "127",
+    "name": "Матвіїшин Михайло",
+    "scores": [
+     null,
+     1.0,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 1.0
+   },
+   {
+    "rank": "128",
+    "name": "Мустафаєв Ільмій",
+    "scores": [
+     null,
+     1.0,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 1.0
+   },
+   {
+    "rank": "129",
     "name": "Панченко Олексій",
     "scores": [
      null,
      null,
      null,
      null,
-     null,
      1.0,
+     null,
      null
     ],
     "total": 1.0
    },
    {
-    "rank": "113",
+    "rank": "130",
     "name": "Петухов Валерій",
     "scores": [
      null,
      null,
      null,
      null,
-     null,
      1.0,
+     null,
      null
     ],
     "total": 1.0
    },
    {
-    "rank": "114",
+    "rank": "131",
     "name": "Писаревський Віталій",
     "scores": [
      null,
      null,
      null,
      null,
-     null,
      1.0,
+     null,
      null
     ],
     "total": 1.0
    },
    {
-    "rank": "115",
+    "rank": "132",
     "name": "Скрипай Дмитро",
     "scores": [
      null,
      null,
      null,
-     null,
      1.0,
+     null,
      null,
      null
     ],
     "total": 1.0
    },
    {
-    "rank": "116",
+    "rank": "133",
     "name": "Соколов Володимир",
     "scores": [
      null,
@@ -119090,18 +121078,18 @@
      null,
      null,
      null,
-     null,
-     1.0
+     1.0,
+     null
     ],
     "total": 1.0
    },
    {
-    "rank": "117",
+    "rank": "134",
     "name": "Сторожук Дмитро",
     "scores": [
      null,
-     null,
      1.0,
+     null,
      null,
      null,
      null,
@@ -119110,27 +121098,27 @@
     "total": 1.0
    },
    {
-    "rank": "118",
+    "rank": "135",
     "name": "Халеєв Костянтин",
     "scores": [
      null,
      null,
      null,
      null,
-     null,
      1.0,
+     null,
      null
     ],
     "total": 1.0
    },
    {
-    "rank": "119",
+    "rank": "136",
     "name": "Хоменко Андрій",
     "scores": [
      null,
      null,
-     null,
      1.0,
+     null,
      null,
      null,
      null
@@ -119142,12 +121130,12 @@
  "currentRatingWomen": {
   "columns": [
    "Фінал КУ",
-   "ЧУ",
    "І етап КУ",
    "ІІ етап КУ",
    "ІІІ етап КУ",
    "IV етап КУ",
-   "V етап КУ"
+   "V етап КУ",
+   "ЧУ"
   ],
   "rows": [
    {
@@ -119155,339 +121143,269 @@
     "name": "Харченко Тетяна",
     "scores": [
      100.0,
-     132.0,
      100.0,
      100.0,
      100.0,
      100.0,
-     100.0
+     100.0,
+     150.0
     ],
-    "total": 732.0
+    "total": 750.0
    },
    {
     "rank": "2",
     "name": "Гончаренко Інна",
     "scores": [
      47.5,
-     150.0,
      88.0,
      76.0,
      84.0,
      88.0,
-     23.5
+     23.5,
+     82.5
     ],
-    "total": 557.0
+    "total": 489.5
    },
    {
     "rank": "3",
-    "name": "Терещенко Любов",
+    "name": "Пивошенко Олена",
     "scores": [
-     88.0,
-     99.0,
-     66.0,
-     23.5,
+     47.5,
+     47.5,
+     47.5,
      37.5,
      47.5,
-     47.5
+     23.5,
+     105.0
     ],
-    "total": 409.0
+    "total": 356.0
    },
    {
     "rank": "4",
     "name": "Лановенко Ксенія",
     "scores": [
      76.0,
-     35.25,
      23.5,
      47.5,
      70.0,
      6.5,
-     88.0
+     88.0,
+     37.5
     ],
-    "total": 346.75
+    "total": 349.0
    },
    {
     "rank": "5",
+    "name": "Терещенко Любов",
+    "scores": [
+     88.0,
+     66.0,
+     23.5,
+     37.5,
+     47.5,
+     47.5,
+     37.5
+    ],
+    "total": 347.5
+   },
+   {
+    "rank": "6",
+    "name": "Шклярук Наталія",
+    "scores": [
+     null,
+     6.5,
+     66.0,
+     37.5,
+     76.0,
+     76.0,
+     37.5
+    ],
+    "total": 299.5
+   },
+   {
+    "rank": "7",
     "name": "Чабанова Анна",
     "scores": [
      23.5,
-     71.25,
      47.5,
      88.0,
      null,
      23.5,
-     47.5
+     47.5,
+     37.5
     ],
-    "total": 301.25
+    "total": 267.5
    },
    {
-    "rank": "6",
-    "name": "Пивошенко Олена",
+    "rank": "8",
+    "name": "Ільясова Альбіна",
+    "scores": [
+     66.0,
+     null,
+     null,
+     null,
+     47.5,
+     null,
+     120.0
+    ],
+    "total": 233.5
+   },
+   {
+    "rank": "9",
+    "name": "Молдован Вероніка",
     "scores": [
      47.5,
-     35.25,
      47.5,
-     47.5,
-     37.5,
-     47.5,
-     23.5
+     null,
+     null,
+     null,
+     null,
+     135.0
     ],
-    "total": 286.25
+    "total": 230.0
    },
    {
-    "rank": "7",
+    "rank": "10",
+    "name": "Зайцева Інна",
+    "scores": [
+     47.5,
+     6.5,
+     47.5,
+     37.5,
+     23.5,
+     6.5,
+     37.5
+    ],
+    "total": 206.5
+   },
+   {
+    "rank": "11",
     "name": "Ледєньова Наталія",
     "scores": [
      23.5,
-     114.0,
      23.5,
      23.5,
      22.0,
      23.5,
-     47.5
-    ],
-    "total": 277.5
-   },
-   {
-    "rank": "8",
-    "name": "Шклярук Наталія",
-    "scores": [
-     null,
-     null,
-     6.5,
-     66.0,
-     37.5,
-     76.0,
-     76.0
-    ],
-    "total": 262.0
-   },
-   {
-    "rank": "9",
-    "name": "Зайцева Інна",
-    "scores": [
      47.5,
-     9.75,
-     6.5,
-     47.5,
-     37.5,
-     23.5,
-     6.5
-    ],
-    "total": 178.75
-   },
-   {
-    "rank": "10",
-    "name": "Молдован Вероніка",
-    "scores": [
-     47.5,
-     71.25,
-     47.5,
-     null,
-     null,
-     null,
      null
     ],
-    "total": 166.25
+    "total": 163.5
    },
    {
-    "rank": "11",
+    "rank": "12",
+    "name": "Білоус Жанна",
+    "scores": [
+     6.5,
+     23.5,
+     null,
+     null,
+     23.5,
+     null,
+     82.5
+    ],
+    "total": 136.0
+   },
+   {
+    "rank": "13",
     "name": "Карнаух Валентина",
     "scores": [
      23.5,
-     71.25,
      6.5,
      6.5,
      58.0,
      null,
-     null
+     null,
+     37.5
     ],
-    "total": 165.75
+    "total": 132.0
    },
    {
-    "rank": "12",
+    "rank": "14",
     "name": "Ігнатюк Наталія",
     "scores": [
      1.0,
-     71.25,
      76.0,
      null,
      null,
      null,
-     null
+     null,
+     37.5
     ],
-    "total": 148.25
+    "total": 114.5
    },
    {
-    "rank": "13",
-    "name": "Ільясова Альбіна",
-    "scores": [
-     66.0,
-     9.75,
-     null,
-     null,
-     null,
-     47.5,
-     null
-    ],
-    "total": 123.25
-   },
-   {
-    "rank": "14",
+    "rank": "15",
     "name": "Полтавець Світлана",
     "scores": [
      6.5,
-     1.5,
      null,
      23.5,
      1.0,
      1.0,
-     66.0
+     66.0,
+     7.0
     ],
-    "total": 99.5
+    "total": 105.0
    },
    {
-    "rank": "15",
+    "rank": "16",
     "name": "Ананенко Альона",
     "scores": [
      null,
      null,
-     null,
      23.5,
      null,
      66.0,
-     6.5
+     6.5,
+     null
     ],
     "total": 96.0
    },
    {
-    "rank": "16",
-    "name": "Шклярук Юлія",
+    "rank": "17",
+    "name": "Молдован Емілія",
+    "scores": [
+     6.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     82.5
+    ],
+    "total": 89.0
+   },
+   {
+    "rank": "18",
+    "name": "Костів Оксана",
     "scores": [
      null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     82.5
+    ],
+    "total": 82.5
+   },
+   {
+    "rank": "19",
+    "name": "Шклярук Юлія",
+    "scores": [
      null,
      47.5,
      6.5,
      10.0,
      1.0,
-     1.0
+     1.0,
+     null
     ],
     "total": 66.0
    },
    {
-    "rank": "17",
-    "name": "Білоус Жанна",
-    "scores": [
-     6.5,
-     9.75,
-     23.5,
-     null,
-     null,
-     23.5,
-     null
-    ],
-    "total": 63.25
-   },
-   {
-    "rank": "18",
-    "name": "Спекторенко Катерина",
-    "scores": [
-     null,
-     35.25,
-     6.5,
-     1.0,
-     10.0,
-     1.0,
-     6.5
-    ],
-    "total": 60.25
-   },
-   {
-    "rank": "19",
-    "name": "Паламар Оксана",
-    "scores": [
-     23.5,
-     9.75,
-     23.5,
-     null,
-     null,
-     null,
-     null
-    ],
-    "total": 56.75
-   },
-   {
     "rank": "20",
-    "name": "Ганечко Марина",
-    "scores": [
-     1.0,
-     1.5,
-     1.0,
-     1.0,
-     null,
-     1.0,
-     47.5
-    ],
-    "total": 53.0
-   },
-   {
-    "rank": "21",
-    "name": "Кабанова Світлана",
-    "scores": [
-     null,
-     null,
-     null,
-     47.5,
-     null,
-     null,
-     null
-    ],
-    "total": 47.5
-   },
-   {
-    "rank": "22",
-    "name": "Радіонова Дарʼя",
-    "scores": [
-     null,
-     null,
-     null,
-     null,
-     null,
-     47.5,
-     null
-    ],
-    "total": 47.5
-   },
-   {
-    "rank": "23",
-    "name": "Молдован Емілія",
-    "scores": [
-     6.5,
-     35.25,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "total": 41.75
-   },
-   {
-    "rank": "24",
-    "name": "Мельниченко Оксана",
-    "scores": [
-     null,
-     null,
-     null,
-     null,
-     null,
-     1.0,
-     23.5
-    ],
-    "total": 24.5
-   },
-   {
-    "rank": "25",
     "name": "Бреус Неля",
     "scores": [
      null,
@@ -119495,83 +121413,251 @@
      null,
      null,
      null,
-     null,
-     23.5
+     23.5,
+     37.5
     ],
-    "total": 23.5
+    "total": 61.0
+   },
+   {
+    "rank": "21",
+    "name": "Ганечко Марина",
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     null,
+     1.0,
+     47.5,
+     7.0
+    ],
+    "total": 58.5
+   },
+   {
+    "rank": "22",
+    "name": "Кабанова Світлана",
+    "scores": [
+     null,
+     null,
+     47.5,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 47.5
+   },
+   {
+    "rank": "23",
+    "name": "Радіонова Дарʼя",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     47.5,
+     null,
+     null
+    ],
+    "total": 47.5
+   },
+   {
+    "rank": "24",
+    "name": "Паламар Оксана",
+    "scores": [
+     23.5,
+     23.5,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "total": 47.0
+   },
+   {
+    "rank": "25",
+    "name": "Спекторенко Катерина",
+    "scores": [
+     null,
+     6.5,
+     1.0,
+     10.0,
+     1.0,
+     6.5,
+     null
+    ],
+    "total": 25.0
    },
    {
     "rank": "26",
-    "name": "Селіхова Тетяна",
+    "name": "Мельниченко Оксана",
     "scores": [
      null,
-     null,
-     null,
-     6.5,
-     null,
-     6.5,
-     1.0
-    ],
-    "total": 14.0
-   },
-   {
-    "rank": "27",
-    "name": "Діденко Оксана",
-    "scores": [
      null,
      null,
      null,
      1.0,
+     23.5,
+     null
+    ],
+    "total": 24.5
+   },
+   {
+    "rank": "27",
+    "name": "Костів Валерія",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     16.5
+    ],
+    "total": 16.5
+   },
+   {
+    "rank": "28",
+    "name": "Мегера Олександра",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     16.5
+    ],
+    "total": 16.5
+   },
+   {
+    "rank": "29",
+    "name": "Селіхова Тетяна",
+    "scores": [
+     null,
+     null,
+     6.5,
+     null,
+     6.5,
+     1.0,
+     null
+    ],
+    "total": 14.0
+   },
+   {
+    "rank": "30",
+    "name": "Діденко Оксана",
+    "scores": [
+     null,
+     null,
+     1.0,
      10.0,
+     null,
      null,
      null
     ],
     "total": 11.0
    },
    {
-    "rank": "28",
+    "rank": "31",
+    "name": "Ганечко Арина",
+    "scores": [
+     null,
+     null,
+     1.0,
+     null,
+     null,
+     null,
+     7.0
+    ],
+    "total": 8.0
+   },
+   {
+    "rank": "32",
     "name": "Мельтєва Ірина",
     "scores": [
      6.5,
-     1.5,
      1.0,
+     null,
      null,
      null,
      null,
      null
     ],
-    "total": 9.0
+    "total": 7.5
    },
    {
-    "rank": "29",
+    "rank": "33",
+    "name": "Касапчук Анастасія",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     7.0
+    ],
+    "total": 7.0
+   },
+   {
+    "rank": "34",
+    "name": "Коваль Анастасія",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     7.0
+    ],
+    "total": 7.0
+   },
+   {
+    "rank": "35",
+    "name": "Павлюк Анастасія",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     7.0
+    ],
+    "total": 7.0
+   },
+   {
+    "rank": "36",
     "name": "Попова Наталія",
     "scores": [
      null,
      null,
      null,
      null,
-     null,
      6.5,
+     null,
      null
     ],
     "total": 6.5
    },
    {
-    "rank": "30",
+    "rank": "37",
     "name": "Скуртова Анастасія",
     "scores": [
      null,
      null,
      null,
      null,
-     null,
      6.5,
+     null,
      null
     ],
     "total": 6.5
    },
    {
-    "rank": "31",
+    "rank": "38",
     "name": "Соколова Вікторія",
     "scores": [
      null,
@@ -119579,19 +121665,19 @@
      null,
      null,
      null,
-     null,
-     6.5
+     6.5,
+     null
     ],
     "total": 6.5
    },
    {
-    "rank": "32",
+    "rank": "39",
     "name": "Степанець Віталіна",
     "scores": [
      null,
      null,
-     null,
      6.5,
+     null,
      null,
      null,
      null
@@ -119599,55 +121685,111 @@
     "total": 6.5
    },
    {
-    "rank": "33",
+    "rank": "40",
     "name": "Ларіна Тетяна",
     "scores": [
      null,
      null,
      null,
      null,
-     null,
      1.0,
-     1.0
+     1.0,
+     1.5
     ],
-    "total": 2.0
+    "total": 3.5
    },
    {
-    "rank": "34",
-    "name": "Корчак Вікторія",
+    "rank": "41",
+    "name": "Гаврилиця Вікторія",
     "scores": [
      null,
-     1.5,
      null,
      null,
      null,
      null,
-     null
+     null,
+     1.5
     ],
     "total": 1.5
    },
    {
-    "rank": "35",
-    "name": "Ганечко Арина",
+    "rank": "42",
+    "name": "Гайсан Ангеліна",
     "scores": [
      null,
      null,
      null,
-     1.0,
      null,
      null,
-     null
+     null,
+     1.5
     ],
-    "total": 1.0
+    "total": 1.5
    },
    {
-    "rank": "36",
+    "rank": "43",
+    "name": "Гайсан Марʼяна",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
+    ],
+    "total": 1.5
+   },
+   {
+    "rank": "44",
+    "name": "Гончарь Вероніка",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
+    ],
+    "total": 1.5
+   },
+   {
+    "rank": "45",
+    "name": "Гунда Марія",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
+    ],
+    "total": 1.5
+   },
+   {
+    "rank": "46",
+    "name": "Костащук Анастасія",
+    "scores": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.5
+    ],
+    "total": 1.5
+   },
+   {
+    "rank": "47",
     "name": "Кива Ірина",
     "scores": [
      null,
      null,
-     null,
      1.0,
+     null,
      null,
      null,
      null
@@ -119655,26 +121797,26 @@
     "total": 1.0
    },
    {
-    "rank": "37",
+    "rank": "48",
     "name": "Кучеренко Наталя",
     "scores": [
      null,
      null,
      null,
      null,
-     null,
      1.0,
+     null,
      null
     ],
     "total": 1.0
    },
    {
-    "rank": "38",
+    "rank": "49",
     "name": "Почкай Маріанна",
     "scores": [
      null,
-     null,
      1.0,
+     null,
      null,
      null,
      null,
@@ -119683,15 +121825,15 @@
     "total": 1.0
    },
    {
-    "rank": "39",
+    "rank": "50",
     "name": "Штувбейна Альона",
     "scores": [
      null,
      null,
      null,
      null,
-     null,
      1.0,
+     null,
      null
     ],
     "total": 1.0
@@ -119700,60 +121842,60 @@
  },
  "youtubeVideos": [
   {
+   "id": "ZC6Vs7BGyhQ",
+   "title": "Чемпіонат України з Дартсу. Вижниця 2026",
+   "published": "2026-12-12",
+   "thumbnail": "https://i3.ytimg.com/vi/ZC6Vs7BGyhQ/hqdefault.jpg"
+  },
+  {
+   "id": "UJZpte6Mg-g",
+   "title": "Ванда – Цілуйко #shorts",
+   "published": "2026-12-12",
+   "thumbnail": "https://i2.ytimg.com/vi/UJZpte6Mg-g/hqdefault.jpg"
+  },
+  {
    "id": "YIiptSMdQrY",
    "title": "Харченко – Гончаренко #shorts",
    "published": "2026-12-11",
    "thumbnail": "https://i2.ytimg.com/vi/YIiptSMdQrY/hqdefault.jpg"
-  },
-  {
-   "id": "YYQJcruVZd0",
-   "title": "Харченко – Гончаренко #shorts",
-   "published": "2026-12-10",
-   "thumbnail": "https://i2.ytimg.com/vi/YYQJcruVZd0/hqdefault.jpg"
-  },
-  {
-   "id": "rFG1NysDkjI",
-   "title": "Харченко – Гончаренко #shorts",
-   "published": "2026-12-08",
-   "thumbnail": "https://i3.ytimg.com/vi/rFG1NysDkjI/hqdefault.jpg"
   }
  ],
  "telegramNews": [
   {
-   "text": "🔥Турнірний середній Євгена Овсієнко на Гранд-фіналі УДЛ 2026 у Вижниці - серед кращих показників турнірних середніх всеукраїнських турнірів останніх років. \nХоча плей-оф формат для топ гравців відрізняється від масових турнірів де більша кількість ігор - це 100% визначний результат для орієнтиру в українському дартсі станом на кінець 2026 року.",
+   "text": "У суботу, 12 грудня, в місті Вижниця - великий вікенд дартс змагань продовжує Всеукраїнська Федерація Дартсу! Сітка головного турніру року: Чемпіонат України ВФД 2026 вже сформована і доступна на сайті Всеукраїнської Федерації Дартсу",
+   "date": "2026-12-12",
+   "url": "https://t.me/fullbull/13198",
+   "photo": null
+  },
+  {
+   "text": "У суботу, 12 грудня, в місті Вижниця - великий вікенд дартс змагань продовжує Всеукраїнська Федерація Дартсу!\nСітка головного турніру року: Чемпіонат України ВФД 2026 вже сформована і доступна на сайті Всеукраїнської Федерації Дартсу",
+   "date": "2026-12-11",
+   "url": "https://t.me/fullbull/13198",
+   "photo": "https://cdn4.telesco.pe/file/evFyUQTGMZIcIGGjMIxXsYRnYVxRagO2o_c0kQAKg3mFL7nyEsNXfr6Zl9oVxGOVJFj1K1aLv9spw4BYCTaM6GC1s0JSslHcENvXTrsM2U2aOq0OfmBrsjhzT00PKNOmUzcM35HisgZMD-0BJDWkxuWZEbNAnGD0Vw3G4Y_WfBHR8BDK_-sZEhwVvaTUfZbnzxuohzw6eaGc5G7AvDpqHtotntTzLQs2tPt9_OMz9F5bUAaq9fDNcX63LKd4k2GQ2dKCkn3kvmp9JQ46CrN1GyNMyEprvQl3WRWU53ueG1wCR0GHK6NrVzwtjIjHdtLtDTB9Ecw_8kzbXgDmGZ1Wyg.jpg"
+  },
+  {
+   "text": "🔥Турнірний середній Євгена Овсієнко на Гранд-фіналі УДЛ 2026 у Вижниці - серед кращих показників турнірних середніх всеукраїнських турнірів останніх років. \nХоча плей-оф формат для топ гравців відрізняється від масових турнірів з більшою кількістю ігор - це 100% визначний результат для орієнтиру в українському дартсі станом на кінець 2026 року.",
    "date": "2026-12-11",
    "url": "https://t.me/fullbull/13197",
-   "photo": "https://cdn4.telesco.pe/file/PepLrGMBzDZD_2RwgQEfFdnVkay3ETMePIKUp4Cie87rsOQZxW0g9ua4irHvx-zv8KHDh3JYv8-MWwcrsN6PMmoupSwC__50_a-pD_Jnz1xnT7y5jfCJXuaLNn1pbQDH7Q6dwvQUircFHP_mphOl7joSgtTcLsvQjHbwmTLSMCHRzbZgEyiAfCZKkga0QptGrGNWA3MurndtOqonLbKC4ZC0jIjSHMz6obnIjL1b9gmjMnRP5KtPP8vjY8yekIdoI3pg_w1vj-BkrIYV6dCw6UO3j80yKZKqKIqdp3itAz-5K1zjsUOv0NhveXAvR9xmw2XwosJJc3rurXhp4Jeqtg.jpg"
+   "photo": "https://cdn4.telesco.pe/file/tB2OZ-FGBUhKtazXdbrkEiwUGzQxwxwRvW5uIsghFeFiYd4Xi8652MntJA433WejbhGj5Z50kIBfiMtLx3Q3XvvA_B6qJpNdH4ofb8LxeC-JxUYIC9pvKJiMYLVk6nPCs-EvwPw-QzrD4iJ6_ERuOIRIwhPEJBKjKUOWOhTC2VMnJ0AnPfNSWajRSlVPOMtSxywOiTIqKmJzNyNFRRfeEhhW3e8ginOsMA2XA3r2IB_fWhhCp1W2wWbhazuMW15C_FIk3Daw-Jl0noLDl1cnLxoU2CgQ0bJXth_E13tkOBFqlI4lG5RYiBGKHnF3Hmvy8wrmBhAUbG_UjRoB2w-PYQ.jpg"
   },
   {
    "text": "🏆Переможець фіналу сезону УДЛ 2026 - Овсієнко Євген! Матч став повторенням протистояння минулого дня, але в цей раз перемога Євгену над Валентином Сташевским далась легше - 8:1.\nПризери Grand Final 2026 УДЛ:\n🥇Овсієнко Є.\n🥈Сташевский В.\n🥉Гакман С.\n🥉Омельченко В.\n1️⃣8️⃣0️⃣x4️⃣ - Овсієнко Є.\n1️⃣8️⃣0️⃣x3️⃣ - Омельченко В., Сташевський В.\n1️⃣8️⃣0️⃣ - Гончаров Е., Абчугський О., Залевський В., Почкай А., Гакман С., Головень Ю., Лагутін А.\n✅Чекаути 100+:\n1️⃣4️⃣6️⃣ - Овсієнко Є.\n1️⃣4️⃣3️⃣ - Бабанін Д.\n1",
    "date": "2026-12-11",
    "url": "https://t.me/fullbull/13195",
-   "photo": "https://cdn4.telesco.pe/file/p_kq3qBgwcqQwAdprKcZ4vY9Z5iDIOVYjHhkBWjhe7c2ATdhmyBLu51ZZE9B125-76tvDjIOpwsEw2ZaU_NJhxZUORdv7OBVWc8kiS9CtketMTrDlXZcbJNCi3K_Gs64fJNkofGJ2JtPukYTDjdyHZWcXgmoPUMXaXn_0MRrEjTxXv9mhXBMeclpB8GPp-GAhoXw1UtZS-8Lsr0jw9TqwVqOthEMiJjteeZfX46VaMeCvrGG8QQYUXt_FWC4Wp9rCU-n34EHI0_Vf2SJgpbZI4wHj95Jns0p1VZr5ryBio3i2kssqv4jK4m94e0-AFdDN3gscSpy53P48eyu9Vhcag.jpg"
+   "photo": "https://cdn4.telesco.pe/file/S1H82W47eDj7L78jNesXYNoWMmrTe59jdbiZw4NJExO8CCB5Ao1fQB-sfPshLBVDD-jT8ueA5_dro6mRFv8FVmu5MxtmSUuoFTBFjvMhGPc7yCAx4IuuGqmmQEke0bd-CCuig1vkB4xsThavQK-hPmcOVlkzWP2AnGV_saimMalltiLv8JB0sbsz1n5ZQddMnP3UgHyz18aSv60Kz6V0lNU6GuWCC4vpXPswSE_P84Nrgy9k-DxTF3zawgkB1vCh8d_HKLllQzrhR1hArVZlos8Zhp29PPJWlPLlOxuNKA5iPkoXq4vihtdBkrr-xdS57-qcPj2KgacSBHYYRoqIvA.jpg"
   },
   {
    "text": "Переможниця фінального турніру року УДЛ серед жінок - Молдован Вероніка!\nУ фіналі вона здолала Лановенко Ксенію 6-0, а перед тим у півфіналі зробила камбек (з 1-5) і перемогла 6-5 Харченко Тетяну!\n1️⃣8️⃣0️⃣x3️⃣ - Молдован Вероніка\n1️⃣8️⃣0️⃣ - Харченко Тетяна\n✅Чекаут 100+:\n1️⃣0️⃣5️⃣ - Лановенко Ксенія\n👀",
    "date": "2026-12-11",
    "url": "https://t.me/fullbull/13190",
-   "photo": "https://cdn4.telesco.pe/file/GtHMIN5dU175xkucvtbQyBQLE_PfF9BK1b4fC-3wHfzWuKtDgbV5KO-Octo_RWoK3um18FW6dReUnIxjT_p5yCP86nS18gPDFmApWhQk9AX_2j62Hon8vVsTSNBIue7qTE5agJkUBS7gwLqHv-Uj8KQ-UoFTyJ0u1agioHk9ioSQCzQj7WsNsb-73AoQaUMrGJyuSCvd9Y3r97yf4p1jXr060sYzvxsWhOkknZDwyt8WeD92H4Zc-I5R3JU-A6LKevnNNkxSBNAZgDM3vB86GFKo-ljW7SInvLl4nlRTFrm6jEeN4SIpuOaKNZ3Y_yDYCxaQm72DsImNcUiLN8V1gg.jpg"
+   "photo": "https://cdn4.telesco.pe/file/Xp2TkKWMHZSV2SrGzj8o-v5Qz-M6YxLFSUXxXihV-_LgK_NH29Xq0n9rYWhVlhLKsFdB2kZschLdqzqde9zPN5KmEJwz3DX2PWscVanb4hZeT19NFq2iFb6paVyDGEhClaRbSrp81ej1UPLYEFcZ_CJD_xlpscGApPwxS5cMRXc_gABkA_hSDUN-5qQTZYbK9lf_dsMTBvKk09R3Y4L3y2X1z_LS9yVY7-JF1pKJcTvSvjt9VYqsTnV0SZ2UEr6apRdN6B6bdFVjLO9afJmb82hAwC3SHKdWTOUSTuIYmn2HnJyhhZcQhLkMjnGMQpVM88KHTdCqyzLCOIARVzB5OQ.jpg"
   },
   {
    "text": "Відбулось жеребкування учасників фінальних турнірів 2026 року Всеукраїнської Федерації Дартсу: Чемпіонату України з особистого заліку, Фіналу Кубку України 2026 та Чемпіонату України серед юнаків і дівчат.\n📅 12–13 грудня 2026 року\n📍 м. Вижниця\nОзнайомитися з результатами жеребкування можна на сайті Всеукраїнської Федерації Дартсу.\n🌐",
    "date": "2026-12-10",
    "url": "https://t.me/fullbull/13185",
    "photo": "https://cdn4.telesco.pe/file/Q5WzJiJJiqDVuK3k2H4zRTfmX7alisAkKtJwuLHTEMXYjsMNw5tjOFHkydoDeRMFizJJVlkR0rSDMKdRWoRrIQTdebsaIaJD8qfwQ3cZyxVkdf0X6SrebbyPHuFPKWxSb3C4RqiQsuWyFQZFj7aFtmPMAQUVhIMcYTND4QuzoropLC5zSjIWLwT5ywvDnbRxItNwPycBPQf1FgVcvLcMCKa4Sx0UjKiPjJtwSjOEb8sprmDg7WOJyFmMbZhHBP0h67ANBGRtHTH0ClIrx6HLH1SlNI9Io3JjLjl4L9V5A1MZHaxpNlw2IVL-cfDjqtDoVGZvz2Pq3fUZ2hqOeXRWnA.jpg"
-  },
-  {
-   "text": "🏆 SILVER GRAND FINAL 2026: ФІНАЛ УКРАЇНСЬКОЇ ДАРТС ЛІГИ!\n📅 11 грудня, у м. Вижниця — фінальні турніри сезону 2026 УДЛ:\n🎯 Чоловіки — 24 найкращі гравці\n🎯 Жінки — 8 найкращих гравчинь\n💰 Призовий фонд — 88 000 грн (68 000 грн чоловіки / 20 000 грн жінки)\n📊 Турнірні сітки та результати:\n🔹 Чоловіки\n🔹 Жінки\n📺 Прямі трансляції на YouTube-каналі УДЛ \n⏰з 12.00, 11 грудня.",
-   "date": "2026-12-10",
-   "url": "https://t.me/fullbull/13181",
-   "photo": "https://cdn4.telesco.pe/file/UrmEUxM6cA-fEP8wNoYujvFfNnBFW7nLdtMZe7bgcKs9bSB8fBze5DcL1HKxgTBN0cErx0I8TZqvk-DNxLc1JZ8SKo_CvBWci-WALhA9-TD2h5kPdt5H94S4sx06Ap8ovmGT6zawPzIdej-vFkWe55HXf8hkda5xJdB7UjcX6IVirn9XxnRUCvjO4faNgotwbZlGGZI1OmXAzeWd58NMwNSlekyi1D_oD5wUsa5b0V8tdo8F2ypUD9cxSIaU-3C9Nz_cAouenXybibwYXajsTyPMsFk2GLSD6vz6hVQJnxMeK1W2EJl2GsrKCmsypVA-SbkQAtKxjuo2r2AHwshtdg.jpg"
-  },
-  {
-   "text": "🏆 ЄВГЕН ОВСІЄНКО — ПЕРЕМОЖЕЦЬ GRAND FINAL «ЗОЛОТИЙ ДРОТИК 2026»!\n10 грудня, у м.Вижниця відбувся фінальний турнір серії «Золотий дротик» Української Дартс Ліги, за підсумками якого володарем головного трофея став Євген Овсієнко, у фіналі він переміг Владислава Мелашенка з рахунком 10:6.\n🥇 Разом із чемпіонським титулом переможець отримує 💰 20 000 грн призових та суперприз від генерального партнера darts.in.ua на вибір: комплект гравця (мішень, захист та освітлення) або брендований спортивний кост",
-   "date": "2026-12-10",
-   "url": "https://t.me/fullbull/13178",
-   "photo": "https://cdn4.telesco.pe/file/r_jLwME-1lvDkCSDpC7XdLdxDwKMD1h3K4t-KRyktpAbd8XN-_0MlvKOUgFByzTcs_2zm36JLD6nZUgaPWpL7mn8Nux2dd9RV4p6zGnCJfozoGu0ik24nQTy7akfTWJvbPBmaRc97tSisfrPnIGhuy2LbpjxJ_-d7Hnk3QNCfOWZ9Rkz46I6jdwITwG09QBLQps_9PI9tQ8j6_mjLWQvI206wTvWpKBPz6lvMqw4cvL_PrpeJ4U5MoR79_xLUEXBgfVj72qkrDbhKKTC9VItjF-21ow11MD6DLDJoT8TktQzC2hGtqNkHBZNvWoerGTxBI3qlEG_jAHZ6aBPHi-m2A.jpg"
   }
  ],
  "championsRecords": [
@@ -119844,6 +121986,24 @@
   {
    "year": 2026,
    "category": "cricket",
+   "gender": "women",
+   "place": 1,
+   "names": [
+    "Харченко Тетяна"
+   ]
+  },
+  {
+   "year": 2026,
+   "category": "501do",
+   "gender": "men",
+   "place": 1,
+   "names": [
+    "Овсієнко Євген"
+   ]
+  },
+  {
+   "year": 2026,
+   "category": "501do",
    "gender": "women",
    "place": 1,
    "names": [
@@ -119945,6 +122105,24 @@
   },
   {
    "year": 2026,
+   "category": "501do",
+   "gender": "men",
+   "place": 2,
+   "names": [
+    "Омельченко Владислав"
+   ]
+  },
+  {
+   "year": 2026,
+   "category": "501do",
+   "gender": "women",
+   "place": 2,
+   "names": [
+    "Молдован Вероніка"
+   ]
+  },
+  {
+   "year": 2026,
    "category": "мікст",
    "gender": null,
    "place": 3,
@@ -120034,6 +122212,24 @@
    "place": 3,
    "names": [
     "Терещенко Любов"
+   ]
+  },
+  {
+   "year": 2026,
+   "category": "501do",
+   "gender": "men",
+   "place": 3,
+   "names": [
+    "Могилевський Руслан"
+   ]
+  },
+  {
+   "year": 2026,
+   "category": "501do",
+   "gender": "women",
+   "place": 3,
+   "names": [
+    "Ільясова Альбіна"
    ]
   },
   {
@@ -124753,6 +126949,7 @@
   "Бородулін Дмитро",
   "Бородуліна Ганна",
   "Боцюн Костянтин",
+  "Боштога Артур",
   "Бояркін Олег",
   "Боярчук Ірина",
   "Боєв Віктор",
@@ -124785,6 +126982,7 @@
   "Білевич Олександр",
   "Білецька Олена",
   "Білодід Христина",
+  "Білоус Артем",
   "Білоус Данило",
   "Білоус Жанна",
   "Білоус Іван",
@@ -124839,6 +127037,7 @@
   "Габєліч Ясміна",
   "Гавриленко Владислав",
   "Гавриленко Роман",
+  "Гаврилиця Вікторія",
   "Гавриш Ольга",
   "Гайдукова Наталія",
   "Гайсан Ангеліна",
@@ -124868,11 +127067,14 @@
   "Гойколов Олександр",
   "Головатенко Олександр",
   "Головень Юрій",
+  "Гоменюк Дмитро",
+  "Гоменюк Максим",
   "Гончаренко Мар'яна",
   "Гончаренко Олександр",
   "Гончаренко Інна",
   "Гончаров Едуард",
   "Гончарова Марина",
+  "Гончарь Вероніка",
   "Гордієнко Христина",
   "Горняк Іштван",
   "Городецький Ілля",
@@ -124901,6 +127103,7 @@
   "Гудзь Ліна",
   "Гулякевич Олексей",
   "Гуменюк",
+  "Гунда Марія",
   "Гурський Борис",
   "Гутнік Анатолій",
   "Гученко Іван",
@@ -125013,6 +127216,7 @@
   "Клюйков Роман",
   "Князь Каріна",
   "Князєв Віктор",
+  "Кобець Тарас",
   "Кобзар Ігор",
   "Коваленко Віктор",
   "Коваль Анастасія",
@@ -125053,6 +127257,8 @@
   "Корчак Сергій",
   "Косигіна Ольга",
   "Косолапов Олег",
+  "Костащук Анастасія",
+  "Костащук Ілля",
   "Костильов Євгеній",
   "Костюшев Дмитро",
   "Костів Валерія",
@@ -125150,6 +127356,7 @@
   "Макарець Денис",
   "Макаєв Віктор",
   "Маклауд",
+  "Максимюк Максим",
   "Маламуж Олег",
   "Малашевський Євген",
   "Малюхович Євген",
@@ -125181,6 +127388,7 @@
   "Медик Руслан",
   "Мелах Костянтин",
   "Мелашенко Владислав",
+  "Мельник Артем",
   "Мельник Вікторія",
   "Мельниченко Оксана",
   "Мельтєва Ірина",
@@ -125199,6 +127407,7 @@
   "Мойсюк Віталій",
   "Мокан Денис",
   "Мокан Микола",
+  "Мокан Павло",
   "Молдован Вероніка",
   "Молдован Емілія",
   "Молдован Сергій",
@@ -125232,6 +127441,7 @@
   "Назаренко Олександр",
   "Назаренко Олексій",
   "Назаренко Ольга",
+  "Найдиш Іван",
   "Наконечников Віктор",
   "Науменко Віталій",
   "Невінчаний Едуард",
@@ -125328,6 +127538,7 @@
   "Плеша Володимир",
   "Плуталов Андрій",
   "Плясуля Станіслав",
+  "Побігушко Вадим",
   "Поденко Олена",
   "Подкопаєв Андрій",
   "Подольський Святослав",
@@ -125523,6 +127734,7 @@
   "Толкачов В'ячеслав",
   "Томків Ірина",
   "Томчук Олег",
+  "Томюк Матвій",
   "Топко Андрій",
   "Топко Олександр",
   "Топчу Владислав",
@@ -125726,6 +127938,7 @@
   "Іванов Сергій",
   "Іванщишин Орест",
   "Івасюк Віталій",
+  "Івасюк Тимофій",
   "Іващенко Ірина",
   "Івлєв Олександр",
   "Ігнатов Сергій",
