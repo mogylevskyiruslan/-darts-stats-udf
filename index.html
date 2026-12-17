@@ -806,6 +806,7 @@ body{padding-bottom:78px}
 #beta-quick .q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 12px;cursor:pointer;display:flex;flex-direction:column;gap:6px;color:var(--cream)}
 #beta-quick .q .e{font-size:22px}#beta-quick .q b{font-size:14px}#beta-quick .q small{color:var(--muted);font-size:11px}
 #beta-quick .q.reg{background:linear-gradient(135deg,#2b3cae,#22318f);border-color:var(--royal-light)}
+#beta-quick .q:last-child:nth-child(odd){grid-column:1/-1}
 .bsheet{position:fixed;inset:0;z-index:150;background:rgba(5,8,25,.72);display:none}
 .bsheet.open{display:block}
 .bpanel{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:var(--bg);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px 16px 30px}
@@ -820,6 +821,7 @@ body{padding-bottom:78px}
   .bbar{display:none}
   .dnav{display:flex}
   #beta-quick{grid-template-columns:repeat(4,1fr);padding:22px 24px 8px}
+  #beta-quick .q:last-child:nth-child(odd){grid-column:auto}
   .chipbar{top:55px;padding:12px 24px;justify-content:flex-start}
   .bsheet .bpanel{left:50%;right:auto;bottom:auto;top:12%;transform:translateX(-50%);width:460px;border-radius:18px;border:1px solid var(--line)}
 }
@@ -4203,14 +4205,12 @@ loadData();
   <a class="lg" id="beta-home" href="#" data-i18n-skip><i>ВФД</i><span>Дартс · Статистика</span></a>
   <div class="dnav" id="beta-dnav" data-i18n-skip></div>
   <div class="sp"></div>
-  <button class="cta" id="beta-reg" data-i18n-skip>Реєстрація<span class="cx"> на турніри</span></button>
   <div class="ic" id="beta-me" title="Мій простір" role="button" aria-label="Мій простір">👤</div>
   <div class="ic" id="beta-search" title="Пошук гравця" role="button" aria-label="Пошук гравця">🔍</div>
   <div class="ic" id="beta-gear" title="Меню та налаштування" role="button" aria-label="Меню">☰</div>
 </header>
 <div class="chipbar beta-hide" id="beta-chips" data-i18n-skip></div>
 <div id="beta-quick" data-i18n-skip>
-  <div class="q reg" data-go="registration"><span class="e">📝</span><b>Реєстрація</b><small>ЧУ та фінал КУ · грудень 2026</small></div>
   <div class="q" data-search="1"><span class="e">🔍</span><b>Пошук гравця</b><small>Профіль і статистика</small></div>
   <div class="q" data-go="calendar-2026"><span class="e">📅</span><b>Календар</b><small>Усі етапи 2026</small></div>
   <div class="q" data-go="current-rating"><span class="e">🏆</span><b>Рейтинг</b><small>Поточний сезон</small></div>
@@ -4218,7 +4218,6 @@ loadData();
 <div class="bbar" id="beta-bar" data-i18n-skip></div>
 <div class="bsheet" id="beta-sheet" data-i18n-skip><div class="bpanel" id="beta-panel"></div></div>
 </template>
-<script src="registration.js"></script>
 
 <script id="beta-menu-js">
 (function(){
@@ -4226,7 +4225,7 @@ loadData();
   // група -> [назва, id секції]
   // група -> [назва, ключ сторінки, [id секцій на цій сторінці]]
   var GROUPS = [
-    {id:'tour', e:'📅', t:'Турніри', items:[['Календар 2026','calendar-2026',['calendar-2026']],['Усі турніри','tournaments',['tournaments','geography']],['Draw','registration',['registration']]]},
+    {id:'tour', e:'📅', t:'Турніри', items:[['Календар 2026','calendar-2026',['calendar-2026']],['Усі турніри','tournaments',['tournaments','geography']]]},
     {id:'rate', e:'🏆', t:'Рейтинги', items:[['Поточний рейтинг','current-rating',['current-rating']],['Рейтинги сезонів','ratings',['ratings']]]},
     {id:'med',  e:'🥇', t:'Медалі',  items:[['Чемпіони ЧУ','champions',['champions']],['Призери КУ','leaderboard',['leaderboard']],['Гонка лідерів ЧУ','champions-race',['champions-race']],['Майстри спорту','masters',['masters']]]},
     {id:'stat', e:'📊', t:'Статистика', items:[['Рекорди','records',['records','nakka-records']],['Динаміка участі','growth',['growth']],['Учасники та ТОП-10','participants-chart',['participants-chart','top10-race']]]},
@@ -4323,7 +4322,7 @@ loadData();
 
   // ---- події
   document.addEventListener('click', function(e){
-    var t = e.target.closest('[data-go],[data-bar],[data-search],#beta-home,#beta-reg,#beta-search,#beta-gear,#beta-me,#beta-sheet');
+    var t = e.target.closest('[data-go],[data-bar],[data-search],#beta-home,#beta-search,#beta-gear,#beta-me,#beta-sheet');
     if(!t) {
       // будь-які внутрішні посилання #id, які вже є на сторінці
       var a = e.target.closest('a[href^="#"]');
@@ -4335,7 +4334,6 @@ loadData();
     }
     if(t.id === 'beta-sheet'){ if(e.target === t) sheet(false); return; }
     if(t.id === 'beta-home'){ e.preventDefault(); show('home'); return; }
-    if(t.id === 'beta-reg'){ show('registration'); return; }
     if(t.id === 'beta-search'){ focusSearch(); return; }
     if(t.id === 'beta-me'){ show('my-space'); return; }
     if(t.id === 'beta-gear'){ sheet(true); return; }
