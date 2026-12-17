@@ -1,6 +1,6 @@
 {
  "meta": {
-  "lastUpdated": "2026-12-16T15:58:25.707231+00:00",
+  "lastUpdated": "2026-12-17T08:15:47.603375+00:00",
   "tournamentsCount": 287,
   "parts": {
    "nakkaMatchStats": {
@@ -64000,8 +64000,8 @@
    "city": "Вижниця",
    "avg": 34.1,
    "ton80": 0,
-   "highOutCount": 1,
-   "highOut": 170,
+   "highOutCount": 0,
+   "highOut": 0,
    "bestLeg": 32,
    "rank": 5,
    "match": 4,
