@@ -948,6 +948,89 @@ html[data-theme=light] ::-webkit-scrollbar-thumb{background:#c2c9e4}
   </label>
 </nav>
 
+<section id="join" data-i18n-skip>
+<style>
+#join .jn-wrap{display:grid;grid-template-columns:1fr;gap:18px;max-width:760px}
+#join .jn-lead{color:var(--muted);font-size:15px;margin:0 0 4px;max-width:640px}
+#join form{background:linear-gradient(135deg,#182050,#10173f);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+#join label{display:grid;gap:6px;font:600 13px Inter,sans-serif;color:var(--cream)}
+#join label small{font-weight:400;color:var(--muted)}
+#join input[type=text],#join input[type=email],#join select,#join textarea{width:100%;box-sizing:border-box;background:#0c1230;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--cream);font:400 16px Inter,sans-serif}
+#join textarea{min-height:130px;resize:vertical}
+#join input:focus,#join select:focus,#join textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+#join .jn-row{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){#join .jn-row{grid-template-columns:1fr 1fr}}
+#join .jn-chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted);font-size:13px}
+#join .jn-chk input{margin-top:3px;flex:none;width:18px;height:18px}
+#join .jn-chk a{color:var(--gold)}
+#join .jn-btn{background:linear-gradient(90deg,var(--gold-2),var(--gold));color:#141c56;border:0;border-radius:10px;padding:14px 22px;font:700 15px Inter,sans-serif;cursor:pointer}
+#join .jn-btn:disabled{opacity:.6;cursor:default}
+#join .jn-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#join .jn-msg{border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+#join .jn-msg.ok{display:block;background:rgba(111,220,154,.12);border:1px solid #6fdc9a;color:#c9f5da}
+#join .jn-msg.err{display:block;background:rgba(255,107,107,.12);border:1px solid #ff6b6b;color:#ffd0d0}
+</style>
+<h2><span class="idx">✉</span> Долучитись до спільноти</h2>
+<p class="section-sub">Хочеш грати, тренувати, допомагати з організацією чи просто бути в курсі подій українського дартсу? Напиши нам, і ми відповімо на пошту.</p>
+<div class="jn-wrap">
+<form id="jn-form" novalidate>
+  <div class="jn-row">
+    <label>Ім'я та прізвище *<input type="text" id="jn-name" maxlength="100" autocomplete="name" required></label>
+    <label>Email *<input type="email" id="jn-email" maxlength="120" autocomplete="email" required></label>
+  </div>
+  <div class="jn-row">
+    <label>Місто або область <small>(необов'язково)</small><input type="text" id="jn-city" maxlength="100" autocomplete="address-level2"></label>
+    <label>Telegram чи телефон <small>(необов'язково)</small><input type="text" id="jn-phone" maxlength="60" autocomplete="tel"></label>
+  </div>
+  <label>Хто ти?
+    <select id="jn-role">
+      <option>Гравець / хочу грати</option><option>Тренер або клуб</option><option>Організатор турнірів</option><option>Суддя</option><option>Волонтер / хочу допомагати</option><option>Вболівальник</option><option>Інше</option>
+    </select>
+  </label>
+  <label>Повідомлення *<textarea id="jn-text" maxlength="3000" required placeholder="Розкажи коротко про себе й чого очікуєш від спільноти"></textarea></label>
+  <label class="jn-hp" aria-hidden="true">Сайт<input type="text" id="jn-hp" tabindex="-1" autocomplete="off"></label>
+  <label class="jn-chk"><input type="checkbox" id="jn-ok"><span>Погоджуюсь на обробку моїх даних, щоб ВФД могла мені відповісти. <a href="privacy.html" target="_blank" rel="noopener">Політика конфіденційності</a></span></label>
+  <button class="jn-btn" id="jn-send" type="submit">Надіслати</button>
+  <div class="jn-msg" id="jn-msg" role="status"></div>
+</form>
+</div>
+<script>
+(function(){
+  // Адреса веб-застосунку Google Apps Script (див. contact_apps_script.gs). Поки порожньо - форма відкриє поштову програму (mailto).
+  var CONTACT_API_URL = 'https://script.google.com/macros/s/AKfycbxRnE9f-4PzdDSmd0bI1wWWyaAV1phZ2UO_7LAyMGGO0Vw7bQb6Cly58k6LCA3rvPN9Dg/exec';
+  var CONTACT_EMAIL = 'ukraniandarts@gmail.com';
+  var t0 = Date.now();
+  function $(i){ return document.getElementById(i); }
+  function msg(cls, text){ var m = $('jn-msg'); m.className = 'jn-msg ' + cls; m.textContent = text; }
+  var form = $('jn-form'); if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = { name: $('jn-name').value.trim(), email: $('jn-email').value.trim(), city: $('jn-city').value.trim(), phone: $('jn-phone').value.trim(),
+              role: $('jn-role').value, text: $('jn-text').value.trim(), hp: $('jn-hp').value, took: Date.now() - t0 };
+    if(d.name.length < 2) return msg('err', 'Вкажи, будь ласка, ім\'я.');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.email)) return msg('err', 'Перевір email: він виглядає некоректно.');
+    if(d.text.length < 10) return msg('err', 'Напиши трохи більше в повідомленні (хоча б кілька слів).');
+    if(!$('jn-ok').checked) return msg('err', 'Потрібна згода на обробку даних.');
+    if(d.hp) return msg('ok', 'Дякуємо! Повідомлення надіслано.');
+    if(!CONTACT_API_URL){
+      var body = 'Ім\'я: ' + d.name + '\nEmail: ' + d.email + '\nМісто/область: ' + d.city + '\nКонтакт: ' + d.phone + '\nХто: ' + d.role + '\n\n' + d.text;
+      location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Долучитись до спільноти ВФД') + '&body=' + encodeURIComponent(body);
+      return msg('ok', 'Відкриваємо твою поштову програму, лишилось натиснути «Надіслати» там.');
+    }
+    var btn = $('jn-send'); btn.disabled = true; btn.textContent = 'Надсилаємо...';
+    fetch(CONTACT_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        if(r && r.ok){ form.reset(); t0 = Date.now(); msg('ok', 'Дякуємо! Повідомлення надіслано, ми відповімо на вказаний email.'); }
+        else msg('err', (r && r.error) || 'Не вдалося надіслати. Спробуй пізніше або напиши на ' + CONTACT_EMAIL);
+      })
+      .catch(function(){ msg('err', 'Не вдалося надіслати. Спробуй пізніше або напиши на ' + CONTACT_EMAIL); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Надіслати'; });
+  });
+})();
+</script>
+</section>
+
 <section id="history">
   <h2><span class="idx">01</span> Історія</h2>
   <p class="section-sub">Коротка хронологія становлення дартсу як виду спорту в Україні (за матеріалами ВФД та Вікіпедії).</p>
@@ -4214,6 +4297,7 @@ loadData();
   <div class="q" data-search="1"><span class="e">🔍</span><b>Пошук гравця</b><small>Профіль і статистика</small></div>
   <div class="q" data-go="calendar-2026"><span class="e">📅</span><b>Календар</b><small>Усі етапи 2026</small></div>
   <div class="q" data-go="current-rating"><span class="e">🏆</span><b>Рейтинг</b><small>Поточний сезон</small></div>
+  <div class="q" data-go="join"><span class="e">✉️</span><b>Долучитись</b><small>Написати нам</small></div>
 </div>
 <div class="bbar" id="beta-bar" data-i18n-skip></div>
 <div class="bsheet" id="beta-sheet" data-i18n-skip><div class="bpanel" id="beta-panel"></div></div>
@@ -4230,7 +4314,7 @@ loadData();
     {id:'med',  e:'🥇', t:'Медалі',  items:[['Чемпіони ЧУ','champions',['champions']],['Призери КУ','leaderboard',['leaderboard']],['Гонка лідерів ЧУ','champions-race',['champions-race']],['Майстри спорту','masters',['masters']]]},
     {id:'stat', e:'📊', t:'Статистика', items:[['Рекорди','records',['records','nakka-records']],['Динаміка участі','growth',['growth']],['Учасники та ТОП-10','participants-chart',['participants-chart','top10-race']]]},
     {id:'me', e:'👤', t:'Мій простір', items:[['Мій простір','my-space',['my-space']]]},
-    {id:'more', e:'ℹ️', t:'Про проєкт', items:[['Історія','history',['history']]]}
+    {id:'more', e:'ℹ️', t:'Про проєкт', items:[['Історія','history',['history']],['Долучитись','join',['join']]]}
   ];
   var HOME_IDS = ['player-search','h2h-lookup','youtube','news'];
   var BAR = [['home','🏠','Головна'],['tour','📅','Турніри'],['rate','🏆','Рейтинги'],['med','🥇','Медалі'],['stat','📊','Статистика'],['more','☰','Ще']];
