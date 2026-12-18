@@ -1,6 +1,6 @@
 {
  "meta": {
-  "lastUpdated": "2026-12-17T11:36:59.711887+00:00",
+  "lastUpdated": "2026-12-18T11:06:21.766335+00:00",
   "tournamentsCount": 287,
   "parts": {
    "nakkaMatchStats": {
@@ -123814,6 +123814,12 @@
  },
  "youtubeVideos": [
   {
+   "id": "VrkZj7DyU10",
+   "title": "Могилевський – Гакман #shorts",
+   "published": "2026-12-17",
+   "thumbnail": "https://i3.ytimg.com/vi/VrkZj7DyU10/hqdefault.jpg"
+  },
+  {
    "id": "5JKtGMwEu38",
    "title": "Шапка – Бендрик #shorts",
    "published": "2026-12-15",
@@ -123824,12 +123830,6 @@
    "title": "Ванда – Цілуйко #shorts",
    "published": "2026-12-14",
    "thumbnail": "https://i2.ytimg.com/vi/mtZBovYK4SQ/hqdefault.jpg"
-  },
-  {
-   "id": "CRkZIz-R6_k",
-   "title": "Кубок України з Дартсу. Вижниця 2026",
-   "published": "2026-12-13",
-   "thumbnail": "https://i4.ytimg.com/vi/CRkZIz-R6_k/hqdefault.jpg"
   }
  ],
  "telegramNews": [
@@ -123837,7 +123837,7 @@
    "text": "У вівторок на чемпіонаті світу ПДС жав сесії: денна 14.30 і вечірня - 21.00 за київським часом",
    "date": "2026-12-15",
    "url": "https://t.me/fullbull/13238",
-   "photo": "https://cdn4.telesco.pe/file/BcHB55duAGwUMvmNbzTHeAgp35qWglKSHABOX6xRLK1ljNeVx7wT5NPiezZ4eG5xPNviZN9g6rxl4IEf2YnoeRWavs1xYdOKmK_tE_jgFC4bE9WQ1hwknlcNxPz705wMCs4TuPdwzazq-1IOdDHvCMsTZBcdPUa0KUHFeeMvWf_Ul5AorfltjVI4WqpukghC5eFYA7LWPZuJWFMBYCZHI3jNQMcEywVx-dNmMsdKfb4Q-17GxrcABFYn5F6Z5Nwu0UQODmNA7KLD1r2rktwOFUjuzHIrr0kzunm9umaX2Xli9JzGbPQYZ6GfCidlF9XNQ6hAh6mqgkm5KUMq4t8buw.jpg"
+   "photo": "https://cdn4.telesco.pe/file/hqQ2GRh_FFqUMWe9m4RpGrc5GWBSHqu1GaMyFJrjSzKM0HINxrYmF3sZFpGT-wPigDdniRdNfJR9TzquvYsDLiohKIyJNlZnZUI-8qFi7_RwXV55T5IS7ri7xIEA66s-TbNDTRDVsO2Qgtj071kF2fki8SZMc1VrOJ9gictt8hnQkRJDiCGUATbiT4qFoYxqzq_os1rIh5euAqFm4wbIp0AP8diQErm6dxry80dmGO8FYaSJsGJhepcPfzvU1aEHzrkaBfgFXRi9Zlc-z5CrQ_i3NhYU_UyVX5DHiaON_1hNtqsRsNiCUks0ifqZhjkBiUNXTqsgCL7uUxanw0rnKQ.jpg"
   },
   {
    "text": "📈Підсумки року для Всеукраїнської Федарації Дартсу від Євгена Кудрявцева: \nЧоловіки 👇",
