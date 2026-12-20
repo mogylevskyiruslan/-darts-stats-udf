@@ -43,7 +43,7 @@
   {
    "lgid": "lg_B48f_2813",
    "title": "Cherkasy Ranking 2026",
-   "events": 10,
+   "events": 11,
    "completed": 10,
    "ok": true,
    "problems": [],
@@ -70,8 +70,8 @@
   {
    "lgid": "lg_Qdwt_2169",
    "title": "Ukrainian Cyber Darts League",
-   "events": 6,
-   "completed": 1,
+   "events": 11,
+   "completed": 6,
    "ok": true,
    "problems": [],
    "reused": 1
@@ -273,7 +273,7 @@
    "completed": 9,
    "ok": true,
    "problems": [],
-   "reused": 8
+   "reused": 9
   },
   {
    "lgid": "lg_0aG9_0231",
@@ -1387,7 +1387,7 @@
    "raw": [
     "Шильцина Юлія"
    ],
-   "events": 34,
+   "events": 35,
    "leagues": [
     "lg_0aG9_0231",
     "lg_57lb_2501",
