@@ -44,7 +44,7 @@
    "lgid": "lg_B48f_2813",
    "title": "Cherkasy Ranking 2026",
    "events": 11,
-   "completed": 10,
+   "completed": 11,
    "ok": true,
    "problems": [],
    "reused": 10
@@ -74,7 +74,7 @@
    "completed": 6,
    "ok": true,
    "problems": [],
-   "reused": 1
+   "reused": 6
   },
   {
    "lgid": "lg_ENLC_5144",
@@ -490,7 +490,7 @@
    "raw": [
     "Гомелюк Олександр"
    ],
-   "events": 62,
+   "events": 63,
    "leagues": [
     "lg_AEga_2797",
     "lg_ENLC_5144",
@@ -520,7 +520,7 @@
    "raw": [
     "Гончаренко Вадім"
    ],
-   "events": 15,
+   "events": 16,
    "leagues": [
     "lg_B48f_2813",
     "lg_omGX_8432"
@@ -1134,7 +1134,7 @@
    "raw": [
     "Савицький Юрій"
    ],
-   "events": 21,
+   "events": 22,
    "leagues": [
     "lg_AEga_2797",
     "lg_ENLC_5144",
@@ -1162,7 +1162,7 @@
    "raw": [
     "Соколова Анастасія"
    ],
-   "events": 2,
+   "events": 3,
    "leagues": [
     "lg_B48f_2813"
    ],
@@ -1409,6 +1409,17 @@
    "events": 3,
    "leagues": [
     "lg_0aG9_0231"
+   ],
+   "similarTo": []
+  },
+  {
+   "name": "Юдкін Сергій",
+   "raw": [
+    "Юдкін Сергій"
+   ],
+   "events": 1,
+   "leagues": [
+    "lg_B48f_2813"
    ],
    "similarTo": []
   },

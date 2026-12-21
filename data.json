@@ -1,6 +1,6 @@
 {
  "meta": {
-  "lastUpdated": "2026-12-20T10:45:21.219379+00:00",
+  "lastUpdated": "2026-12-21T12:53:13.054395+00:00",
   "tournamentsCount": 287,
   "parts": {
    "nakkaMatchStats": {
@@ -123814,6 +123814,12 @@
  },
  "youtubeVideos": [
   {
+   "id": "9dKWr_I64TM",
+   "title": "Дідов – Фатех Дін #shorts",
+   "published": "2026-12-20",
+   "thumbnail": "https://i2.ytimg.com/vi/9dKWr_I64TM/hqdefault.jpg"
+  },
+  {
    "id": "e1l13EzYq3A",
    "title": "Омельченко – Залевський #shorts",
    "published": "2026-12-19",
@@ -123824,20 +123830,44 @@
    "title": "Могилевський – Гакман #shorts",
    "published": "2026-12-18",
    "thumbnail": "https://i2.ytimg.com/vi/12PtYP72HCE/hqdefault.jpg"
-  },
-  {
-   "id": "VrkZj7DyU10",
-   "title": "Могилевський – Гакман #shorts",
-   "published": "2026-12-17",
-   "thumbnail": "https://i3.ytimg.com/vi/VrkZj7DyU10/hqdefault.jpg"
   }
  ],
  "telegramNews": [
   {
-   "text": "У вівторок на чемпіонаті світу ПДС жав сесії: денна 14.30 і вечірня - 21.00 за київським часом",
-   "date": "2026-12-15",
-   "url": "https://t.me/fullbull/13238",
-   "photo": "https://cdn4.telesco.pe/file/R6MKF_Ej-z4sVQmfortaOOSCSP6wsrb3RZfY6SzCuKExy2cjd_Zxvca2J5z_VYUncnry-gNAqzeefZ2YA2az1hgnEK5ChNLdMEAioz4-XNhgk1M7970r8V3r0WTJiC9BkQRqBQPPebtoMK0cTzz7rXSaxO_NAWK88988MMgDUbx992fFXb5ctKcGNW_8fIOPv5l9UNWUYi_aPcFcfrHK83oORZ4TVgR2Z3kkjqQE2nOg5L-W3jl_10wVZLbCWdIew8OC3C9AjgT7LeD8u7zMJWQWtb7DaTvjlyO4bWBpdimYxC7e5Uq0hB-XkSuyVjCTuqz3hdH020Q6OkZ-g78gaw.jpg"
+   "text": "🏆Аверін Сергій — переможець другого турніру «Портер Зима 2026-2027», який відбувся у суботу, 19-го грудня, у київському дартс-клубі «Портер».\nУ фіналі турніру Сергій переміг Дзябуру Валерія з рахунком 5-1.\n🥇Аверін С. \n🥈Дзябура В. \n🥉Бабанін Д.\n1️⃣8️⃣0️⃣ - Аверін С., Бабанін Д.\n1️⃣7️⃣0️⃣+ - Дзябура В., Логоша Є.\n👀",
+   "date": "2026-12-21",
+   "url": "https://t.me/fullbull/13278",
+   "photo": "https://cdn4.telesco.pe/file/mt3K38N6exc9-8JJSKkVvcbsCHNJJyT9PlZz5DOU98pMVl1d5rnwQ9A3bThlBjSAc8wKSz-4qoQxDQar33QaV9XB66qVGK2j4R4vcb8qCDOr7F7rlqnBmaBGejFzKMmINz2Z4zeBc6UYsi0mg31hNA0OdI-7BVvqM4ZzFRyewTX8xxwuqcYqpRiItNIvxKv0qg7hyAj4JTGk5xhtJICXpsTNuLD3hk64ISTIyDpCB1HjPnNoIhd5q9yCkLT4o8b8dzj63DdTXMj967uzbj-WfTS3H6XXghQjScl0gtxKgETIIkXSn0c9akU_ztmeoMlSksDWCG5RroGH-DH7PA17Nw.jpg"
+  },
+  {
+   "text": "🏵️Могилевський Руслан — абсолютний чемпіон у Черкасах❗️\nМогилевський не лише посів перше місце в річному рейтингу, а й виграв усі інші дисципліни цього року: DIDO, Крікет та парні Чемпіонати Черкас!\nУ неділю, 20-го грудня, Руслан став також переможцем Чемпіонату Черкас з особистого заліку.\nУ фіналі Руслан переміг Чепурного Едуарда з рахунком 5-1.\n🥇Могилевський Р. \n🥈Чепурний Е. \n🥉Бутов О.\n1️⃣8️⃣0️⃣ - Могилевський Р., Харченко Т., Чепурний Е.\n☑ Чекаути 100+: \n1️⃣1️⃣9️⃣ - Чепурний Е.\n👀",
+   "date": "2026-12-20",
+   "url": "https://t.me/fullbull/13275",
+   "photo": "https://cdn4.telesco.pe/file/sHiYueL7eiigP7mZLyJQ_fXsb5Qc6KS36Vgb3PQlp9KohbI9k-1UEAx5CJUPt6oWdyuFHUxe5Bl0lfARmEMs7b-AcvtQD4fVnkRgrZXHs1xaDUCUTy4hCV8TV35CzMtO2STcvub3TB-i98oQOJo4mJGO4SDcdUhb0LRdxQYXWmceuhvuBa95j2eRKZ2Qmu7f9GuvVINU472bPWRj_RxlL6a9nF0vVLvN06IsvStcfCvcaEk-xC_PSJ7FqIBEsBokW_g0NsVuWKFFhyWeSDJ709359-49VRZZS-MISwSLrC3_LOdtGI7TJX4w7igFACkiqGTyHoL7ZkAo4JKr6VNqGA.jpg"
+  },
+  {
+   "text": "ТОП-10 гравчинь в розрізі статистики середніх наборів на турнірах ВФД 2023–2026 років.\nЛідерка — Харченко Т. із середнім набором 51,49. Друге місце посідає Моісеєнко В. (48,55), третє — Терещенко Л. (43,97).\nСередній показник ТОП-10 гравчинь — 44,30.",
+   "date": "2026-12-20",
+   "url": "https://t.me/fullbull/13268",
+   "photo": "https://cdn4.telesco.pe/file/agtLnD9huSdvS4Uma8doTs3FelOFlNJj9c_wK3BnFi57J05p5C8JZsrj5f-erEcpNCzqysh2yx-MuYtv5datDgJCgeGaDm7u2DMx88MvICMso233mW36l0eOqIWlFbB3z5I8QakXr2_YaKW3QEbkklhbytFi8hNjvwRTck4ez6MEKRSixX_U5JlLjPUj0qL2FSD2_29nPMBA7nGxPOX3t9IMtHnmE17zwD0lga5Fdta41SFnsALh11DjsIQ95apbr04nwxtAH-8MYyFbu1-DX24p2MqnYzLs0T8L7bcLgiao30D80UgI535Vcaf6Uxk4M_FZN-lSs7A-v9cL6mHAmg.jpg"
+  },
+  {
+   "text": "ТОП-10 ЧОЛОВІКІВ СЕРЕД УЧАСНИКІВ ТУРНІРІВ ВСЕУКРАЇНСЬКОЇ ФЕДЕРАЦІЇ ДАРТСУ ЗА УСЕРЕДНЕНИМ НАБОРОМ (2023-2026)\nЛідер рейтингу найстабільніших гравців «чотирирічки» — Омельченко В. із середнім набором 68,06. \nДо трійки найкращих також увійшли Залевський В. (66,77) та Овсієнко Є. (66,03), який додався до топових гравців в останній рік, та зачепив трохи 2025.\nСередній показник всіх ТОП-10 гравців — 63,54.",
+   "date": "2026-12-20",
+   "url": "https://t.me/fullbull/13267",
+   "photo": "https://cdn4.telesco.pe/file/CQrDdn_e3YiIf0uKWuwnt7GGDzZLXJko5RGeIZ0jXIESl5NShwoFxwlHkoGyC1PE8_A3Iay5w5R_afhXmBNeFx2K1h3iWgDmnPiIA5dPa6AiXkFa0oxM1j3Nyp2Wd3w7riq8o0NOXEs711NDgeZf5_BZiIQT9erw52Cusn5IUsNRNaJSg9EzREori0QdjGa92du7le34Ny3zwxXVbgtedmfe1DZ8OXm4qDbOzp7GpmVTMmVpxxriWdrDfOTx7FS2zSRaBj7nGswAicR5el-vLy7M1Hc8msKfzzRLfQW8CplgZOZDXdMabMw7AMrfnH5A6bJ_TmTr7erbjwtR7zxA_A.jpg"
+  },
+  {
+   "text": "📈Жіночий дартс ВФД також демонструє позитивну динаміку! \nЗа чотири роки — 29 максимальних наборів 180 та 40 закриттів 100+. У 2026 році встановлено рекорд за кількістю 180 на турнірах всеукраїнської федерації дартсу у жінок(10), а найкращі показники Checkout 100+ та середнього набору зафіксовано у 2025-му.",
+   "date": "2026-12-20",
+   "url": "https://t.me/fullbull/13266",
+   "photo": "https://cdn4.telesco.pe/file/ndXihDpz5PT2RZCRhzFEqg9IRc0bE8EMhH6tncRV_bbZsXiHXbV9-HiXkSztNmY00vO0ZRd99CiK7yqKug6yCarFbzFyN4l4ZdVHdCjrLtgH6c--FHH6XCQpNeuDlUh_g0QxohCqIlryT9e_icc-osHZv5VhJHX5l0_lN6uOZdHX4YPmuNfEblvyPCHBwbod0bTXD3Gu5LSQwJC1qUSHYrohyuc4Im3eHg9qPTtU_umI2Kfr8ItVhEWKY6wavyugwIAkEe94jIzIZ8rVADlKr_8TdozDioYA0rQJLdFV1QoxbvNomlksUvYoSgesKKoapJiU4a15IkA9JQLqjdmkZg.jpg"
+  },
+  {
+   "text": "СТАТИСТИКА ТУРНІРІВ ВСЕУКРАЇНСКОЇ ФЕДЕРАЦІЇ ДАРТСУ У ЧОЛОВІКІВ (2023–2026)\n512 максимальних наборів 180 та 317 закриттів 100+ за чотири роки!\n2023-й став рекордним за кількістю 180 та великих закриттів, а 2025-й — за загальним середнім набором на турнірах (52,06).",
+   "date": "2026-12-20",
+   "url": "https://t.me/fullbull/13265",
+   "photo": "https://cdn4.telesco.pe/file/rlrsVHBlEkxNOsKeHhqCskhKlfFPycnwSlKR3xVCwZwq8axjIXIAZtbQqfzn_TM6Qa9epMvdc1PeawyNnDopL2wr3RNPnxCic691-qkC213WdmBnBJJutaAfYRSwRc2SfKZuOUQmWTCJwl1atarhOScyUdfCH7vwNzlAo-ZbnYhkris1gMSpEykXHWHHtHWlTlbXAcqQRbYudPQQicxcg13zJMXCKgda1-6DmVgjtwsLIouMyROHngOKw4aa-uTZKSlf2v4uGRG01ac8yX9bjLzx5YqXjJKDZ7zaGZvQMOzYzgLq8K4HUayiv_kFoS1bw1clgZFwWbkWGlalbJ3X3g.jpg"
   }
  ],
  "championsRecords": [
@@ -128345,6 +128375,7 @@
   },
   "Медведєв Максим": {
    "nickname": "Goopik",
+   "profession": "Залізничні перевезення",
    "birthDate": "11.09.1978",
    "region": "Донецьк",
    "startYear": "2009",
@@ -128757,8 +128788,8 @@
    "birthDate": "31.05.2012",
    "region": "Шептицький",
    "startYear": "2022",
-   "dartsManufacturer": "Red Dragon",
-   "dartsModel": "Hellfire",
+   "dartsManufacturer": "Shot",
+   "dartsModel": "Michael Smith",
    "dartsWeight": "24"
   },
   "Арійчук Святослав": {
@@ -128801,6 +128832,35 @@
    "dartsWeight": "24"
   },
   "Коломієць Олена": {
+   "dartsWeight": "24"
+  },
+  "Гакман Степан": {
+   "nickname": "гуцул",
+   "profession": "інструктор по спорту",
+   "birthDate": "31.03.1980",
+   "region": "Чернівецька обл.м.Вижниця",
+   "startYear": "2023",
+   "dartsManufacturer": "TARGET",
+   "dartsModel": "ULTRA-MARINE",
+   "dartsWeight": "24"
+  },
+  "Пекарук Ілля": {
+   "nickname": "The Baker",
+   "profession": "Software Engineer",
+   "birthDate": "26/09/2003",
+   "region": "Kharkiv",
+   "startYear": "2016",
+   "dartsManufacturer": "Legend Darts",
+   "dartsModel": "Cocked Finger - R1",
+   "dartsWeight": "22"
+  },
+  "Ігнатюк Наталія": {
+   "nickname": "Arnica",
+   "profession": "Вчитель",
+   "birthDate": "01.08.1983",
+   "startYear": "2023",
+   "dartsManufacturer": "Target",
+   "dartsModel": "Ultra-marine",
    "dartsWeight": "24"
   }
  },
