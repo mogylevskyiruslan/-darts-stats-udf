@@ -2922,6 +2922,17 @@ LATIN_TO_CYRILLIC_HOMOGLYPHS = str.maketrans({
 })
 
 
+# У кількох турнірах 2023–2024 на Nakka записані лише прізвища. Те саме прізвище
+# в чоловічій і жіночій категорії — різні люди (31.12.2026, звірено з призерами).
+SURNAME_BY_CATEGORY = {
+    ("Гончаренко", "women"): "Гончаренко Інна",
+    ("Білоус", "women"): "Білоус Жанна",
+    ("Пішта", "women"): "Пішта Людмила",
+    ("Пивошенко", "men"): "Пивошенко Максим",
+    ("Молдован", "men"): "Молдован Сергій",
+}
+_CATEGORY_NOW = None    # категорія турніру, який зараз обробляється
+
 _TRANSLIT = {"а": "a", "б": "b", "в": "v", "г": "h", "ґ": "g", "д": "d", "е": "e", "є": "ie", "ж": "zh", "з": "z",
              "и": "y", "і": "i", "ї": "i", "й": "i", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p",
              "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "kh", "ц": "ts", "ч": "ch", "ш": "sh",
@@ -2990,6 +3001,9 @@ def resolve_name(name, name_index, canonical_names=None, fuzzy_cutoff=0.88):
     # справді іноземні імена (Sol Deen, Andrzej Podgórski тощо).
     if re.search(r"[а-яіїєґА-ЯІЇЄҐ]", candidate):
         candidate = candidate.translate(LATIN_TO_CYRILLIC_HOMOGLYPHS)
+
+    if (candidate, _CATEGORY_NOW) in SURNAME_BY_CATEGORY:
+        return SURNAME_BY_CATEGORY[(candidate, _CATEGORY_NOW)]
 
     if candidate in MANUAL_NAME_ALIASES:
         return MANUAL_NAME_ALIASES[candidate]
@@ -3634,12 +3648,50 @@ def apply_chornyi_namesake_fixes(ratings, nakka_player_records, nakka_match_reco
 
 
 
+def merge_stage_stats(first, final, name_index, canonical_names):
+    """Турнір із двох частин на Nakka (відбір Golden Arrow + фінальна вісімка):
+    статистика гравця за обидві частини складається в один запис, тож турнір
+    лишається одним рядком. Місце — з фінальної частини; хто вибув раніше,
+    лишається з місцем відбору (9 і нижче)."""
+    entries, stats = {}, {}
+    for is_final, data in ((False, first), (True, final)):
+        for tpid, st in data["stats"].items():
+            name = resolve_name(data["entries"].get(tpid, tpid), name_index, canonical_names)
+            entries[name] = name
+            best = st.get("best") or 0
+            rank = st.get("rank") or 0
+            if not is_final and rank <= 8:
+                rank = 0        # пройшов далі: остаточне місце визначає фінал
+            cur = stats.get(name)
+            if cur is None:
+                cur = dict(st)
+                cur["co"] = dict(st.get("co") or {})
+                cur["best"] = best if best > 8 else 0
+                cur["rank"] = rank
+                stats[name] = cur
+                continue
+            for k, v in st.items():
+                if k in ("best", "worst", "highOut", "rank", "rnd", "rank_s2", "rnd_s2"):
+                    continue
+                if isinstance(v, (int, float)) and not isinstance(v, bool):
+                    cur[k] = (cur.get(k) or 0) + v
+            for k, c in (st.get("co") or {}).items():
+                cur["co"][k] = cur["co"].get(k, 0) + c
+            cur["highOut"] = max(cur.get("highOut") or 0, st.get("highOut") or 0)
+            if best > 8:
+                cur["best"] = min(cur["best"], best) if cur["best"] else best
+            if rank:
+                cur["rank"] = rank
+    return {"entries": entries, "stats": stats}
+
+
 def enrich_with_nakka(tournaments, name_index, canonical_names=None, known_women=None, known_men=None):
     """Проходить по всіх турнірах, тягне Nakka tdid з посилань, і додає
     t['nakkaMedals'] / t['nakkaMedalsWomen'] (надійні призери напряму з API)
     плюс повертає плаский список усіх гравець-турнір записів статистики
     (сировина для секції "Рекорди" — топ по середньому, 180-ках тощо) і
     список середніх ПО КОЖНОМУ ОКРЕМОМУ МАТЧУ (для рекорду "середній за матч")."""
+    global _CATEGORY_NOW
     cache = {}
     match_cache = {}
     player_records = []
@@ -3684,8 +3736,11 @@ def enrich_with_nakka(tournaments, name_index, canonical_names=None, known_women
             (women_tdid, "women"),
             (other_tdid, "men"),
         ):
+            _CATEGORY_NOW = None
             if not tdid:
                 continue
+            if tdid != other_tdid:
+                _CATEGORY_NOW = default_gender
             data = fetch_nakka_tournament(tdid, cache)
             fetched += 1
             if not data:
@@ -3743,6 +3798,23 @@ def enrich_with_nakka(tournaments, name_index, canonical_names=None, known_women
                                 default_gender, match_cache)
                 continue
 
+            # Дві частини одного турніру (відбір + фінал): рахуємо обидві.
+            stage_tdids = [tdid]
+            if default_gender == "men" and tdid != other_tdid:
+                _first, _final = link_tdid("men"), link_tdid("menAvg")
+            elif default_gender == "women":
+                _first, _final = link_tdid("women"), link_tdid("womenAvg")
+            else:
+                _first = _final = None
+            if (_first and _final and _first != _final and tdid in (_first, _final)
+                    and not ({_first, _final} & EXCLUDED_STATS_TDIDS)):
+                _d1, _d2 = fetch_nakka_tournament(_first, cache), fetch_nakka_tournament(_final, cache)
+                if _d1 and _d2 and not is_cricket_stats(_d1["stats"]) and not is_cricket_stats(_d2["stats"]):
+                    data = merge_stage_stats(_d1, _d2, name_index, canonical_names)
+                    stage_tdids = [_first, _final]
+                    print(f"    {t['date']} {t['name']}: пораховано відбір + фінал "
+                          f"({len(_d1['stats'])} і {len(_d2['stats'])} гравців)")
+
             for tpid, stat in data["stats"].items():
                 avg = player_avg(stat)
                 if avg is None:
@@ -3779,7 +3851,7 @@ def enrich_with_nakka(tournaments, name_index, canonical_names=None, known_women
 
             # Фаза 1: середній за окремий матч (match/list вже дає statsData,
             # без потреби в окремому запиті на кожен матч).
-            matches = fetch_match_averages(tdid, match_cache)
+            matches = [m for _st in stage_tdids for m in fetch_match_averages(_st, match_cache)]
             for m in matches:
                 stats_data = m.get("statsData") or []
                 if len(stats_data) != 2:
@@ -3860,6 +3932,7 @@ def enrich_with_nakka(tournaments, name_index, canonical_names=None, known_women
                     "city": t["city"],
                 })
 
+    _CATEGORY_NOW = None
     print(f"  Fetched {fetched} Nakka tournament records ({len(cache)} unique tdid, "
           f"{sum(1 for v in cache.values() if v)} succeeded)")
     print(f"  Fetched match-level averages: {len(match_records)} rows from "
