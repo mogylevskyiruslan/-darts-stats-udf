@@ -945,6 +945,7 @@ html[data-theme=light] ::-webkit-scrollbar-thumb{background:#c2c9e4}
   <a href="#masters">Майстри спорту</a>
   <a href="#youtube">Трансляції</a>
   <a href="#news">Новини</a>
+  <a href="#documents">Документи</a>
   <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Language"><span data-lang="uk">UA</span><span data-lang="en">EN</span></button>
   <label class="udl-toggle global-udl-toggle">
     <input type="checkbox" id="global-toggle-udl">
@@ -1459,6 +1460,8 @@ html[data-theme=light] ::-webkit-scrollbar-thumb{background:#c2c9e4}
     <div class="pp-chart-empty">Завантаження…</div>
   </div>
 </section>
+
+<section id="documents" data-i18n-skip></section>
 
 <footer>
   <div class="footer-logo"><svg id="_Шар_2" data-name="Шар 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 194.85 148">
@@ -4384,7 +4387,7 @@ loadData();
     {id:'med',  e:'🥇', t:'Медалі',  items:[['Чемпіони ЧУ','champions',['champions']],['Призери КУ','leaderboard',['leaderboard']],['Гонка лідерів ЧУ','champions-race',['champions-race']],['Майстри спорту','masters',['masters']]]},
     {id:'stat', e:'📊', t:'Статистика', items:[['Рекорди','records',['records','nakka-records']],['Динаміка участі','growth',['growth']],['Учасники та ТОП-10','participants-chart',['participants-chart','top10-race']]]},
     {id:'me', e:'👤', t:'Мій простір', items:[['Мій простір','my-space',['my-space']]]},
-    {id:'more', e:'ℹ️', t:'Про проєкт', items:[['Історія','history',['history']],['Долучитись','join',['join']]]}
+    {id:'more', e:'ℹ️', t:'Про проєкт', items:[['Документи','documents',['documents']],['Історія','history',['history']],['Долучитись','join',['join']]]}
   ];
   var HOME_IDS = ['player-search','h2h-lookup','youtube','news'];
   var BAR = [['home','🏠','Головна'],['tour','📅','Турніри'],['rate','🏆','Рейтинги'],['med','🥇','Медалі'],['stat','📊','Статистика'],['more','☰','Ще']];
@@ -4525,6 +4528,7 @@ loadData();
 <script src="checkout.js"></script>
 <script src="usage.js"></script>
 <script src="myspace.js"></script>
+<script src="documents.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>
