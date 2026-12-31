@@ -62,6 +62,7 @@ def fix_stat(name, stat):
 # Усі інші імена сайт транслітерує автоматично. Приклад:
 #   "Могилевський Руслан": "Mogylevskyi Ruslan",
 NAME_EN_OVERRIDES = {
+    "Подгурський Анджей": "Podgórski Andrzej",
     "Могилевський Руслан": "Mogylevskyi Ruslan",
 }
 
@@ -977,6 +978,7 @@ def build_canonical_names(*name_lists):
 # у Excel-файлі; оновлюється лише коли власник сайту надсилає новий
 # перевірений список.
 CURATED_PLAYER_NAMES = [
+    "Подгурський Анджей",   # 31.12.2026: повернуто (Podgórski Andrzej, грав в УДЛ)
     "Абчугський Олександр",
     "Аванесов Артур",
     "Аверін Сергій",
@@ -1888,6 +1890,9 @@ def is_pair_or_team_name(name):
 
 
 MANUAL_NAME_ALIASES = {
+    "Andrzej Podgórski": "Подгурський Анджей", "Podgórski Andrzej": "Подгурський Анджей",
+    "Andrzej Podgorski": "Подгурський Анджей", "Podgorski Andrzej": "Подгурський Анджей",
+    "Анджей Подгурський": "Подгурський Анджей", "Анджей Подгурский": "Подгурський Анджей",
     "Віталій Івасюк": "Івасюк Віталій",
     "Івасюк Виталий": "Івасюк Віталій",
     "Ивасюк Виталий": "Івасюк Віталій",
@@ -2469,7 +2474,6 @@ EXCLUDED_FROM_STATS_NAMES = {
     # але в жодну персональну статистику (Рекорди, середні, H2H) не рахуємо.
     # --- Другий раунд перевірки (602 імена) ---
     "\"rus-нi Реасe-да\"",
-    "Andrzej Podgórski",
     "PDC",
     "Ільясова Альбіна\\Лановенко Ксенія",
     "Абчугський Олександр\\Гончаров Едуард",
@@ -2918,6 +2922,53 @@ LATIN_TO_CYRILLIC_HOMOGLYPHS = str.maketrans({
 })
 
 
+_TRANSLIT = {"а": "a", "б": "b", "в": "v", "г": "h", "ґ": "g", "д": "d", "е": "e", "є": "ie", "ж": "zh", "з": "z",
+             "и": "y", "і": "i", "ї": "i", "й": "i", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p",
+             "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "kh", "ц": "ts", "ч": "ch", "ш": "sh",
+             "щ": "shch", "ю": "iu", "я": "ia", "ь": ""}
+
+
+def _person_key(name):
+    """Ключ людини: НЕ залежить від порядку слів («Владислав Мелашенко» =
+    «Мелашенко Владислав»), регістру, апострофів, и/і/ї/й, е/є та від того,
+    кирилицею чи латиницею (Vladyslav Melashenko) записано ім'я."""
+    import unicodedata
+    t = (name or "").lower()
+    if re.search(r"[а-яіїєґ]", t):
+        t = t.translate(LATIN_TO_CYRILLIC_HOMOGLYPHS)
+        t = "".join(_TRANSLIT.get(c, c) for c in t)
+    t = unicodedata.normalize("NFKD", t.replace("ł", "l"))
+    t = re.sub(r"[^a-z\s]", "", t)
+    words = []
+    for w in t.split():
+        w = w.replace("y", "i").replace("j", "i").replace("g", "h")
+        w = re.sub(r"i+", "i", w.replace("ie", "e").replace("iu", "u").replace("ia", "a"))
+        words.append(re.sub(r"(.)\1+", r"\1", w))
+    return " ".join(sorted(words))
+
+
+_PERSON_INDEX = None
+_PERSON_MERGED = {}     # як було записано -> до кого зведено (для звіту в лозі)
+
+
+def person_from_base(name):
+    """Гравець із перевіреної бази за ключем людини, або None. Лише точний збіг
+    ключа, і лише якщо в базі він рівно один — схожих людей не зливаємо."""
+    global _PERSON_INDEX
+    if _PERSON_INDEX is None:
+        tmp = {}
+        for c in CURATED_PLAYER_NAMES:
+            if len(c.split()) == 2 and not re.search(r"[/\\(),]", c):
+                tmp.setdefault(_person_key(c), set()).add(c)
+        _PERSON_INDEX = {k: next(iter(v)) for k, v in tmp.items() if len(v) == 1}
+    if not name or len(name.split()) != 2 or re.search(r"[/\\(),]", name):
+        return None
+    hit = _PERSON_INDEX.get(_person_key(name))
+    if hit and hit != name:
+        _PERSON_MERGED[name] = hit
+    return hit
+
+
 def resolve_name(name, name_index, canonical_names=None, fuzzy_cutoff=0.88):
     """Уніфікує ім'я гравця під наш канонічний формат "Прізвище Ім'я".
 
@@ -2958,6 +3009,13 @@ def resolve_name(name, name_index, canonical_names=None, fuzzy_cutoff=0.88):
 
     if len(parts) == 2:
         first_word, second_word = parts
+
+        if candidate in _CURATED_SET_CACHE():
+            return candidate
+        # Та сама людина, записана інакше («Ім'я Прізвище», латиницею, и/і/й)
+        hit = person_from_base(candidate)
+        if hit:
+            return hit
 
         if candidate in (canonical_names or []):
             return candidate
@@ -5438,7 +5496,7 @@ def canon_player_name(n):
     if n in _CURATED_SET_CACHE():
         return n
     if len(n.split()) == 2 and not re.search(r"[/(),]", n):
-        return _CANON_BY_KEY.get(_name_key(n), n)
+        return _CANON_BY_KEY.get(_name_key(n)) or person_from_base(n) or n
     return n
 
 
@@ -6727,6 +6785,10 @@ def main():
 
     data = sanitize_deep(data)
     apply_final_alias_pass(data)
+    if _PERSON_MERGED:
+        print(f"  Зведено різних написань до одного гравця: {len(_PERSON_MERGED)}")
+        for _raw, _to in sorted(_PERSON_MERGED.items()):
+            print(f"    {_raw} -> {_to}")
     data["curatedPlayerNames"] = sorted({canon_player_name(n) for n in data["curatedPlayerNames"]}, key=str.lower)
     sanity_check_or_abort(data, OUTPUT_PATH)
 
@@ -6784,6 +6846,7 @@ MANUAL_MEDAL_OVERRIDES.update({
     },
 })
 CURATED_PLAYER_NAMES = list(dict.fromkeys(CURATED_PLAYER_NAMES + ['Кисельов Максим', 'Кононов Юрій', 'Азизян Ірина', 'Хмара Юлія', "Рум'янцев Антон", 'Глобаж Олександр', 'Абдуллаєв Ельдар', 'Пугачов Олександр', 'Ружанський Михайло', 'Виноградов Олександр']))
+PLAYER_GENDER_MEN.update(["Подгурський Анджей"])  # 31.12.2026
 PLAYER_GENDER_WOMEN.update(["Азизян Ірина", "Хмара Юлія"])
 PLAYER_GENDER_MEN.update(['Кисельов Максим', 'Кононов Юрій', "Рум'янцев Антон", 'Глобаж Олександр', 'Абдуллаєв Ельдар', 'Пугачов Олександр', 'Ружанський Михайло', 'Виноградов Олександр'])
 
