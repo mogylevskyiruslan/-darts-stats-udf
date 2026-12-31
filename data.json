@@ -1,15 +1,15 @@
 {
  "meta": {
-  "lastUpdated": "2026-12-30T12:44:12.662787+00:00",
+  "lastUpdated": "2026-12-31T09:41:23.221144+00:00",
   "tournamentsCount": 287,
   "parts": {
    "nakkaMatchStats": {
     "file": "data/nakka_matches.json",
-    "count": 14202
+    "count": 14210
    },
    "nakkaH2HStats": {
     "file": "data/nakka_h2h.json",
-    "count": 7101
+    "count": 7105
    }
   }
  },
@@ -56124,6 +56124,24 @@
    "winMatch": 1,
    "winLeg": 5,
    "coPct": 8.68
+  },
+  {
+   "name": "Подгурський Анджей",
+   "gender": "men",
+   "isUDL": true,
+   "date": "15.08.2026",
+   "tournament": "UDL FEST 2 CB&V SILVER",
+   "city": "Львів",
+   "avg": 32.55,
+   "ton80": 0,
+   "highOutCount": 0,
+   "highOut": 7,
+   "bestLeg": 59,
+   "rank": 0,
+   "match": 4,
+   "winMatch": 0,
+   "winLeg": 1,
+   "coPct": 2.21
   },
   {
    "name": "Мелашенко Владислав",
@@ -123843,7 +123861,7 @@
    "text": "26 грудня 2026 року на базі Центру підтримки ВПО Кальчицької громади «Серце Сходу» в місті Києві відбувся відкритий Кубок Кальчицької громади та ГО «Донецька ТО ВФСТ «Колос»» з дартсу серед чоловіків та жінок, присвячений Різдвяним і Новорічним святам.\nУ змаганнях взяли участь понад 30 спортсменів із різних територіальних громад Донеччини, міст Мелітополя й Енергодара Запорізької області, а також м.Києва.\nПідсумки змагань\nСеред жінок:\n🥇 1 місце — Зайцева І.\n🥈 2 місце — Ледєньова Н.\n🥉 3 місце — Г",
    "date": "2026-12-28",
    "url": "https://t.me/fullbull/13324",
-   "photo": "https://cdn4.telesco.pe/file/Y-ded7Z3s8D0Qotuz93F0Jj4xsAW0zvO2pa0urpz1Ps6awGxq66xqMTxhwf7_ytgLFxlL3oSn6vAlQFIXswprNjynI7mQ8BAKFli-4Q7MJUmuE9jXYkw1aK4pQ4x9HvG2Zj0mZr4QFZh2a29tXtlJibnMdk6lw8tfzU9StZH2eBkx5jxHGYdCKP-a2n47UHM37thH2eXInYj7jOw-p0V2NlLbppSGqNgZOivHSeD1X1TmhEDEERg3Uie7dx9prFmJo3bS_8gS_EWWiefJSeZJv9uxpAe014a3u3syNMn_aRe43cGTSIgAV52J5_Fu2gp2yzLKmQqCh_4TJ6cnlC5_A.jpg"
+   "photo": "https://cdn4.telesco.pe/file/mDrcHC3HmibavxmiInVd2cQyR-C0fudJ5Cc1gEkBwIij6vIuYEYHhLBOTobvpMRghb-9HOzDFuKHGxTPsbeAO2nWZh5uKV7bRDKtlJ2-0-vMRuB3u7vK25xv65ah2sWxWROP1zcLLDFh7PFEKti2Nn-A-Bd_oIMTozYmupXyLO9tFCywcM2in5tPyaD0byjsG22ck3IlXEiviXy1JAsQWcer4Fb9OEMRtnYVt5Ojudbe4suC0gM-519LRa3WpLUyM_BqHsSoyV2PQG2D0Sok5VfRfRIx5mL741xZD_e4oODODBRKKHxdY15gCwff8cm-zJn-EURzAogvaiD-7ZvfnA.jpg"
   }
  ],
  "championsRecords": [
@@ -129554,6 +129572,7 @@
   "Плясуля Станіслав",
   "Побігушко Вадим",
   "Побігушко Даніела",
+  "Подгурський Анджей",
   "Поденко Олена",
   "Подкопаєв Андрій",
   "Подольський Святослав",
@@ -129968,9 +129987,16 @@
   "Іщенко Сергій"
  ],
  "nameEn": {
+  "Подгурський Анджей": "Podgórski Andrzej",
   "Могилевський Руслан": "Mogylevskyi Ruslan"
  },
  "nameAliases": {
+  "Andrzej Podgórski": "Подгурський Анджей",
+  "Podgórski Andrzej": "Подгурський Анджей",
+  "Andrzej Podgorski": "Подгурський Анджей",
+  "Podgorski Andrzej": "Подгурський Анджей",
+  "Анджей Подгурський": "Подгурський Анджей",
+  "Анджей Подгурский": "Подгурський Анджей",
   "Віталій Івасюк": "Івасюк Віталій",
   "Івасюк Виталий": "Івасюк Віталій",
   "Ивасюк Виталий": "Івасюк Віталій",
