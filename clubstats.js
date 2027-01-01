@@ -2,13 +2,14 @@
    Видимі лише самому гравцеві; які турніри сюди потрапляють, визначає адміністратор (t_class). */
 (function () {
   'use strict';
-  var C = { list: [] };
+  var C = { list: [], go: false };
   function MS() { return window.__ms; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function dmy(s) { var p = String(s || '').split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : ''; }
   function f1(x) { return x.toFixed(1).replace('.', ','); }
   function load() {
     // необов'язково: якщо функції в базі ще немає, журнал працює як раніше
+    Promise.resolve(MS().sb().rpc('t_me')).then(function (r) { var g = !!(r && !r.error && r.data && r.data.create); if (g !== C.go) { C.go = g; if (document.querySelector('#my-space .ms-tabs button.on[data-t="events"]')) MS().render(); } }, function () { });
     return Promise.resolve(MS().sb().rpc('t_my_club')).then(function (r) { C.list = r && !r.error && Array.isArray(r.data) ? r.data : []; }, function () { C.list = []; }).then(merge);
   }
   function sum(L) {
@@ -42,7 +43,7 @@
       g.l.map(function (x) { return '<div class="cs-m"><span><b>' + esc(x.opp) + '</b><small>' + stage(x) + (x.st ? ' · середній ' + f1(x.st.darts ? x.st.pts / x.st.darts * 3 : 0) + (x.st.n180 ? ' · 180: ' + x.st.n180 : '') + (x.st.hi ? ' · закриття ' + x.st.hi : '') : ' · без лічильника') + '</small></span><b class="' + (x.w > x.l ? 'cs-w' : 'cs-l') + '">' + x.w + ':' + x.l + '</b></div>'; }).join('') +
       '<p class="sub" style="margin:10px 0">' + (s.n ? 'Перші 9 дротиків: ' + s.avg9 + ' · подвоєння: ' + s.co : '') + '</p><a class="ms-btn sec sm" style="display:inline-block;text-decoration:none;margin-bottom:8px" href="turnir.html#' + esc(q.code) + '">Відкрити турнір</a></details><button class="ms-x" data-thide="' + esc(q.code) + '" type="button" title="Сховати цей турнір" aria-label="Сховати: ' + esc(q.title) + '">🙈</button></div>';
   }
-  function foot() { var n = hid().filter(function (c) { return C.list.some(function (x) { return x.code === c; }); }).length; return n ? '<p style="margin:10px 0 0"><button type="button" class="ms-btn sec sm" data-tunhide="1">Показати сховані турніри (' + n + ')</button></p>' : ''; }
+  function foot() { var go = C.go ? '<p style="margin:12px 0 0"><a class="ms-btn sm" style="display:inline-block;text-decoration:none" href="turnir.html">🎯 Турніри і ліги (бета)</a></p>' : ''; var n = hid().filter(function (c) { return C.list.some(function (x) { return x.code === c; }); }).length; return go + (n ? '<p style="margin:10px 0 0"><button type="button" class="ms-btn sec sm" data-tunhide="1">Показати сховані турніри (' + n + ')</button></p>' : ''); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-thide],[data-tunhide]'); if (!b || !b.closest('#my-space')) return;
     if (b.hasAttribute('data-tunhide')) { setHid([]); merge(); MS().render(); return; }
@@ -59,6 +60,6 @@
     exportSheets: function () {
       return C.list.length ? [{ name: 'Матчі турнірів', rows: [['Дата', 'Турнір', 'Етап', 'Суперник', 'Леги', 'Середній', '180', 'Закриття']].concat(C.list.map(function (x) { return [dmy(x.day), x.title, stage(x), x.opp, x.w + ':' + x.l, x.st && x.st.darts ? Math.round(x.st.pts / x.st.darts * 30) / 10 : '', x.st ? x.st.n180 : '', x.st && x.st.hi || '']; })) }] : [];
     },
-    reset: function () { C.list = []; }
+    reset: function () { C.list = []; C.go = false; }
   });
 })();
