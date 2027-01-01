@@ -35,6 +35,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--muted);padding:8px 0;
 .ov{position:fixed;inset:0;background:rgba(5,8,25,.7);z-index:50;display:flex;align-items:flex-end;justify-content:center}.dl{background:var(--panel);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:92vh;overflow:auto;outline:0}@media(min-width:560px){.ov{align-items:center}.dl{border-radius:16px}}
 .rs{margin:12px 0}.chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.ch{width:46px;height:46px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--cream);font:700 17px Inter,sans-serif;cursor:pointer}.ch.on{background:var(--gold);border-color:var(--gold);color:#101535}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--cream);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;font-size:14px;z-index:60;width:max-content;max-width:calc(100vw - 32px)}.toast.bad{background:#b3261e;color:#fff}
+body.tv{overflow:hidden}body.tv header{display:none}body.tv #app{max-width:none;padding:0}.tv0{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:1.6vh 1.6vw;font-size:clamp(12px,1.25vw,30px);overflow:hidden}.th{display:flex;align-items:center;gap:1.2vw;margin-bottom:1.6vh}.th h1{flex:1;min-width:0;margin:0;font-size:1.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.th>b{font-size:1.3em;color:var(--gold)}html[data-theme=light] .th>b{color:var(--royal)}.th>span{color:var(--muted)}.th .b{opacity:.55;padding:6px 12px}
+.tg{display:grid;gap:1.4vh 1vw;flex:1;min-height:0;align-content:start}.t4{grid-template-columns:repeat(2,minmax(0,1fr))}.t2{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9vh 1vw}.t3{grid-template-columns:repeat(3,minmax(0,1fr))}.tc,.tn{background:var(--panel);border:1px solid var(--line);border-radius:.6em;padding:.7em .9em;min-width:0}.tc small,.tn small{color:var(--muted);font-size:.85em}.tc h3{font-size:1.1em;margin:0 0 .2em}.tl{display:flex;align-items:baseline;gap:.8em;font-size:1.45em;font-weight:600}.tl span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tl i{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}.tl b{min-width:1.2em;text-align:right;color:var(--gold);font-weight:800}html[data-theme=light] .tl b{color:var(--royal)}.tn div{display:flex;gap:.6em;font-size:1.15em;font-weight:600}.tn div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tn em{color:var(--muted);font-style:normal}
+.tc .t{font-size:1em;margin:0}.tc .t th{font-size:.75em;padding:.15em .3em}.tc .t td{padding:.28em .3em}.tb{display:flex;gap:1vw;flex:1;min-height:0}.tk{flex:1;min-width:0;display:flex;flex-direction:column}.tk h3{font-size:1.05em;margin:0 0 .5vh}.tk>div{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-around}.tv0 .km{font-size:1.1em}.tv0 .kp{min-height:1.85em;padding:.28em .6em}.tw{margin:auto;font-size:2.2em;font-weight:700;display:grid;gap:.5em}.tw div{display:flex;gap:.7em;align-items:center}.tv-off{position:fixed;bottom:1vh;left:0;right:0;text-align:center;color:#f5a35a;margin:0}
+@media(max-width:700px){.t4,.t2,.t3{grid-template-columns:minmax(0,1fr)}.tv0{overflow:auto}body.tv{overflow:auto}.tb{overflow-x:auto}.tk{flex:0 0 200px}}
 .lv{color:var(--good)!important}.m[data-a=play] .s{background:var(--gold);border-color:var(--gold);color:#101535;font-weight:700}.m[data-a=play] .s .lv{color:#101535!important}.dl>.row:not(.end){margin-top:12px}.km.live{border-color:var(--good)}.pinv{font:800 30px/1 Montserrat,Inter,monospace;letter-spacing:.18em;margin:10px 0}.pin{text-transform:uppercase;letter-spacing:.15em;font-weight:700;margin:4px 0 10px}#jf select{margin-top:4px}
 .sc{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;outline:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:auto;touch-action:manipulation}.sc>*{width:100%;max-width:620px;margin-left:auto;margin-right:auto}
 .sh{display:flex;align-items:center;gap:10px;padding:8px 12px}.st{flex:1;min-width:0;text-align:center;line-height:1.2}.st small{display:block;color:var(--muted);font-size:12px}.sn{flex:none;font-size:12px;color:var(--muted);width:92px;text-align:right}.sn.w{color:#f5a35a}html[data-theme=light] .sn.w{color:#a04a00}
@@ -324,10 +328,10 @@ var MATCH = (function () {
   }
 
   function route() {
-    var h = decodeURIComponent(location.hash.slice(1)).split('/'); S.draw = null; S.tie = null; S.paste = false; close();
+    var h = decodeURIComponent(location.hash.slice(1)).split('/'); S.scr = false; S.draw = null; S.tie = null; S.paste = false; close();
     if (h[0] === 'new') { S.view = 'form'; S.ev = null; S.code = null; S.form = null; render(); return; }
-    if (h[0]) { var ch = S.code !== h[0]; S.view = 'ev'; S.code = h[0]; S.tab = h[1] || ''; if (h[1] === 'join') { S.pin = h[2] || ''; S.tab = 'play'; history.replaceState(null, '', '#' + h[0] + '/play'); } if (ch) { S.ev = null; S.err = ''; render(); refresh(); } else render(); return; }
-    S.view = 'list'; S.code = null; S.ev = null; render(); refresh();
+    if (h[0]) { var ch = S.code !== h[0]; S.view = 'ev'; S.code = h[0]; S.tab = h[1] || ''; S.scr = h[1] === 'screen'; if (h[1] === 'join') { S.pin = h[2] || ''; S.tab = 'play'; history.replaceState(null, '', '#' + h[0] + '/play'); } if (ch) { S.ev = null; S.err = ''; render(); refresh(); } else render(); return; }
+    S.scr = false; S.view = 'list'; S.code = null; S.ev = null; render(); refresh();
   }
   function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
   function refresh(quiet) {
@@ -345,6 +349,7 @@ var MATCH = (function () {
   // ================== вигляд ==================
   function render() {
     var y = window.scrollY, a = document.activeElement, id = a && a.id, pos = null; try { pos = a && a.selectionStart; } catch (e) { }
+    if (!S.scr) document.body.classList.remove('tv');
     app.innerHTML = S.view === 'form' ? viewForm() : S.view === 'ev' ? viewEv() : viewList();
     if (id) { var n = document.getElementById(id); if (n && app.contains(n)) { n.focus({ preventScroll: true }); try { if (pos != null) n.setSelectionRange(pos, pos); } catch (e) { } } }
     window.scrollTo(0, y);
@@ -419,6 +424,7 @@ var MATCH = (function () {
     if (e.manage) a.push(['edit', 'Керування']); return a;
   }
   function viewEv() {
+    document.body.classList.toggle('tv', !!S.scr); if (S.scr && S.ev) return viewScreen();
     if (S.err) return '<a class="bk" href="#">← Турніри</a><div class="card bad">' + esc(S.err) + '</div>';
     if (!S.ev) return '<div class="card mut">Завантаження…</div>';
     var e = S.ev, T = tabs(), t = S.tab; if (!T.some(function (x) { return x[0] === t; })) t = S.tab = e.status !== 'draft' && e.status !== 'done' && !e.manage && (dev() || e.me != null) ? 'play' : { draft: 'players', groups: 'groups', ko: 'ko', done: 'res' }[e.status];
@@ -536,6 +542,7 @@ var MATCH = (function () {
   // ---------- керування ----------
   function viewEdit() {
     var e = S.ev, act_ = e.sides.filter(function (x) { return !x.out; }), h = '<div class="card"><b>Посилання на турнір</b><p class="mut">' + (e.status === 'draft' ? 'Запрацює для інших після публікації жеребкування.' : 'Дивитися може кожен, хто має посилання, без входу.') + '</p><button class="b" data-a="copy">Скопіювати посилання</button></div>' +
+      (e.status === 'draft' ? '' : '<div class="card"><b>Екран для залу</b><p class="mut">Відкрийте на телевізорі або проєкторі. Матчі наживо, таблиці груп і сітка змінюються самі.</p><a class="b" href="#' + S.code + '/screen">Відкрити екран</a></div>') +
       '<div class="card"><b>Код турніру для гравців</b><p class="pinv">' + esc(e.pin || '') + '</p><p class="mut">З ним гравець відкриває свої матчі на будь-якому пристрої. Учасникам із тур-картою, які увійшли на сайт, код не потрібен.</p><div class="row"><button class="b" data-a="copyp">Посилання разом із кодом</button><button class="b" data-a="repin">Змінити код</button></div></div>' + viewForm();
     if (e.status === 'groups' || e.status === 'ko') h += '<div class="card"><b>Зняти гравця</b><p class="mut">Його незіграні матчі стануть технічними поразками. Зіграні лишаться.</p><div class="row"><select class="in gx" id="wd" aria-label="Гравець"><option value="">Оберіть гравця</option>' + act_.map(function (x) { return opt(x.n, x.name, ''); }).join('') + '</select><button class="b" data-a="wd">Зняти</button></div></div>';
     if (e.owner || e.admin) h += '<div class="card"><b>Помічники</b><p class="mut">Можуть вводити результати і керувати турніром. Входять зі своєю поштою.</p>' + (e.helpers || []).map(function (m) { return '<div class="row hp"><span class="gx">' + esc(m) + '</span><button class="x" data-a="unhelp" data-v="' + esc(m) + '" aria-label="Прибрати: ' + esc(m) + '">✕</button></div>'; }).join('') + '<form id="hf" class="row"><input class="in gx" type="email" required placeholder="пошта помічника" aria-label="Пошта помічника"><button class="b">Додати</button></form></div>';
@@ -589,6 +596,7 @@ var MATCH = (function () {
         return pre.then(function () { return rpc('t_publish', { p_code: S.code, p_place: pc, p_matches: ms }); }).then(function () { S.draw = null; S.tab = ''; });
       }, 'Жеребкування опубліковано').then(function (ok) { if (ok) go(S.code + '/' + (dr.ko ? 'ko' : 'groups')); });
     }
+    else if (a === 'full') { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () { }); } catch (z) { } }
     else if (a === 'play') play(+b.getAttribute('data-id'));
     else if (a === 'stat') statDlg(+b.getAttribute('data-id'));
     else if (a === 'resume') openSc(lsGet('vfdt_m_' + b.getAttribute('data-id')));
@@ -794,6 +802,37 @@ var MATCH = (function () {
     var m = S.ev.matches.filter(function (x) { return x.id === id; })[0]; if (!m) return;
     rpc('t_log', { p_match: id }).then(function (l) { if (!l) { toast('Статистики немає: рахунок уведено вручну'); return; } modal(sumHtml(l, nm(m.a), nm(m.b)) + '<div class="row end"><button class="b main" data-x="no">Закрити</button></div>').addEventListener('click', function (e) { if (e.target.closest('[data-x]')) close(); }); }).catch(fail);
   }
+
+  // ================== екран для залу ==================
+  function tvPages() {
+    var e = S.ev, P = [], c = calc(), ms = e.matches, live = ms.filter(function (m) { return !m.done && m.busy && m.a && m.b; }), i;
+    function lab(m) { return (m.board ? 'Дошка ' + m.board + ' · ' : '') + (m.grp ? 'група ' + gr(m.grp) : CORE.koName(m.key)); }
+    for (i = 0; i < live.length; i += 8) P.push({ t: 'Зараз грають', h: '<div class="tg t4">' + live.slice(i, i + 8).map(function (m) {
+      var v = m.live || { la: 0, lb: 0, ra: 501, rb: 501 }, z = !v.ra || !v.rb;
+      return '<div class="tc"><small>' + lab(m) + '</small>' + [[m.a, v.la, z ? 501 : v.ra], [m.b, v.lb, z ? 501 : v.rb]].map(function (q) { return '<div class="tl"><span>' + esc(nm(q[0])) + '</span><i>' + q[2] + '</i><b>' + q[1] + '</b></div>'; }).join('') + '</div>';
+    }).join('') + '</div>' });
+    var next = [], wait = ms.filter(function (m) { return !m.done && !m.busy && m.a && m.b; }), cnt = {};
+    wait.forEach(function (m) { var k = m.board || 0; cnt[k] = (cnt[k] || 0) + 1; if (cnt[k] <= 2) next.push(m); }); next.sort(function (a, b) { return (a.board || 99) - (b.board || 99) || a.ord - b.ord; });
+    for (i = 0; i < next.length; i += 16) P.push({ t: 'Наступні матчі', h: '<div class="tg t2">' + next.slice(i, i + 16).map(function (m) { return '<div class="tn"><small>' + lab(m) + (m.marker ? ' · рахує ' + esc(nm(m.marker)) : '') + '</small><div><span>' + esc(nm(m.a)) + '</span><em>–</em><span>' + esc(nm(m.b)) + '</span></div></div>'; }).join('') + '</div>' });
+    if (c.G && !c.ko.length) { var q = koKey(c.G), take = q === 's' ? 4 : q ? 2 : 0, per = 6; for (i = 0; i < c.T.length; i += per) P.push({ t: 'Групи', h: '<div class="tg t3">' + c.T.slice(i, i + per).map(function (t, j) { return '<div class="tc"><h3>Група ' + gr(i + j + 1) + '</h3><table class="t">' + TH + '<tbody>' + t.rows.map(function (x) { return row(x, x.place, c.doneG[i + j] && x.place <= take); }).join('') + '</tbody></table></div>'; }).join('') + '</div>' }); }
+    if (c.ko.length) {
+      var size = 0, st = 0; c.ko.forEach(function (m) { if (m.key === 'k3') return; var r = +m.key.slice(1).split('-')[0]; size = Math.max(size, r); if (!m.done) st = Math.max(st, r); });
+      st = Math.min(size, Math.max(st, 16)); var parts = Math.max(1, st / 16);
+      for (var p = 0; p < parts; p++) {
+        var cols = ''; for (var r = st; r >= 2; r /= 2) { var n = r / 2 / parts; if (n < 1) break; cols += '<div class="tk"><h3>' + CORE.koName('k' + r) + '</h3><div>' + c.ko.filter(function (m) { if (m.key === 'k3' || +m.key.slice(1).split('-')[0] !== r) return false; var z = +m.key.split('-')[1] - 1; return z >= p * n && z < (p + 1) * n; }).sort(function (a, b) { return a.key.split('-')[1] - b.key.split('-')[1]; }).map(tm).join('') + '</div></div>'; }
+        P.push({ t: 'Плей-оф' + (parts > 1 ? ', частина ' + (p + 1) + ' з ' + parts : ''), h: '<div class="tb">' + cols + '</div>' });
+      }
+      if (e.status === 'done') { var pl3 = CORE.places(c.ko).filter(function (x) { return /^[1234]$/.test(x[0]); }); P.unshift({ t: 'Підсумок', h: '<div class="tw">' + pl3.map(function (x) { return '<div><b>' + ({ 1: '🥇', 2: '🥈', 3: '🥉' }[x[0]] || x[0]) + '</b><span>' + esc(nm(x[1])) + '</span></div>'; }).join('') + '</div>' }); }
+    }
+    function tm(m) { var v = m.live || m, sh = m.done && m.kind !== 'bye' || m.live; return '<div class="km' + (m.live ? ' live' : '') + (m.done ? ' done' : '') + '">' + [[m.a, v.la, m.done && m.la > m.lb], [m.b, v.lb, m.done && m.lb > m.la]].map(function (q) { return '<span class="kp' + (q[2] ? ' win' : '') + '"><span>' + (q[0] ? esc(nm(q[0])) : m.kind === 'bye' ? 'вільно' : '') + '</span><b>' + (sh ? q[1] : '') + '</b></span>'; }).join('') + '</div>'; }
+    return P.length ? P : [{ t: '', h: '<div class="tw">Незабаром почнемо</div>' }];
+  }
+  function viewScreen() {
+    var P = tvPages(); S.pg = (S.pg || 0) % P.length; var x = P[S.pg];
+    return '<div class="tv0"><div class="th"><h1>' + esc(S.ev.title) + '</h1><b>' + x.t + '</b><span>' + (P.length > 1 ? (S.pg + 1) + '/' + P.length : '') + '</span><button class="b" id="tv-f" data-a="full" aria-label="На весь екран">⛶</button><a class="b" href="#' + S.code + '" aria-label="Закрити екран">✕</a></div>' + x.h + (S.offline ? '<p class="tv-off">Немає зв\'язку, дані можуть бути застарілі</p>' : '') + '</div>';
+  }
+  setInterval(function () { if (S.scr && S.ev && !dlg) { S.pg = (S.pg || 0) + 1; render(); } }, 12000);
+  setInterval(function () { if (S.scr && S.ev && !S.busy) refresh(true); }, 5000);
 
   // ---------- старт ----------
   // щоб сторінка відкривалась у залі без інтернету
