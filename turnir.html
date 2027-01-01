@@ -261,7 +261,7 @@ var MATCH = (function () {
   var app = document.getElementById('app'), sb = null, me = null, uid = null;
   var S = { view: 'list', code: null, tab: '', ev: null, list: null, draw: null, err: '', busy: false, form: null, seq: 0, tie: null, paste: false };
   var BASE = null;                                                             // гравці з бази сайту
-  var GN = { men: 'Чоловіки', women: 'Жінки', open: 'Відкрита' }, ST = { draft: 'Чернетка', groups: 'Групи', ko: 'Плей-оф', done: 'Завершено' }, GAME = { '501do': '501DO', '501dido': '501DIDO' };
+  var GN = { men: 'Чоловіки', women: 'Жінки', open: 'Відкрита' }, ST = { draft: 'Чернетка', groups: 'Групи', ko: 'Плей-оф', done: 'Завершено' }, LV = { ua: 'Всеукраїнський', reg: 'Регіональний', club: 'Локальний' }, GAME = { '501do': '501DO', '501dido': '501DIDO' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function dmy(s) { var p = String(s || '').split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : ''; }
@@ -270,7 +270,7 @@ var MATCH = (function () {
   function gr(n) { return CORE.L[n - 1]; }
   function toast(m, bad) { var o = document.querySelector('.toast'); if (o) o.remove(); var t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, bad ? 6000 : 2600); }
   function netErr() { var e = new Error('Немає зв\'язку з сервером'); e.net = true; return e; }
-  function rpc(n, a) { return Promise.resolve(sb.rpc(n, a || {})).then(function (r) { if (r.error && !r.error.code && /fetch|network|load failed|timeout/i.test(r.error.message || '')) throw netErr(); if (r.error) throw new Error(r.error.code === 'PGRST202' ? 'У базі немає потрібних функцій: виконайте schema11.sql і schema12.sql у Supabase' : r.error.message); return r.data; }, function () { throw netErr(); }); }
+  function rpc(n, a) { return Promise.resolve(sb.rpc(n, a || {})).then(function (r) { if (r.error && !r.error.code && /fetch|network|load failed|timeout/i.test(r.error.message || '')) throw netErr(); if (r.error) throw new Error(r.error.code === 'PGRST202' ? 'У базі немає потрібних функцій: виконайте нові файли schema у Supabase' : r.error.message); return r.data; }, function () { throw netErr(); }); }
   function fail(e) { S.busy = false; toast(e && e.message || 'Помилка', true); }
   function act(p, ok) { if (S.busy) return Promise.resolve(false); S.busy = true; return p().then(function (r) { S.busy = false; if (ok) toast(ok); return refresh().then(function () { return r === undefined || r === null ? true : r; }); }).catch(function (e) { fail(e); return false; }); }
 
@@ -328,7 +328,7 @@ var MATCH = (function () {
   }
 
   function route() {
-    var h = decodeURIComponent(location.hash.slice(1)).split('/'); S.scr = false; S.draw = null; S.tie = null; S.paste = false; close();
+    var h = decodeURIComponent(location.hash.slice(1)).split('/'); S.scr = false; S.cls = null; S.draw = null; S.tie = null; S.paste = false; close();
     if (h[0] === 'new') { S.view = 'form'; S.ev = null; S.code = null; S.form = null; render(); return; }
     if (h[0]) { var ch = S.code !== h[0]; S.view = 'ev'; S.code = h[0]; S.tab = h[1] || ''; S.scr = h[1] === 'screen'; if (h[1] === 'join') { S.pin = h[2] || ''; S.tab = 'play'; history.replaceState(null, '', '#' + h[0] + '/play'); } if (ch) { S.ev = null; S.err = ''; render(); refresh(); } else render(); return; }
     S.scr = false; S.view = 'list'; S.code = null; S.ev = null; render(); refresh();
@@ -339,7 +339,7 @@ var MATCH = (function () {
     if (S.view === 'list') { if (!me || !me.email) return Promise.resolve(); return rpc('t_list').then(function (d) { if (q !== S.seq) return; S.list = d; S.err = ''; render(); }).catch(function (e) { S.err = e.message; if (!quiet) render(); }); }
     if (S.view === 'ev' && S.code) return rpc('t_get', { p_code: S.code }).then(function (d) {
       if (q !== S.seq) return; if (S.offline) { S.offline = false; quiet = false; } if (quiet && S.ev && d && d.updated === S.ev.updated) return;
-      if (quiet && (dlg || SC || S.draw || S.tie || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || ''))) return;
+      if (quiet && (dlg || SC || S.cls || S.draw || S.tie || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || ''))) return;
       S.offline = false; if (d) lsSet('vfdt_ev_' + S.code, d); S.ev = d; S.err = d ? '' : 'Турнір не знайдено або його ще не опубліковано.'; if (!d || !d.manage || S.tab !== 'edit') S.form = null; render();
     }).catch(function (e) { if (e.net && q === S.seq) { var c = S.ev || lsGet('vfdt_ev_' + S.code); if (c) { S.ev = c; S.offline = true; S.err = ''; if (!quiet) render(); return; } } if (!quiet) { S.err = e.message; render(); } });
     return Promise.resolve();
@@ -368,7 +368,7 @@ var MATCH = (function () {
       return '<a class="card ev" href="#' + esc(x.code) + '"><span><b>' + esc(x.title) + '</b><small>' + dmy(x.day) + (x.place ? ' · ' + esc(x.place) : '') + ' · ' + GN[x.gender] + ' · ' + pl(x.n, 'учасник', 'учасники', 'учасників') + '</small></span>' + badge(x) + '</a>';
     }).join('');
   }
-  function badge(x) { return '<span class="bd s-' + x.status + '">' + ST[x.status] + '</span>' + (x.official ? '<span class="bd off">Офіційний</span>' : ''); }
+  function badge(x) { return '<span class="bd s-' + x.status + '">' + ST[x.status] + '</span>' + (x.level && x.level !== 'club' ? '<span class="bd off">' + LV[x.level] + '</span>' : ''); }
 
   // ---------- форма ----------
   function defForm() {
@@ -397,6 +397,8 @@ var MATCH = (function () {
       if (k.indexOf('cfg.') === 0) S.form.cfg[k.slice(4)] = v; else S.form[k] = v;
       if (e.target.getAttribute('data-re')) render();
     }
+    if (e.target.id === 'c-l') { var lv = e.target.value; S.cls = { level: lv, pub: lv !== 'club', jour: lv !== 'ua' }; render(); }          // типові позначки для цього виду
+    else if (e.target.id === 'c-j' || e.target.id === 'c-p') S.cls = { level: document.getElementById('c-l').value, pub: document.getElementById('c-p').checked, jour: document.getElementById('c-j').checked };
     if (e.target.id === 'p-q') suggest(e.target.value);
   });
   app.addEventListener('submit', function (e) {
@@ -410,6 +412,7 @@ var MATCH = (function () {
       var js = document.getElementById('j-s').value, jp = document.getElementById('j-p'); if (jp && !jp.value.trim()) { toast('Введіть код турніру', true); return; } if (js === '') { toast('Оберіть себе у списку', true); return; } if (S.busy) return; S.busy = true;
       joinDev(js === '0' ? null : +js, jp && jp.value).then(function (r) { S.busy = false; lsSet('vfdt_dev_' + S.code, r); if (document.activeElement) document.activeElement.blur(); render(); refresh(); }).catch(fail);
     }
+    if (e.target.id === 'cf') { var cl = { p_code: S.code, p_level: document.getElementById('c-l').value, p_pub: document.getElementById('c-p').checked, p_jour: document.getElementById('c-j').checked }; S.cls = null; act(function () { return rpc('t_class', cl); }, 'Збережено'); }
     if (e.target.id === 'hf') { var m = e.target.querySelector('input').value; act(function () { return rpc('t_helper', { p_code: S.code, p_mail: m, p_on: true }); }, 'Помічника додано'); }
     if (e.target.id === 'pf') { var q = document.getElementById('p-q').value.trim(); if (q) addPlayers([q]); }
   });
@@ -546,7 +549,9 @@ var MATCH = (function () {
       '<div class="card"><b>Код турніру для гравців</b><p class="pinv">' + esc(e.pin || '') + '</p><p class="mut">З ним гравець відкриває свої матчі на будь-якому пристрої. Учасникам із тур-картою, які увійшли на сайт, код не потрібен.</p><div class="row"><button class="b" data-a="copyp">Посилання разом із кодом</button><button class="b" data-a="repin">Змінити код</button></div></div>' + viewForm();
     if (e.status === 'groups' || e.status === 'ko') h += '<div class="card"><b>Зняти гравця</b><p class="mut">Його незіграні матчі стануть технічними поразками. Зіграні лишаться.</p><div class="row"><select class="in gx" id="wd" aria-label="Гравець"><option value="">Оберіть гравця</option>' + act_.map(function (x) { return opt(x.n, x.name, ''); }).join('') + '</select><button class="b" data-a="wd">Зняти</button></div></div>';
     if (e.owner || e.admin) h += '<div class="card"><b>Помічники</b><p class="mut">Можуть вводити результати і керувати турніром. Входять зі своєю поштою.</p>' + (e.helpers || []).map(function (m) { return '<div class="row hp"><span class="gx">' + esc(m) + '</span><button class="x" data-a="unhelp" data-v="' + esc(m) + '" aria-label="Прибрати: ' + esc(m) + '">✕</button></div>'; }).join('') + '<form id="hf" class="row"><input class="in gx" type="email" required placeholder="пошта помічника" aria-label="Пошта помічника"><button class="b">Додати</button></form></div>';
-    if (e.admin) h += '<div class="card"><b>' + (e.official ? 'Офіційний турнір ВФД' : 'Клубний турнір') + '</b><p class="mut">Клубні турніри не впливають на рейтинг ВФД та офіційні рекорди.</p><button class="b" data-a="off">' + (e.official ? 'Зробити клубним' : 'Зробити офіційним') + '</button></div>';
+    if (e.admin) { var k = S.cls || { level: e.level, pub: e.pub, jour: e.jour }; h += '<form class="card" id="cf"><b>Вид турніру і статистика</b><p class="mut">Бачать і змінюють лише адміністратори ВФД.</p><select class="in" id="c-l" aria-label="Вид турніру">' + opt('ua', 'Всеукраїнський', k.level) + opt('reg', 'Регіональний: чемпіонат області, рейтинговий', k.level) + opt('club', 'Локальний: клубний, тренувальний, фановий', k.level) + '</select>' +
+      '<label class="ck"><input type="checkbox" id="c-j"' + (k.jour ? ' checked' : '') + '> Журнал ігор у просторі гравців</label><label class="ck"><input type="checkbox" id="c-p"' + (k.pub ? ' checked' : '') + '> Загальна статистика сайту</label><p class="mut">Загальну статистику ще не підключено: позначка збережеться і почне діяти пізніше.</p><button class="b main">Зберегти</button></form>'; }
+    else h += '<div class="card"><b>Вид турніру: ' + LV[e.level].toLowerCase() + '</b><p class="mut">Змінити його може адміністратор ВФД.</p></div>';
     h += '<div class="card dz"><b>Небезпечні дії</b><div class="row">' + (e.status !== 'draft' && e.cfg.format === 'gk' && e.matches.some(function (m) { return !m.grp; }) ? '<button class="b danger" data-a="dropko">Скасувати сітку плей-оф</button>' : '') + (e.status !== 'draft' ? '<button class="b danger" data-a="unpub">Скасувати жеребкування</button>' : '') + ((e.owner || e.admin) && !e.official ? '<button class="b danger" data-a="rm">Видалити турнір</button>' : '') + '</div></div>';
     return h;
   }
@@ -612,7 +617,6 @@ var MATCH = (function () {
     else if (a === 'copy' || a === 'copyp') { var u = location.href.split('#')[0] + '#' + S.code + (a === 'copyp' ? '/join/' + S.ev.pin : ''); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('Посилання скопійовано'); }, function () { modal('<h3>Посилання на турнір</h3><input class="in" readonly value="' + esc(u) + '">'); }); }
     else if (a === 'wd') { var w = +document.getElementById('wd').value; if (!w) { toast('Оберіть гравця', true); return; } ask('Зняти гравця?', nm(w) + ': усі незіграні матчі стануть технічними поразками.', 'Зняти', true).then(function (y) { if (y) act(function () { return rpc('t_withdraw', { p_code: S.code, p_n: w }); }, 'Гравця знято'); }); }
     else if (a === 'unhelp') act(function () { return rpc('t_helper', { p_code: S.code, p_mail: b.getAttribute('data-v'), p_on: false }); });
-    else if (a === 'off') act(function () { return rpc('t_official', { p_code: S.code, p: !S.ev.official }); }, 'Збережено');
     else if (a === 'dropko') ask('Скасувати сітку?', 'Усі результати плей-оф буде стерто. Групи лишаться.', 'Скасувати сітку', true).then(function (y) { if (y) act(function () { return rpc('t_drop_ko', P); }, 'Сітку скасовано'); });
     else if (a === 'unpub') ask('Скасувати жеребкування?', 'Групи, сітку і всі результати буде стерто. Список учасників лишиться.', 'Стерти все', true).then(function (y) { if (y) act(function () { return rpc('t_unpublish', P); }, 'Турнір повернуто до чернетки'); });
     else if (a === 'rm') ask('Видалити турнір?', '«' + S.ev.title + '» буде видалено назавжди разом із результатами.', 'Видалити', true).then(function (y) { if (y) rpc('t_delete', P).then(function () { toast('Турнір видалено'); go(''); }).catch(fail); });

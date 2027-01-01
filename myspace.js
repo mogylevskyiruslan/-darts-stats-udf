@@ -41,7 +41,7 @@
     '.ms-btn.dgr-out{background:transparent;color:#ffb4b4;border:1px solid rgba(255,110,110,.6)}.ms-btn.dgr{background:#c0392b;color:#fff;border:1px solid #c0392b}.ms-btn.dgr:hover{background:#a82f22}.ms-btn.dgr[disabled]{opacity:.4}',
     '.ms-src{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:14px;margin-bottom:14px}.ms-src.site{--c:#4a64e8}.ms-src.local{--c:#fcc202}.ms-src.train{--c:#2ecc71}',
     '.ms-srch{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.ms-srch b{font-size:16px}',
-    '.ms-badge{font:700 10px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#101535;background:var(--c);border-radius:999px;padding:4px 9px}',
+    '.ms-badge{font:700 10px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#101535;background:var(--c,var(--gold));border-radius:999px;padding:4px 9px}',
     '.ms-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.ms-f label{min-width:0;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}.ms-f .w{grid-column:1/-1}',
     '.ms-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}',
     '.ms-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}.ms-stat b{display:block;font:800 22px Montserrat,Inter,sans-serif;color:var(--gold)}.ms-stat span{font-size:11px;color:var(--muted)}',
@@ -614,16 +614,16 @@
     var avgs = ev.map(function (e) { return e.avg_game; }).filter(function (x) { return x != null; }).map(Number).concat(lgs.map(function (x) { return x.p.avg; }));
     var avg = avgs.length ? (avgs.reduce(function (a, b) { return a + b; }, 0) / avgs.length).toFixed(2) : '—';
     var lp = 0, lw = 0, c180 = 0, c140 = 0, c100 = 0, best = null, hi = 0, mt = 0, mw = 0;
-    ev.forEach(function (e) { lp += e.legs_played || 0; lw += e.legs_won || 0; c180 += e.c180; c140 += e.c140; c100 += e.c100; (e.best_legs || []).forEach(function (b) { if (best == null || b < best) best = b; }); (e.checkouts100 || []).forEach(function (b) { if (b > hi) hi = b; }); });
+    ev.forEach(function (e) { mt += e.m || 0; mw += e.mw || 0; lp += e.legs_played || 0; lw += e.legs_won || 0; c180 += e.c180; c140 += e.c140; c100 += e.c100; (e.best_legs || []).forEach(function (b) { if (best == null || b < best) best = b; }); (e.checkouts100 || []).forEach(function (b) { if (b > hi) hi = b; }); });
     lgs.forEach(function (x) { var q = x.p; lw += q.winLeg || 0; if (q.leg != null) lp += q.leg; c180 += q.ton80 || 0; c140 += (q.ton40 || 0) + (q.ton70 || 0); c100 += q.ton00 || 0; mt += q.match || 0; mw += q.winMatch || 0; if (q.bestLeg > 8 && (best == null || q.bestLeg < best)) best = q.bestLeg; if ((q.highOut || 0) > hi) hi = q.highOut; });
     ck.forEach(function (c) { if (c.value > hi) hi = c.value; });
     var sel = '<select class="ms-in" id="ms-year" style="width:auto"><option value="all"' + (year === 'all' ? ' selected' : '') + '>За весь період</option>' + ys.map(function (y) { return '<option' + (y === year ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select>';
     var h = '<div class="ms-row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:17px">' + (year === 'all' ? 'Моя статистика · весь період' : 'Моя статистика · ' + year) + '</b>' + sel + '</div>' +
       '<p class="sub" style="margin:0 0 12px">У вас три окремі статистики. Вони не змішуються: різні джерела даних.</p>';
     h += siteBlock();
-    h += '<div class="ms-src local"><div class="ms-srch"><b>🏆 Локальні турніри та зустрічі</b><span class="ms-badge">вручну + ліги Nakka</span></div>' +
-      '<p class="sub" style="margin:2px 0 10px">Усе, що ви граєте поза всеукраїнськими турнірами: ваші записи вручну та етапи ліг Nakka (додаються самі). Рахується разом.</p><div class="ms-stats">' +
-      st(ev.length + lgs.length, 'ігор / турнірів (' + ev.length + ' ваших + ' + lgs.length + ' ліг)') + st(avg, 'середній за гру') + st(hasLeg && lp ? lw + ' / ' + lp : String(lw), hasLeg && lp ? 'леги виграно / зіграно' : 'легів виграно') + (mt ? st(mw + ' / ' + mt, 'матчі виграно / зіграно (ліги)') : '') + st([c180].concat(has140 ? [c140] : []).concat(has100 ? [c100] : []).join(' · '), ['180'].concat(has140 ? ['140+'] : []).concat(has100 ? ['100+'] : []).join(' · ')) +
+    h += '<div class="ms-src local"><div class="ms-srch"><b>🏆 Локальні турніри та зустрічі</b><span class="ms-badge">вручну + турніри + ліги Nakka</span></div>' +
+      '<p class="sub" style="margin:2px 0 10px">Усе, що ви граєте поза всеукраїнськими турнірами: ваші записи вручну, турніри в системі ВФД та етапи ліг Nakka (додаються самі). Рахується разом.</p><div class="ms-stats">' +
+      st(ev.length + lgs.length, 'ігор / турнірів (' + ev.length + ' у журналі + ' + lgs.length + ' ліг)') + st(avg, 'середній за гру') + st(hasLeg && lp ? lw + ' / ' + lp : String(lw), hasLeg && lp ? 'леги виграно / зіграно' : 'легів виграно') + (mt ? st(mw + ' / ' + mt, 'матчі виграно / зіграно') : '') + st([c180].concat(has140 ? [c140] : []).concat(has100 ? [c100] : []).join(' · '), ['180'].concat(has140 ? ['140+'] : []).concat(has100 ? ['100+'] : []).join(' · ')) +
       st(ck.length, 'усіх закриттів') + st(hi || '—', 'найвище закриття') + st(best != null ? best + ' дрот.' : '—', 'найкращий лег') +
       st(done.length, 'опанованих навичок') + '</div>' +
       lgChart(ev, lgs) + '<p class="ms-row" style="margin:12px 0 0"><button type="button" class="ms-btn sec sm" data-t="events">Журнал ігор ›</button><button type="button" class="ms-btn sec sm" data-t="checkouts">Таблиця закриттів ›</button><button type="button" class="ms-btn sec sm" data-t="skills">Щоденник ›</button></p></div>';
@@ -710,20 +710,20 @@
     lgVisible().forEach(function (x) { items.push({ t: x.ts * 1000, l: x }); });
     items.sort(function (x, y) { return y.t - x.t; });
     var nHidL = lgHidden().filter(function (id) { return lall.some(function (x) { return x.id === id; }); }).length;
-    h += '<div class="ms-card"><b>Журнал ігор</b>' + (lall.length ? '<p class="sub" style="margin:4px 0 8px">Ваші записи та етапи ліг Nakka (🏅, додаються самі) в одному списку. Торкніться етапу ліги, щоб побачити статистику. 🙈 ховає запис тільки у вас.</p><div class="tr-mode" style="grid-template-columns:1fr 1fr;margin:0 0 8px"><button type="button" data-lgf="all" class="' + (lgDone ? '' : 'on') + '">Усі етапи</button><button type="button" data-lgf="done" class="' + (lgDone ? 'on' : '') + '">Лише завершені ліги</button></div>' : '') +
+    h += '<div class="ms-card"><b>Журнал ігор</b>' + (window.__tour && window.__tour.any() ? '<p class="sub" style="margin:4px 0 8px">🎯 Турніри, зіграні в системі ВФД, додаються самі. Торкніться турніру, щоб побачити матчі.</p>' : '') + (lall.length ? '<p class="sub" style="margin:4px 0 8px">Ваші записи та етапи ліг Nakka (🏅, додаються самі) в одному списку. Торкніться етапу ліги, щоб побачити статистику. 🙈 ховає запис тільки у вас.</p><div class="tr-mode" style="grid-template-columns:1fr 1fr;margin:0 0 8px"><button type="button" data-lgf="all" class="' + (lgDone ? '' : 'on') + '">Усі етапи</button><button type="button" data-lgf="done" class="' + (lgDone ? 'on' : '') + '">Лише завершені ліги</button></div>' : '') +
       (items.length ? items.map(function (it) {
         if (it.l) {
           var x = it.l, q = x.p;
           return '<div class="ms-item" style="cursor:pointer" data-lg="' + esc(x.id) + '"><div><b>🏅 ' + esc(lgTitle(x)) + '</b> · ' + esc(x.date) + (x.completed ? '' : ' <span class="ms-badge">триває</span>') +
             '<small>' + esc(lgPlace(x)) + ' · сер. ' + q.avg + (q.match ? ' · матчі ' + q.winMatch + '/' + q.match : '') + (q.ton80 ? ' · 180: ' + q.ton80 : '') + '</small></div><button class="ms-x" data-lghide="' + esc(x.id) + '" type="button" title="Сховати цей етап">🙈</button></div>';
         }
-        var e = it.m;
+        var e = it.m; if (e.tour) return window.__tour.item(e);
         return '<div class="ms-item"><div><b>' + esc(e.title) + '</b> · ' + fmtDate(e.event_date) + '<small>' +
           [e.avg_game != null ? 'сер. гра ' + e.avg_game : '', e.avg_tournament != null ? 'сер. турнір ' + e.avg_tournament : '', e.legs_played != null ? 'леги ' + (e.legs_won || 0) + '/' + e.legs_played : '',
           '180: ' + e.c180 + ' · 140+: ' + e.c140 + ' · 100+: ' + e.c100, (e.checkouts100 || []).length ? 'закриття 100+: ' + e.checkouts100.join(', ') : '', e.bull_checkouts ? 'булл: ' + e.bull_checkouts : '', (e.best_legs || []).length ? 'найкращі леги: ' + e.best_legs.join(', ') : '', e.notes || ''].filter(Boolean).map(esc).join(' · ') + '</small></div>' +
           (w ? '<button class="ms-x" data-evedit="' + e.id + '" type="button" title="Редагувати цей запис">✏️</button><button class="ms-x" data-delev="' + e.id + '" type="button" title="Видалити цей запис">🗑</button>' : '') + '</div>';
       }).join('') : '<p class="sub">Поки порожньо.</p>') +
-      (nHidL ? '<p style="margin:10px 0 0"><button type="button" class="ms-btn sec sm" data-lgunhide="1">Показати сховані етапи ліг (' + nHidL + ')</button></p>' : '') + '</div>';
+      (nHidL ? '<p style="margin:10px 0 0"><button type="button" class="ms-btn sec sm" data-lgunhide="1">Показати сховані етапи ліг (' + nHidL + ')</button></p>' : '') + (window.__tour ? window.__tour.foot() : '') + '</div>';
     return h;
   }
   function saveEvent(form) {
